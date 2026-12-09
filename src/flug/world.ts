@@ -2,7 +2,9 @@
  * The town as three.js meshes, built once from the compact city model (city-format.ts): ground, land use, roads,
  * rails and water as flat layers drawn in a fixed order (no depth needed, nothing can z-fight), buildings extruded from
  * their footprints in 1 km tiles (so the camera only draws what it sees), tall structures (chimneys, cooling towers,
- * wind turbines, pylons) and trees in the woods. Flat colours, soft light, haze: a model, not a photograph.
+ * wind turbines, pylons) and trees in the woods. Flat colours, soft light, haze. Once the aerial photograph
+ * (luftbild.ts) covers the ground, the flat colours and lines stay underneath (fallback, and they show through when
+ * the reader makes the photograph transparent); setPhoto() thins out the trees.
  */
 import {
   BufferAttribute,
@@ -33,6 +35,11 @@ import { A, B, L, S, type City } from './city-format';
 import type { XZ } from './geo';
 
 export const TILE = 1000;
+/** share of the trees left standing over the aerial photograph */
+export const PHOTO_TREES = 0.05;
+/** how much of the flat map's lines and trees shows at a photograph opacity (0–1): all at 0, little at 20 %, none from 25 % */
+export const flatShare = (o: number) => (o >= FLAT_UNTIL ? 0 : (1 - Math.max(0, o) / FLAT_UNTIL) ** 2);
+const FLAT_UNTIL = 0.25;
 
 const AREA_COLOR: Record<number, string> = {
   [A.residential]: '#e8e2d4',
@@ -181,6 +188,8 @@ export type World = {
   heightAt: (x: number, z: number) => number;
   bounds: { minX: number; maxX: number; minZ: number; maxZ: number };
   counts: { buildings: number; trees: number; vertices: number };
+  /** how much the aerial photograph covers the ground (0–1): it shows the woods itself, so fewer cones stand */
+  setPhoto: (amount: number) => void;
 };
 
 export function buildWorld(city: City, outlines: XZ[][]): World {
@@ -217,7 +226,9 @@ export function buildWorld(city: City, outlines: XZ[][]): World {
   // Stadtteil borders: a faint light line
   const borders = new Buf();
   for (const r of outlines) ribbon(borders, [...r, r[0]], 6, [255, 255, 255], 0);
-  const borderMesh = new Mesh(borders.geometry(), new MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45, depthWrite: false, depthTest: false }));
+  // depth test against the buildings (nothing on the ground writes depth): the line stays visible over the
+  // aerial photograph, which is drawn in the same transparent pass, and goes behind houses
+  const borderMesh = new Mesh(borders.geometry(), new MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45, depthWrite: false }));
   borderMesh.renderOrder = -15;
   borderMesh.frustumCulled = false;
   group.add(borderMesh);
@@ -247,7 +258,10 @@ export function buildWorld(city: City, outlines: XZ[][]): World {
     if (l.kind === L.rail) ribbon(lines, l.pts, l.width + 3, rgb(new Color('#c9c2b6')), 0);
     ribbon(lines, l.pts, l.width, rgb(c), 0);
   }
-  const lineMesh = new Mesh(lines.geometry(), new MeshBasicMaterial({ vertexColors: true, depthWrite: false, depthTest: false, side: DoubleSide }));
+  // drawn after the aerial photograph (transparent pass, depth-tested against the buildings, nothing on the ground
+  // writes depth): they fade in as the reader makes the photograph see-through (setPhoto)
+  const lineMat = new MeshBasicMaterial({ vertexColors: true, depthWrite: false, transparent: true, side: DoubleSide });
+  const lineMesh = new Mesh(lines.geometry(), lineMat);
   lineMesh.renderOrder = -10;
   lineMesh.frustumCulled = false;
   group.add(lineMesh);
@@ -381,6 +395,12 @@ export function buildWorld(city: City, outlines: XZ[][]): World {
       spots.push({ x: a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0]), z: a[1] + u * (b[1] - a[1]) + v * (c[1] - a[1]), s: 0.75 + hash(seed++) * 0.6, c: hash(seed++) });
     }
   }
+  // mixed (deterministically), so that the first part of the list is an even sample of all woods
+  for (let i = spots.length - 1; i > 0; i--) {
+    const j = Math.floor(hash(seed++) * (i + 1));
+    [spots[i], spots[j]] = [spots[j], spots[i]];
+  }
+  let trees: InstancedMesh | null = null;
   if (spots.length) {
     const g = new ConeGeometry(4.5, 15, 6);
     g.translate(0, 9, 0);
@@ -393,6 +413,7 @@ export function buildWorld(city: City, outlines: XZ[][]): World {
     });
     im.computeBoundingSphere();
     group.add(im);
+    trees = im;
     vertices += spots.length * 8;
   }
 
@@ -401,7 +422,15 @@ export function buildWorld(city: City, outlines: XZ[][]): World {
     for (const dx of [-100, 0, 100]) for (const dz of [-100, 0, 100]) h = Math.max(h, cells.get(cellKey(x + dx, z + dz)) ?? 0);
     return h;
   };
-  return { group, tiles, rotors, heightAt, bounds: { minX, maxX, minZ, maxZ }, counts: { buildings: city.buildings.length, trees: spots.length, vertices } };
+  // roads, rivers and the trees come back as the photograph gets see-through, but only towards the end of the
+  // slider (flatShare); the trees are mixed, so any count is an even sample, and a few always keep a sense of height
+  const setPhoto = (amount: number) => {
+    const back = flatShare(amount);
+    lineMat.opacity = back;
+    lineMesh.visible = back > 0.01;
+    if (trees) trees.count = Math.round(spots.length * (PHOTO_TREES + (1 - PHOTO_TREES) * back));
+  };
+  return { group, tiles, rotors, heightAt, bounds: { minX, maxX, minZ, maxZ }, counts: { buildings: city.buildings.length, trees: spots.length, vertices }, setPhoto };
 }
 
 /** current index count, to find the triangles a polygon just added */

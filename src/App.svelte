@@ -77,7 +77,8 @@
     </p>
     <p>
       Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei einer Karte die
-      Straßenkarte einblendet oder seinen Standort sucht, lädt Kartenbilder von OpenStreetMap.
+      Straßenkarte einblendet oder seinen Standort sucht, lädt Kartenbilder von OpenStreetMap. Der Flug „Grevenbroich von oben“ lädt
+      Luftbilder des Landes NRW von manuel.kiessling.net, dem Server dieser Seite.
     </p>
     <p>
       Ein privates Projekt von Manuel Kießling, kein Angebot der Stadt Grevenbroich. Quelltext unter MIT-Lizenz.

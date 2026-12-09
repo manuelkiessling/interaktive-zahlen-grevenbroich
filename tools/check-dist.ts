@@ -1,7 +1,8 @@
 /**
  * Runs after `vite build` (part of `npm run build`): the built site must be read-only and self-contained.
- * - every page carries the Content-Security-Policy (no connections; the only third-party resource allowed is OpenStreetMap
- *   map tiles, loaded only when the reader asks for the street map)
+ * - every page carries the Content-Security-Policy (no connections; the only other origins allowed are for images:
+ *   OpenStreetMap map tiles, loaded only when the reader asks for the street map, and the aerial-photo tiles of
+ *   "Grevenbroich von oben" from manuel.kiessling.net, named on that page)
  * - no HTML/CSS/JS loads anything from another origin (links to sources are navigation, not loading)
  * - no code touches cookies, Web Storage, IndexedDB, the Cache API or the network
  * - .htaccess sends the same policy as HTTP headers and redirects http to https (for Apache webspaces)
@@ -9,6 +10,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { CSP, HTACCESS } from '../vite.config.ts';
+
+// the policy itself: no connections at all, and images from exactly these origins
+const IMG_SRC = "img-src 'self' data: https://tile.openstreetmap.org https://manuel.kiessling.net";
+const policy = CSP.split('; ');
+if (!policy.includes(IMG_SRC) || !policy.includes("connect-src 'none'") || policy.filter((d) => d.startsWith('img-src')).length !== 1) {
+  console.log(`✗ vite.config.ts: CSP erlaubt mehr als „${IMG_SRC}“ und „connect-src 'none'“`);
+  process.exit(1);
+}
 
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
 const OUT = process.argv[2] ?? 'dist';

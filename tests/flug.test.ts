@@ -267,3 +267,95 @@ describe('flug: marks and docked card', async () => {
     for (const l of LANDMARKS.filter((l) => l.category === 'haushalt' && l.id !== 'ohneOrt')) expect(l.figure).toMatch(/€/);
   });
 });
+
+describe('flug: aerial photograph tiles', async () => {
+  const { LUFTBILD, tileRange, tileRect, tileLat, tileLon, tileV, mercX, mercY, inRange } = await import('../src/flug/luftbild');
+  const { project } = await import('../src/flug/geo');
+  const { CSP } = await import('../vite.config');
+
+  it('tile maths match the Web Mercator scheme of the tiles (z/x/y, y from the north)', () => {
+    // the old town hall lies in tile 17/67935/43828 (checked against the live server)
+    expect([Math.floor(mercX(17, 6.5899)), Math.floor(mercY(17, 51.0892))]).toEqual([67935, 43828]);
+    expect(tileLon(11, 1061)).toBeLessThan(6.5899);
+    expect(tileLon(11, 1062)).toBeGreaterThan(6.5899);
+    expect(tileLat(11, 684)).toBeGreaterThan(51.0892);
+    expect(tileLat(11, 685)).toBeLessThan(51.0892);
+    // top edge of a tile is v = 1, bottom edge v = 0 (images are flipped on upload)
+    expect(tileV(14, 5478, tileLat(14, 5478))).toBeCloseTo(1, 9);
+    expect(tileV(14, 5478, tileLat(14, 5479))).toBeCloseTo(0, 9);
+  });
+
+  it('asks only for tiles inside the photographed area, at every zoom level', () => {
+    const [w, s, e, n] = LUFTBILD.bounds;
+    for (let z = LUFTBILD.minZoom; z <= LUFTBILD.maxZoom; z++) {
+      const r = tileRange(z);
+      expect(r.x0).toBeLessThanOrEqual(r.x1);
+      // the range covers the area up to a few metres at the edge (kept clear of tiles that might be missing)
+      const m = 0.0001;
+      expect(tileLon(z, r.x0)).toBeLessThanOrEqual(w + m);
+      expect(tileLon(z, r.x1 + 1)).toBeGreaterThanOrEqual(e - m);
+      expect(tileLat(z, r.y0)).toBeGreaterThanOrEqual(n - m);
+      expect(tileLat(z, r.y1 + 1)).toBeLessThanOrEqual(s + m);
+      expect(inRange(z, r.x0 - 1, r.y0)).toBe(false);
+      expect(inRange(z, r.x1, r.y1 + 1)).toBe(false);
+    }
+    // z11 covers the area with a handful of tiles
+    const r = tileRange(11);
+    expect((r.x1 - r.x0 + 1) * (r.y1 - r.y0 + 1)).toBeLessThanOrEqual(9);
+  });
+
+  it('places a tile on the same flat world as the town model, cut to the area', () => {
+    const r = tileRect(17, 67935, 43828);
+    const [x0, z0] = project(tileLat(17, 43828), tileLon(17, 67935));
+    expect(r.x0).toBeCloseTo(x0, 6);
+    expect(r.z0).toBeCloseTo(z0, 6);
+    expect(r.x0).toBeLessThan(0);
+    expect(r.x1).toBeGreaterThan(0);
+    expect(r.width).toBeGreaterThan(185);
+    expect(r.width).toBeLessThan(200);
+    // a coarse tile at the edge is cut: the grey filler outside the area is never shown
+    const t = tileRange(11);
+    const edge = tileRect(11, t.x0, t.y0);
+    expect(edge.u0).toBeGreaterThan(0);
+    expect(edge.x0).toBeCloseTo(project(LUFTBILD.bounds[3], LUFTBILD.bounds[0])[0], 6);
+  });
+
+  it('the address of the tiles is allowed for images, and only for images', () => {
+    expect(LUFTBILD.url(17, 1, 2)).toBe('https://manuel.kiessling.net/grevenbroich-interaktiv/luftbild/17/1/2.jpg');
+    const dirs = CSP.split('; ');
+    expect(dirs.find((d) => d.startsWith('img-src'))).toContain('https://manuel.kiessling.net');
+    expect(dirs).toContain("connect-src 'none'");
+    expect(dirs.filter((d) => d.includes('manuel.kiessling.net'))).toHaveLength(1);
+  });
+});
+
+describe('flug: controls', async () => {
+  const { createControls } = await import('../src/flug/controls');
+  it('up arrow and W push the nose down, down arrow and S pull it up (like the stick in a plane)', () => {
+    const stick = document.createElement('div');
+    const c = createControls(stick, document.createElement('div'), document.createElement('canvas'));
+    const press = (key: string, type: 'keydown' | 'keyup') => window.dispatchEvent(new KeyboardEvent(type, { key }));
+    for (const [key, y] of [['ArrowUp', -1], ['w', -1], ['ArrowDown', 1], ['s', 1]] as const) {
+      press(key, 'keydown');
+      expect(c.input().y).toBe(y);
+      press(key, 'keyup');
+      expect(c.input().y).toBe(0);
+    }
+    press('ArrowLeft', 'keydown');
+    expect(c.input().x).toBe(-1);
+    press('ArrowLeft', 'keyup');
+    c.dispose();
+  });
+});
+
+describe('flug: flat map under a see-through photograph', async () => {
+  const { flatShare } = await import('../src/flug/world');
+  it('lines and trees come back only towards the end of the slider', () => {
+    expect(flatShare(0)).toBe(1);
+    expect(flatShare(0.3)).toBe(0);
+    expect(flatShare(1)).toBe(0);
+    expect(flatShare(0.2)).toBeLessThan(0.1);
+    expect(flatShare(0.1)).toBeGreaterThan(0.3);
+    for (let o = 0; o < 1; o += 0.05) expect(flatShare(o + 0.05)).toBeLessThanOrEqual(flatShare(o));
+  });
+});

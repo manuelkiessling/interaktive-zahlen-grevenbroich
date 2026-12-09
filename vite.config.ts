@@ -4,8 +4,9 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 /**
  * The site is strictly read-only and self-contained: no cookies, no storage, no requests to anyone but the own
- * server, no embedded third-party content. One exception, asked for by the reader and named on the button: the
- * street map loads its tiles from openstreetmap.org. The browser enforces this through a Content-Security-Policy in every
+ * server, no embedded third-party content. Two exceptions, both images only: the street map loads its tiles from
+ * openstreetmap.org (asked for by the reader and named on the button), and the flight "Grevenbroich von oben" loads
+ * the tiles of its aerial photograph from manuel.kiessling.net (named on the page). The browser enforces this through a Content-Security-Policy in every
  * built page; tools/check-dist.ts checks the built files as well. (Not applied in dev: Vite's live reload needs a
  * websocket.)
  */
@@ -13,7 +14,10 @@ export const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'", // Svelte sets style attributes (positions, sizes)
-  "img-src 'self' data: https://tile.openstreetmap.org", // map tiles, only after the reader asks for the street map
+  // map tiles, only after the reader asks for the street map; the aerial photograph of "Grevenbroich von oben"
+  // (tiles cut from the open DOP of Geobasis NRW, served from the own webspace). The address is absolute so the
+  // preview on GitHub Pages loads the same tiles; images only, no connect-src.
+  "img-src 'self' data: https://tile.openstreetmap.org https://manuel.kiessling.net",
   "font-src 'self' data:",
   "connect-src 'none'",
   "frame-src 'none'",

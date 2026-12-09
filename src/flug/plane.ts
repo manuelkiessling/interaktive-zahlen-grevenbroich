@@ -23,9 +23,10 @@ export function makePlane() {
   for (const s of [-1, 1]) {
     const tip = new Mesh(new BoxGeometry(0.5, 0.24, 1.7), body);
     tip.position.set(s * 6.1, 1.05, -1.2);
-    const strut = new Mesh(new BoxGeometry(0.12, 1.4, 0.12), dark);
-    strut.position.set(s * 2.4, 0.35, -1.1);
-    strut.rotation.z = s * 0.9;
+    // wing strut: from under the wing (x ±2.6, y 0.94) inwards and down to the side of the fuselage (x ±0.75, y −0.6)
+    const strut = new Mesh(new BoxGeometry(0.12, 2.41, 0.12), dark);
+    strut.position.set(s * 1.675, 0.17, -1.1);
+    strut.rotation.z = -s * 0.876;
     const wheel = new Mesh(new CylinderGeometry(0.35, 0.35, 0.25, 8), dark);
     wheel.rotation.z = Math.PI / 2;
     wheel.position.set(s * 0.9, -1.15, -1.6);

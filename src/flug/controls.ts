@@ -42,7 +42,8 @@ export function createControls(stickEl: HTMLElement, knob: HTMLElement, canvas: 
     const max = RADIUS();
     const k = len > max ? max / len : 1;
     knob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
-    stick = { x: dead(clamp(dx / max)), y: dead(clamp(-dy / max)) };
+    // like the stick in a plane: pushed up (forward) = nose down, pulled down (back) = nose up
+    stick = { x: dead(clamp(dx / max)), y: dead(clamp(dy / max)) };
   };
   const releaseStick = () => {
     stickId = null;
@@ -72,7 +73,8 @@ export function createControls(stickEl: HTMLElement, knob: HTMLElement, canvas: 
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    dragIn = { x: dead(clamp((e.clientX - drag.x0) / 120)), y: dead(clamp(-(e.clientY - drag.y0) / 120)) };
+    // the same as the stick: drag up = nose down, drag down = nose up
+    dragIn = { x: dead(clamp((e.clientX - drag.x0) / 120)), y: dead(clamp((e.clientY - drag.y0) / 120)) };
   });
   const endDrag = () => {
     drag = null;
@@ -97,7 +99,8 @@ export function createControls(stickEl: HTMLElement, knob: HTMLElement, canvas: 
     if (angle === 90) [fwd, side] = [-e.gamma, e.beta];
     else if (angle === 270 || angle === -90) [fwd, side] = [e.gamma, -e.beta];
     if (!zero) zero = { b: fwd, g: side };
-    tiltIn = { x: dead(clamp((side - zero.g) / 25), 0.12), y: dead(clamp(-(fwd - zero.b) / 20), 0.12) };
+    // like the stick in a plane: top edge away from you = nose down, towards you = nose up
+    tiltIn = { x: dead(clamp((side - zero.g) / 25), 0.12), y: dead(clamp((fwd - zero.b) / 20), 0.12) };
   };
   const tilt = {
     async enable(): Promise<string | null> {
@@ -135,8 +138,9 @@ export function createControls(stickEl: HTMLElement, knob: HTMLElement, canvas: 
       let y = 0;
       if (keys.has('arrowleft') || keys.has('a')) x -= 1;
       if (keys.has('arrowright') || keys.has('d')) x += 1;
-      if (keys.has('arrowup') || keys.has('w')) y += 1;
-      if (keys.has('arrowdown') || keys.has('s')) y -= 1;
+      // like the stick in a plane, as all the other inputs: up/W pushes the nose down, down/S pulls it up
+      if (keys.has('arrowup') || keys.has('w')) y -= 1;
+      if (keys.has('arrowdown') || keys.has('s')) y += 1;
       return { x: clamp(x + stick.x + dragIn.x + tiltIn.x), y: clamp(y + stick.y + dragIn.y + tiltIn.y) };
     },
     tilt,

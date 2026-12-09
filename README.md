@@ -34,6 +34,9 @@ Die Stadt veröffentlicht ihre Daten über das [Open-Data-Portal des Rhein-Kreis
 Die Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern; eine Content-Security-Policy in jeder Seite sorgt dafür,
 `tools/check-dist.ts` prüft den Build. Einzige Ausnahme, auf Wunsch der Leserin oder des Lesers und am Knopf benannt: die Straßenkarten laden
 Kartenbilder von openstreetmap.org (© OpenStreetMap-Mitwirkende), ebenso nach einer Standortsuche. Der eigene Standort wird nur im Browser verwendet.
+Der Flug (`flug/`) lädt außerdem Luftbild-Kacheln (Geobasis NRW, DOP, dl-de/zero-2-0) von `https://manuel.kiessling.net/grevenbroich-interaktiv/luftbild/`;
+sie entstehen im Workflow „Luftbild-Kacheln“ (`tools/flug/luftbild.py`) und liegen nicht im Repository. Das ist der einzige weitere erlaubte Ursprung
+in der Content-Security-Policy (`img-src`).
 
 ## Entwickeln
 

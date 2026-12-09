@@ -1,7 +1,7 @@
 /**
  * "Grevenbroich von oben": a small flight over a 3D model of the town. Light beams mark places with numbers; small
  * marks at flight height name them, and a docked card shows the place ahead with a plain chart.
- * Everything is bundled: no request leaves the page at run time.
+ * Everything is bundled; the only requests at run time are the tiles of the aerial photograph (images, luftbild.ts).
  */
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
@@ -15,6 +15,7 @@ import { createMarks, ICON } from './marks';
 import { pickFocus } from './focus';
 import { chartSvg, sparkSvg } from './chart2d';
 import { SKY, buildWorld, skyDome } from './world';
+import { LUFTBILD, createLuftbild } from './luftbild';
 import { decodeCity, fromBase64 } from './city-format';
 import { project, type XZ } from './geo';
 import stadtteile from '../generated/stadtteile.json';
@@ -94,6 +95,10 @@ function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = t
   return box;
 }
 
+/** the reader's choice for the aerial photograph (slider in the help), until the page is reloaded; nothing is stored */
+let photoOpacity = 0.3;
+let setPhotoOpacity: (o: number) => void = (o) => void (photoOpacity = o);
+
 /** set by start(): opens the docked card with the details of a place */
 let showDetail: (l: Landmark) => void = () => {};
 // tapping a mark in the sky: course to that place, and it becomes the place of the docked card
@@ -127,25 +132,51 @@ function buildHelp(webgl: boolean) {
   const c = panels.help.querySelector('.content')!;
   const tiltBtn = h('button', { type: 'button', class: 'btn', id: 'tilt' }, 'Mit Neigen steuern') as HTMLButtonElement;
   const tiltOut = h('p', { class: 'small', 'aria-live': 'polite' });
+  // the aerial photograph, from opaque to gone (then the flat colours, lines and all trees show); acts at once
+  const pct = (o: number) => `${Math.round(o * 100)} %`;
+  const range = h('input', { type: 'range', id: 'photo-opacity', min: '0', max: '100', step: '5', value: String(Math.round(photoOpacity * 100)) }) as HTMLInputElement;
+  const rangeOut = h('output', { for: 'photo-opacity' }, pct(photoOpacity));
+  const ctl = h('div', { class: 'photo-ctl' }, h('label', { for: 'photo-opacity' }, 'Luftbild ', rangeOut), range);
+  const panel = panels.help;
+  let peekTimer = 0;
+  // on small screens the panel covers the view: while the slider moves, the panel steps aside except for the slider
+  const peek = (on: boolean) => {
+    clearTimeout(peekTimer);
+    if (on) panel.classList.add('peek');
+    else peekTimer = window.setTimeout(() => panel.classList.remove('peek'), 900);
+  };
+  range.addEventListener('input', () => {
+    const o = Number(range.value) / 100;
+    setPhotoOpacity(o);
+    rangeOut.textContent = pct(o);
+    range.setAttribute('aria-valuetext', `Luftbild ${pct(o)}`);
+    peek(true);
+    peek(false);
+  });
+  range.addEventListener('pointerdown', () => peek(true));
+  range.addEventListener('pointerup', () => peek(false));
+  range.addEventListener('blur', () => peek(false));
   c.replaceChildren(
     h(
       'div',
       null,
       h('h2', { id: 'help-title', tabindex: '-1' }, 'So fliegen Sie'),
       h('p', null, 'Das Flugzeug fliegt von selbst geradeaus und kann nicht abstürzen. Über dem Boden und an hohen Gebäuden zieht es sanft hoch, am Kartenrand dreht es um.'),
+      ctl,
       h('h3', null, 'Am Handy'),
-      h('p', null, 'Steuerknüppel unten links: zur Seite für Kurven, nach oben zum Steigen, nach unten zum Sinken. Unten rechts ändern Sie das Tempo.'),
+      h('p', null, 'Steuerknüppel unten links, wie im Flugzeug: zur Seite für Kurven, nach oben schieben senkt die Nase (das Flugzeug sinkt), nach unten ziehen hebt sie (es steigt). Unten rechts ändern Sie das Tempo.'),
       tiltBtn,
       tiltOut,
       h('h3', null, 'Mit Tastatur und Maus'),
       h(
         'ul',
         null,
-        h('li', null, 'Pfeiltasten oder W A S D: steigen, kurven, sinken'),
+        h('li', null, 'Pfeil links und rechts oder A und D: Kurven'),
+        h('li', null, 'Pfeil hoch oder W: Nase runter, das Flugzeug sinkt; Pfeil runter oder S: Nase hoch, es steigt (wie beim Steuerknüppel im Flugzeug)'),
         h('li', null, 'Plus und Minus (oder E und Q): schneller, langsamer'),
         h('li', null, 'N: Kurs auf den nächsten Lichtstrahl (Steuern beendet den Kurs)'),
         h('li', null, 'I: Zahlen und Quellen zum Ort in der Karte unten links, L: Liste aller Orte, Esc: schließen'),
-        h('li', null, 'Maus: mit gedrückter Taste auf der Karte ziehen'),
+        h('li', null, 'Maus: mit gedrückter Taste auf der Karte ziehen, genauso belegt wie der Steuerknüppel (nach oben: Nase runter)'),
       ),
       h('h3', null, 'Die Lichtstrahlen'),
       h(
@@ -165,8 +196,10 @@ function buildHelp(webgl: boolean) {
         null,
         `Gebäude, Straßen, Wasser, Wald und Felder stammen aus OpenStreetMap (Stand ${osmMeta.osmBase.slice(0, 10).split('-').reverse().join('.')}, ${int(stats.buildings)} Gebäude). Für die meisten Gebäude ist dort keine Höhe eingetragen (${int(stats.buildingsEstimatedHeight)} von ${int(stats.buildings)}); ihre Höhe ist nach Gebäudeart geschätzt. Das Gelände ist flach dargestellt. Die Karte ist vereinfacht.`,
       ),
+      h('p', null, 'Der Boden zeigt Luftbilder des Landes Nordrhein-Westfalen (Digitale Orthophotos). Solange sie laden oder wenn keine Verbindung besteht, zeigt er die Flächen aus OpenStreetMap in einfachen Farben.'),
       h('p', null, h('a', { href: OSM_SRC.url }, '© OpenStreetMap-Mitwirkende, Open Database License (ODbL)')),
-      h('p', null, 'Die Seite lädt nichts nach, setzt keine Cookies und speichert nichts.'),
+      h('p', null, h('a', { href: LUFTBILD.license }, 'Luftbild: Geobasis NRW (DOP), Datenlizenz Deutschland – Zero – Version 2.0')),
+      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net.'),
       !webgl && h('p', { class: 'draft' }, 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Die Liste „Orte“ enthält alle Zahlen.'),
       h('p', null, h('a', { href: '../' }, 'Zur Startseite „Grevenbroich in Zahlen“')),
       h('p', null, h('a', { href: '../impressum/' }, 'Impressum und Datenschutz')),
@@ -181,7 +214,7 @@ function buildHelp(webgl: boolean) {
       return;
     }
     const err = await controls.tilt.enable();
-    tiltOut.textContent = err ?? 'Neigen ist an. Die Haltung beim Einschalten gilt als Geradeausflug.';
+    tiltOut.textContent = err ?? 'Neigen ist an. Die Haltung beim Einschalten gilt als Geradeausflug. Zur Seite neigen: Kurve. Oberkante von sich weg kippen: Nase runter, zu sich hin: Nase hoch.';
     if (!err) tiltBtn.textContent = 'Neigen ausschalten';
   });
 }
@@ -215,7 +248,8 @@ async function start() {
     return;
   }
   const canvas = $<HTMLCanvasElement>('view');
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  // stencil: the aerial-photo tiles use it so that each ground pixel is blended once (luftbild.ts)
+  const renderer = new WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
   const coarse = matchMedia('(pointer: coarse)').matches;
   let ratio = Math.min(devicePixelRatio, coarse ? 1.75 : 2);
   renderer.setPixelRatio(ratio);
@@ -239,6 +273,16 @@ async function start() {
   const outlines: XZ[][] = stadtteile.map((s) => (s.geometry.coordinates[0] as number[][]).map(([lon, lat]) => project(lat, lon)));
   const world = buildWorld(city, outlines);
   scene.add(world.group);
+  // the aerial photograph on the ground, loaded tile by tile; until it is there (or without network) the flat colours
+  const photo = createLuftbild({ coarse, anisotropy: Math.min(coarse ? 2 : 4, renderer.capabilities.getMaxAnisotropy()) });
+  scene.add(photo.group);
+  let photoOn = false;
+  let treeAmount = 0;
+  photo.setOpacity(photoOpacity);
+  setPhotoOpacity = (o: number) => {
+    photoOpacity = o;
+    photo.setOpacity(o);
+  };
   const b = world.bounds;
   const bounds = { cx: (b.minX + b.maxX) / 2, cz: (b.minZ + b.maxZ) / 2, radius: Math.max(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + 1500 };
 
@@ -288,7 +332,7 @@ async function start() {
   };
 
   window.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
+    if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select') && e.key !== 'Escape') return;
     const k = e.key.toLowerCase();
     if (k === 'escape') return cardOpen ? setCardOpen(false) : closePanels();
     if (k === 'i' && cardOpen) return setCardOpen(false);
@@ -453,6 +497,11 @@ async function start() {
     else if (paused()) say('Pause');
     else say('');
 
+    photo.update(camera, hgt, dt, reduced());
+    if (!photoOn && photo.covered()) photoOn = true;
+    // the trees follow the slider; until the photograph covers the ground they all stand
+    const amount = photoOn ? photoOpacity : 0;
+    if (amount !== treeAmount) world.setPhoto((treeAmount = amount));
     renderer.render(scene, camera);
 
     // if frames are slow for a while, draw fewer pixels
@@ -471,7 +520,7 @@ async function start() {
   }
   requestAnimationFrame(frame);
   // for the screenshot script and debugging
-  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!) };
+  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats };
 }
 
 start();

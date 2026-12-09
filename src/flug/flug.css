@@ -266,8 +266,11 @@ button {
   margin: 0;
   font-size: 0.72rem;
   z-index: 20;
+  text-align: right;
 }
 .osm a {
+  display: inline-block;
+  margin-left: 0.25rem;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.75);
   padding: 0.05rem 0.4rem;
@@ -807,3 +810,41 @@ details.item summary {
   list-style: none;
 }
 
+
+/* ---- slider for the aerial photograph (help panel) */
+.photo-ctl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.4rem 0 1rem;
+  padding: 0.6rem 0.8rem 0.7rem;
+  border-radius: 10px;
+  background: var(--band, #eef3f4);
+}
+.photo-ctl label {
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+.photo-ctl output {
+  font-variant-numeric: tabular-nums;
+}
+.photo-ctl input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #1d6f99;
+}
+/* while the slider moves on a small screen, only the slider stays: the view behind shows the effect */
+@media (max-width: 759px) {
+  .panel.peek {
+    background: transparent;
+    box-shadow: none;
+  }
+  .panel.peek .close,
+  .panel.peek .content > div > :not(.photo-ctl) {
+    visibility: hidden;
+  }
+  .panel.peek .photo-ctl {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 10px rgba(23, 38, 43, 0.2);
+  }
+}
