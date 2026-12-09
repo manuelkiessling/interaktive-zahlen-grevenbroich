@@ -12,6 +12,7 @@
   import Kunst from './stories/Kunst.svelte';
   import Stolpersteine from './stories/Stolpersteine.svelte';
   import KurzNotiert from './stories/KurzNotiert.svelte';
+  import FlugTeaser from './lib/FlugTeaser.svelte';
   import { POPULATION, STAND } from './data';
   import { int } from './lib/format';
 
@@ -46,7 +47,7 @@
         {/each}
       </ol>
     </nav>
-    <p class="fly"><a href="flug/">Grevenbroich von oben: mit dem Flugzeug über die Stadt und ihre Zahlen fliegen</a></p>
+    <FlugTeaser />
   </div>
 </header>
 
@@ -131,23 +132,6 @@
   }
   ol a:hover {
     color: #a9d6ea;
-  }
-  .fly {
-    margin: 2rem 0 0;
-  }
-  .fly a {
-    display: inline-block;
-    padding: 0.7rem 1.1rem;
-    border-radius: 0.5rem;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    text-decoration: none;
-  }
-  .fly a:hover {
-    background: #d8e3e6;
   }
   .foot {
     background: var(--band);
