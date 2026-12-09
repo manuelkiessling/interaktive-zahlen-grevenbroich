@@ -1,0 +1,50 @@
+[
+ {
+  "stadt": "Celje",
+  "land": "Slowenien",
+  "region": "Savinjska",
+  "einwohnerzahl": "37.520 (2021)",
+  "flache": 22.7,
+  "prasentation": "-",
+  "geokoordinaten": {
+   "lon": 15.267588702737749,
+   "lat": 46.23763636786331
+  }
+ },
+ {
+  "stadt": "Kessel / Peel en Maas",
+  "land": "Niederlande",
+  "region": "Limburg",
+  "einwohnerzahl": "45.551 (2024)",
+  "flache": 161.35,
+  "prasentation": "www.peelenmaas.nl",
+  "geokoordinaten": {
+   "lon": 6.053328918234395,
+   "lat": 51.29339855215961
+  }
+ },
+ {
+  "stadt": "Saint-Chamond",
+  "land": "Frankreich",
+  "region": "Auvergne-Rhône-Alpes",
+  "einwohnerzahl": "35.586 (2022)",
+  "flache": 54.88,
+  "prasentation": "www.saint-chamond.fr",
+  "geokoordinaten": {
+   "lon": 4.514641553293775,
+   "lat": 45.47895448875272
+  }
+ },
+ {
+  "stadt": "Auerbach",
+  "land": "Deutschland",
+  "region": "Sachsen",
+  "einwohnerzahl": "17.427 (2023)",
+  "flache": 55.52,
+  "prasentation": "www.stadt-auerbach.de",
+  "geokoordinaten": {
+   "lon": 12.400686721926542,
+   "lat": 50.514684075000396
+  }
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "familienstand": "Verwitwet",
+  "personen_gesamt": 4625,
+  "mannlich": 931,
+  "weiblich": 3694
+ },
+ {
+  "familienstand": "Sonstige (z.B. Eintragung eines Wertes bei Anmeldung nicht  erfolgt)",
+  "personen_gesamt": 1579,
+  "mannlich": 972,
+  "weiblich": 607
+ },
+ {
+  "familienstand": "Ledig",
+  "personen_gesamt": 26367,
+  "mannlich": 14475,
+  "weiblich": 11892
+ },
+ {
+  "familienstand": "Aufgehobene Lebenspartnerschaft",
+  "personen_gesamt": 11,
+  "mannlich": 4,
+  "weiblich": 7
+ },
+ {
+  "familienstand": "Verheiratet",
+  "personen_gesamt": 31297,
+  "mannlich": 15704,
+  "weiblich": 15593
+ },
+ {
+  "familienstand": "Geschieden",
+  "personen_gesamt": 5203,
+  "mannlich": 2243,
+  "weiblich": 2960
+ },
+ {
+  "familienstand": "Lebenspartnerschaft",
+  "personen_gesamt": 41,
+  "mannlich": 22,
+  "weiblich": 19
+ }
+]

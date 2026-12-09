@@ -1,0 +1,482 @@
+[
+ {
+  "name_des_umzuges": "Rosenmontagsumzug",
+  "kommune": "Grevenbroich",
+  "ortsteil": "Allrath",
+  "start_strasse_plz_ort": "Allrather Platz, 41515 Grevenbroich",
+  "treffpunkt_evtl": "Allrather Platz",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.628331982249579,
+   "lat": 51.066077770676934
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "13:11:00",
+  "ggf_ziel": "Festzelt",
+  "veranstalter_evtl": "Tambourcorps \"In Treue fest\" Allrath",
+  "datum_uhrzeit": "2026-02-16T13:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kinderkarnevalszug",
+  "kommune": "Korschenbroich",
+  "ortsteil": "Kleinenbroich",
+  "start_strasse_plz_ort": "Matthiasstraße, 41352 Korschenbroich",
+  "treffpunkt_evtl": "Kirmesplatz",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.5556961262414415,
+   "lat": 51.19651530069036
+  },
+  "datum": "2026-02-13",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": "St. Sebastianus Bruderschaft, Jägerzug Lott-Jonn",
+  "datum_uhrzeit": "2026-02-13T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kinderkarnevalsumzug",
+  "kommune": "Neuss",
+  "ortsteil": "Norf",
+  "start_strasse_plz_ort": "Südstraße & Eichenallee, 41469 Neuss",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.731508785480784,
+   "lat": 51.15194484360984
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "11:11:00",
+  "ggf_ziel": "Dorfplatz",
+  "veranstalter_evtl": "Unser Norf e.V",
+  "datum_uhrzeit": "2026-02-14T11:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Meerbusch",
+  "ortsteil": "Nierst",
+  "start_strasse_plz_ort": "Stratumer Str. 56, 40668 Meerbusch",
+  "treffpunkt_evtl": "Festzelt",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.715193704455613,
+   "lat": 51.31532368989927
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "09:15:00",
+  "ggf_ziel": "Festzelt",
+  "veranstalter_evtl": "KG Kött on Kleen",
+  "datum_uhrzeit": "2026-02-16T09:15:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Grevenbroich",
+  "ortsteil": "Gustorf",
+  "start_strasse_plz_ort": "Erlenstraße, 41517 Grevenbroich-Gustorf",
+  "treffpunkt_evtl": "Erlenstraße/Ecke Christian-Kropp-Straße",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.570561300538894,
+   "lat": 51.07123827945772
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": "Närrischer Sprötz-Trupp Gustorf",
+  "datum_uhrzeit": "2026-02-16T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Grevenbroich",
+  "ortsteil": "Hemmerden",
+  "start_strasse_plz_ort": "Pfannenstraße/Maurisstraße, 41516 Grevenbroich",
+  "treffpunkt_evtl": "Maurisstraße",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.590301619427372,
+   "lat": 51.12463486947676
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "13:00:00",
+  "ggf_ziel": "Karnevalsfreunde Hemmerden",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T13:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Rommerskirchen",
+  "ortsteil": "Anstel",
+  "start_strasse_plz_ort": "Mühlenweg, 41569 Rommerskirchen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.708123254413143,
+   "lat": 51.06284095468004
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "11:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": "KG Anstelner Burgritter",
+  "datum_uhrzeit": "2026-02-16T11:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Stürzelberg",
+  "start_strasse_plz_ort": "Schulstraße, 41541 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.8242148908522955,
+   "lat": 51.13617272615682
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": "Schlustraße",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Straberg",
+  "start_strasse_plz_ort": "Waldstraße, 41542 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.760606703157503,
+   "lat": 51.0911056827227
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": "Linden-Kirch-Platz Nord",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Grevenbroich",
+  "ortsteil": "Orken",
+  "start_strasse_plz_ort": "Richard-Wagner-Straße,41515 Grevenbroich",
+  "treffpunkt_evtl": "Kirmesplatz Richard-Wagner-Straße",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.578211682234625,
+   "lat": 51.09717505288479
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "13:00:00",
+  "ggf_ziel": "Kirmesplatz",
+  "veranstalter_evtl": "GKG Griechländer Blau-Weiß e.V",
+  "datum_uhrzeit": "2026-02-14T13:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Neuss",
+  "ortsteil": "Holzheim",
+  "start_strasse_plz_ort": "Vereinsstraße &  Maximiliansstraße, 41472 Neuss",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.667559024581546,
+   "lat": 51.16475913154686
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "11:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-16T11:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Tulpensonntagszug",
+  "kommune": "Neuss",
+  "ortsteil": "Grefrath",
+  "start_strasse_plz_ort": "Mehrzweckhalle, Birkhofstraße",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.628436833197757,
+   "lat": 51.172399129507546
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Mehrzweckhalle",
+  "veranstalter_evtl": "Karnevalsfreunde 1970",
+  "datum_uhrzeit": "2026-02-15T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Dormagen",
+  "ortsteil": "Nievenheim",
+  "start_strasse_plz_ort": "Bertha-von-Suttner-Gesamtschule, Marie-Schlei-Straße 6",
+  "treffpunkt_evtl": "Berta von Suttner Gesamtschule",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.780012797597125,
+   "lat": 51.11964187323071
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:30:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:30:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Broich/Gohr",
+  "start_strasse_plz_ort": "Kirchplatz, 41542 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.718062162014548,
+   "lat": 51.10376131297117
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": "Karnevalsgesellschaft Gohrer und Broicher Turfgrafen",
+  "datum_uhrzeit": "2026-02-16T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Rommerskirchen",
+  "ortsteil": null,
+  "start_strasse_plz_ort": "Bahnstr. 1, 41569 Rommerskirchen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.701339242047754,
+   "lat": 51.0396296476431
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": "Dorf- und Festplatz",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Jüchen",
+  "ortsteil": "Otzenrath/Spenrath",
+  "start_strasse_plz_ort": "Baumstraße, 41363 Jüchen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.4692546788062275,
+   "lat": 51.10703002194836
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "15:33:00",
+  "ggf_ziel": "Festzelt",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-14T15:33:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Kaarst",
+  "ortsteil": "Büttgen",
+  "start_strasse_plz_ort": "Hermannistraße & Vom-Stein-Straße, 41564 Kaarst",
+  "treffpunkt_evtl": "Hermannienstr./ Ecke Driescher str.",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.6109104399110485,
+   "lat": 51.1974435948475
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Olympiastraße",
+  "veranstalter_evtl": "BKG 5 Aape",
+  "datum_uhrzeit": "2026-02-16T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Zons",
+  "start_strasse_plz_ort": "Rheintor, 41541 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.851165440152182,
+   "lat": 51.12275209877835
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-16T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Korschenbroich",
+  "ortsteil": "Innenstadt/Neersbroich",
+  "start_strasse_plz_ort": "Bruchstraße 37, 41352 Korschenbroich",
+  "treffpunkt_evtl": "Clubhaus der Sportsfreunde Neersbroich",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.494168612922546,
+   "lat": 51.18162479551355
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "13:11:00",
+  "ggf_ziel": "Festzelt auf dem Matthias-Hoeren-Platz",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T13:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Delhoven",
+  "start_strasse_plz_ort": "Josef-Steins-Straße, 41540 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.780313604340738,
+   "lat": 51.0771178672536
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:00:00",
+  "ggf_ziel": "Josef-Steins-Straße",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalszug",
+  "kommune": "Dormagen",
+  "ortsteil": "Delrath",
+  "start_strasse_plz_ort": "Im Grund, 41542 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.78536473992502,
+   "lat": 51.12889106707964
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Dorfplatz",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-14T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kinderkarnevalsumzug",
+  "kommune": "Meerbusch",
+  "ortsteil": "Lank",
+  "start_strasse_plz_ort": "Kemperallee 6, 40668 Meerbusch",
+  "treffpunkt_evtl": "Pastor-Jacobs-Schule",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.678456812950867,
+   "lat": 51.306093831183986
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "15:00:00",
+  "ggf_ziel": "Pastor-Jacobs-Schule",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-14T15:00:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Rosenmontagsumzug",
+  "kommune": "Jüchen",
+  "ortsteil": "Gierath-Gubberath",
+  "start_strasse_plz_ort": "Ulmenstraße, 41363 Jüchen",
+  "treffpunkt_evtl": "Brunnenplatz",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.540524384105232,
+   "lat": 51.104202462988894
+  },
+  "datum": "2026-02-16",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Festzelt an der Gubberather Straße",
+  "veranstalter_evtl": "Karnevalsgesellgaschaft Rot-Weiss Gierath",
+  "datum_uhrzeit": "2026-02-16T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Jüchen",
+  "ortsteil": "Jüchen& Garzweiler",
+  "start_strasse_plz_ort": "Markt, 41363 Jüchen",
+  "treffpunkt_evtl": "Marktplatz",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.503488411070939,
+   "lat": 51.10063112061396
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Peter-Giesen-Halle",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Neuss",
+  "ortsteil": "Hoisten",
+  "start_strasse_plz_ort": "Welderstraße 5, 41469 Neuss",
+  "treffpunkt_evtl": "Kimesplatz Hoisten",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.702378181075393,
+   "lat": 51.14332955378908
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": "KV Anne Theke",
+  "datum_uhrzeit": "2026-02-14T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Eintopfsamstag-Umzug",
+  "kommune": "Dormagen",
+  "ortsteil": "Innenstadt",
+  "start_strasse_plz_ort": "Walhovener Str. 13, 41539 Dormagen",
+  "treffpunkt_evtl": "Schützenplatz an der Bürger-Schützen-Allee, Dormagen",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.843538961122072,
+   "lat": 51.097025701861035
+  },
+  "datum": "2026-02-14",
+  "start_uhrzeit": "14:11:00",
+  "ggf_ziel": "Walhovener Str. 13,",
+  "veranstalter_evtl": "KG Ahl Dormagener Junge von 1979",
+  "datum_uhrzeit": "2026-02-14T14:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kids & Konfetti",
+  "kommune": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "start_strasse_plz_ort": "Schlossstraße, 41515 Grevenbroich",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.58573764163394,
+   "lat": 51.08605435486115
+  },
+  "datum": "2026-02-12",
+  "start_uhrzeit": "09:45:00",
+  "ggf_ziel": "Stadion",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-12T09:45:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kappessonntagzug",
+  "kommune": "Neuss",
+  "ortsteil": "Innenstadt",
+  "start_strasse_plz_ort": "Oberstraße 91, 41460 Neuss",
+  "treffpunkt_evtl": "Oberstraße (Kreishaus- Stadthalle)",
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.6970869431211835,
+   "lat": 51.195317015193844
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "13:11:00",
+  "ggf_ziel": "Oberstraße",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T13:11:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Karnevalsumzug",
+  "kommune": "Dormagen",
+  "ortsteil": "Hackenbroich",
+  "start_strasse_plz_ort": "Stommelner Straße, 41540 Dormagen",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.804352562012659,
+   "lat": 51.06359718399158
+  },
+  "datum": "2026-02-15",
+  "start_uhrzeit": "10:30:00",
+  "ggf_ziel": "Stommelner Straße",
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-15T10:30:00+00:00"
+ },
+ {
+  "name_des_umzuges": "Kinderumzug",
+  "kommune": "Neuss",
+  "ortsteil": "Innenstadt",
+  "start_strasse_plz_ort": "Platz am Niedertor 6, 41460 Neuss",
+  "treffpunkt_evtl": null,
+  "koordinaten_des_treffpunkts": {
+   "lon": 6.685701580932644,
+   "lat": 51.2002606761509
+  },
+  "datum": "2026-02-07",
+  "start_uhrzeit": "13:11:00",
+  "ggf_ziel": null,
+  "veranstalter_evtl": null,
+  "datum_uhrzeit": "2026-02-07T13:11:00+00:00"
+ }
+]

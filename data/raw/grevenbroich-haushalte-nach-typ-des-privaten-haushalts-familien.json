@@ -1,0 +1,27 @@
+[
+ {
+  "haushaltstyp": "Paare ohne Kind(er)",
+  "anzahl": 8185,
+  "id": 27.3
+ },
+ {
+  "haushaltstyp": "Mehrpersonenhaushalte ohne\nKernfamilie",
+  "anzahl": 658,
+  "id": 2.2
+ },
+ {
+  "haushaltstyp": "Einpersonenhaushalte\n(Singlehaushalte)",
+  "anzahl": 11682,
+  "id": 39
+ },
+ {
+  "haushaltstyp": "Paare mit Kind(ern)",
+  "anzahl": 7087,
+  "id": 23.7
+ },
+ {
+  "haushaltstyp": "Alleinerziehende Elternteile",
+  "anzahl": 2333,
+  "id": 7.8
+ }
+]

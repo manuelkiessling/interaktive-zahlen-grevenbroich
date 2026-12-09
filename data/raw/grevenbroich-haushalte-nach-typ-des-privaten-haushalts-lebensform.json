@@ -1,0 +1,37 @@
+[
+ {
+  "haushaltstyp": "Eingetragene\nLebenspartnerschaften",
+  "anzahl": 14,
+  "id": 0
+ },
+ {
+  "haushaltstyp": "Nichteheliche\nLebensgemeinschaften",
+  "anzahl": 1909,
+  "id": 6.4
+ },
+ {
+  "haushaltstyp": "Alleinerziehende Väter",
+  "anzahl": 477,
+  "id": 1.6
+ },
+ {
+  "haushaltstyp": "Einpersonenhaushalte\n(Singlehaushalte)",
+  "anzahl": 11682,
+  "id": 39
+ },
+ {
+  "haushaltstyp": "Ehepaare",
+  "anzahl": 13348,
+  "id": 44.6
+ },
+ {
+  "haushaltstyp": "Alleinerziehende Mütter",
+  "anzahl": 1853,
+  "id": 6.2
+ },
+ {
+  "haushaltstyp": "Mehrpersonenhaushalte ohne\nKernfamilie",
+  "anzahl": 658,
+  "id": 2.2
+ }
+]

@@ -1,0 +1,167 @@
+[
+ {
+  "schule": "Katholische Grundschule St. Josef",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Südstadt",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Erftwerkstr. 50",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 163074",
+  "e_mail": "ogs-st-josef@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.603870989005758,
+   "lat": 51.08122335
+  }
+ },
+ {
+  "schule": "Katholische Grundschule St. Martin",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Stadtmitte",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Graf-Kessel-Str. 13",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 2136487",
+  "e_mail": "ogs-st-martin@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.5853862,
+   "lat": 51.088356
+  }
+ },
+ {
+  "schule": "Erich Kästner-Schule",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Elsen",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Hebbelstraße 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 2159788",
+  "e_mail": "ogs-eks@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.5689325618576255,
+   "lat": 51.0927686
+  }
+ },
+ {
+  "schule": "Katholische Grundschule Arche Noah",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Noithausen",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Fröbelstr. 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 4769828",
+  "e_mail": "ogs-arche-noah@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.581574944546745,
+   "lat": 51.105173199999996
+  }
+ },
+ {
+  "schule": "Gemeinschaftsgrundschule Kapellen-Hemmerden",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Hemmerden",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Schulstr. 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "telefon": "02182 / 8245764",
+  "e_mail": "ogs-hemmerden@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.590929475329036,
+   "lat": 51.124804850000004
+  }
+ },
+ {
+  "schule": "Gemeinschaftsgrundschule Kapellen-Hemmerden",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Kapellen",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "St. Johannis-Str. 8",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "telefon": "02182 / 5782996",
+  "e_mail": "ogs-kapellen@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.620010234787482,
+   "lat": 51.1272992
+  }
+ },
+ {
+  "schule": "Gebrüder-Grimm-Schule",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Wevelinghoven",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Oststr. 20",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 71906",
+  "e_mail": "ogs-ggs@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.623274941765059,
+   "lat": 51.10551795
+  }
+ },
+ {
+  "schule": "Jakobus-Schule",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Neukirchen",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "An den Hecken 4",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "telefon": "02182 / 885791",
+  "e_mail": "ogs-jakobus@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.684987262181304,
+   "lat": 51.12080985
+  }
+ },
+ {
+  "schule": "Viktoria-Schule Frimmersdorf / Neurath",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Frimmersdorf",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Josef-Lützenkirchen-Str. 39",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 282170",
+  "e_mail": "ogs-viktoria@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.573211173097816,
+   "lat": 51.04695825
+  }
+ },
+ {
+  "schule": "Gemeinschaftsgrundschule Erftaue",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Gustorf",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Hünseler Str. 3",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "telefon": "02181 / 48881",
+  "e_mail": "ogs-erftaue@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.5685540736768795,
+   "lat": 51.06928945
+  }
+ },
+ {
+  "schule": "Grundschule am Welchenberg",
+  "betreuungsangebot": "Offene Ganztagsschule",
+  "stadtteil": "Neuenhausen",
+  "trager": "Evangelischer Verein für Jugend- und Familienhilfe e.V.",
+  "strasse": "Willibrordusstraße 2",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "telefon": "0174 - 2454426",
+  "e_mail": "ogs-welchenberg@jugend-und-familienhilfe.de",
+  "geokoordinaten": {
+   "lon": 6.591967493688796,
+   "lat": 51.07182225
+  }
+ }
+]

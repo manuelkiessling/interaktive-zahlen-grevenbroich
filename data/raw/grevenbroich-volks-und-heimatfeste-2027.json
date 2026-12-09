@@ -1,0 +1,244 @@
+[
+ {
+  "monat": "2027-04",
+  "stadtteil": "Münchrath",
+  "veranstaltung": "Kirmes",
+  "datum": "23.04. - 26.04.2027",
+  "informationen": "https://www.münchrath.org/",
+  "kirmesplatz": {
+   "lon": 6.6645229488565265,
+   "lat": 51.13232397026306
+  }
+ },
+ {
+  "monat": "2027-05",
+  "stadtteil": "Hülchrath",
+  "veranstaltung": "Schützenfest",
+  "datum": "27.05. - 31.05.2027",
+  "informationen": "https://www.sankt-sebastianus-huelchrath.de/",
+  "kirmesplatz": {
+   "lon": 6.65886307231579,
+   "lat": 51.12527246650377
+  }
+ },
+ {
+  "monat": "2027-06",
+  "stadtteil": "Kapellen",
+  "veranstaltung": "Schützenfest",
+  "datum": "04.06. - 08.06.2027",
+  "informationen": "https://bsv-kapellen.de/",
+  "kirmesplatz": {
+   "lon": 6.623680067659863,
+   "lat": 51.12543716005661
+  }
+ },
+ {
+  "monat": "2027-08",
+  "stadtteil": "Langwaden",
+  "veranstaltung": "Kirmes",
+  "datum": "30.07. - 02.08.2027",
+  "informationen": "http://www.langwaden.de/",
+  "kirmesplatz": {
+   "lon": 6.649703919961058,
+   "lat": 51.11674177100496
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Neurath",
+  "veranstaltung": "Schützenfest",
+  "datum": "10.09. - 13.09.2027",
+  "informationen": "https://www.bsv-neurath.de/",
+  "kirmesplatz": {
+   "lon": 6.5890649040155065,
+   "lat": 51.04192512316942
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Laach",
+  "veranstaltung": "Schützenfest",
+  "datum": "17.09. - 20.09.2027",
+  "informationen": "https://vhv-laach.de/",
+  "kirmesplatz": {
+   "lon": 6.569206057228573,
+   "lat": 51.083652859507524
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Frimmersdorf",
+  "veranstaltung": "Schützenfest",
+  "datum": "18.09. - 21.09.2027",
+  "informationen": "https://www.buergerverein-frimmersdorf.de/",
+  "kirmesplatz": {
+   "lon": 6.5781912494887145,
+   "lat": 51.048127508036345
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Gustorf",
+  "veranstaltung": "Schützenfest",
+  "datum": "24.09. - 27.09.2027",
+  "informationen": "https://bsvgustorf.de/",
+  "kirmesplatz": {
+   "lon": 6.5729921882430435,
+   "lat": 51.07073982615281
+  }
+ },
+ {
+  "monat": "2027-06",
+  "stadtteil": "Noithausen",
+  "veranstaltung": "Schützenfest",
+  "datum": "11.06. - 14.06.2027",
+  "informationen": "https://www.bsv-noithausen.de/",
+  "kirmesplatz": {
+   "lon": 6.581077629211067,
+   "lat": 51.106313535519675
+  }
+ },
+ {
+  "monat": "2027-06",
+  "stadtteil": "Südstadt",
+  "veranstaltung": "Schützenfest",
+  "datum": "18.06. - 21.06.2027",
+  "informationen": "https://www.gemeinschaft-der-südstadt-1949.de/",
+  "kirmesplatz": {
+   "lon": 6.6111712710230615,
+   "lat": 51.07947972184331
+  }
+ },
+ {
+  "monat": "2027-07",
+  "stadtteil": "Hemmerden",
+  "veranstaltung": "Schützenfest",
+  "datum": "02.07. - 05.07.2027",
+  "informationen": "http://www.bruderschaft-hemmerden.de/",
+  "kirmesplatz": {
+   "lon": 6.590806379181514,
+   "lat": 51.12583815134903
+  }
+ },
+ {
+  "monat": "2027-07",
+  "stadtteil": "Gindorf",
+  "veranstaltung": "Broerfest",
+  "datum": "09.07. - 12.07.2027",
+  "informationen": "https://www.bruderschaft-gindorf.de/",
+  "kirmesplatz": {
+   "lon": 6.5717927117361405,
+   "lat": 51.064119582431125
+  }
+ },
+ {
+  "monat": "2027-08",
+  "stadtteil": "Neuenhausen",
+  "veranstaltung": "Schützenfest",
+  "datum": "07.08. - 10.08.2027",
+  "informationen": "https://www.bruderschaft-neuenhausen.de/",
+  "kirmesplatz": {
+   "lon": 6.593510742290943,
+   "lat": 51.07107225280994
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Stadtmitte",
+  "veranstaltung": "Schützenfest",
+  "datum": "03.09. - 07.09.2027",
+  "informationen": "http://www.bsv-grevenbroich.de/",
+  "kirmesplatz": {
+   "lon": 6.583920897530334,
+   "lat": 51.088204421353055
+  }
+ },
+ {
+  "monat": "2027-05",
+  "stadtteil": "Neukirchen",
+  "veranstaltung": "Schützenfest",
+  "datum": "08.05. - 11.05.2027",
+  "informationen": "https://bsv-neukirchen.com/",
+  "kirmesplatz": {
+   "lon": 6.6794235698435696,
+   "lat": 51.12212776279181
+  }
+ },
+ {
+  "monat": "2027-07",
+  "stadtteil": "Barrenstein",
+  "veranstaltung": "Schützenfest",
+  "datum": "03.07. - 06.07.2027",
+  "informationen": "https://www.bsv-barrenstein.de/",
+  "kirmesplatz": {
+   "lon": 6.640514118381832,
+   "lat": 51.07543422955211
+  }
+ },
+ {
+  "monat": "2027-07",
+  "stadtteil": "Orken",
+  "veranstaltung": "Schützenfest",
+  "datum": "24.07. - 27.07.2027",
+  "informationen": "http://www.bsv-orken.de/",
+  "kirmesplatz": {
+   "lon": 6.576739575004202,
+   "lat": 51.09452189745414
+  }
+ },
+ {
+  "monat": "2027-08",
+  "stadtteil": "Wevelinghoven",
+  "veranstaltung": "Schützenfest",
+  "datum": "20.08. - 24.08.2027",
+  "informationen": "http://home.bsv-wevelinghoven.info/",
+  "kirmesplatz": {
+   "lon": 6.623898032475653,
+   "lat": 51.10622770482278
+  }
+ },
+ {
+  "monat": "2027-09",
+  "stadtteil": "Allrath",
+  "veranstaltung": "Schützenfest",
+  "datum": "25.09. - 28.09.2027",
+  "informationen": "http://www.bsv-allrath.de/",
+  "kirmesplatz": {
+   "lon": 6.624544847348628,
+   "lat": 51.06628953459958
+  }
+ },
+ {
+  "monat": "2027-10",
+  "stadtteil": "Elsen",
+  "veranstaltung": "Klompenkirmes",
+  "datum": "02.10. - 05.10.2027",
+  "informationen": "https://klompenkirmes-elsen.de/",
+  "kirmesplatz": {
+   "lon": 6.568229130872345,
+   "lat": 51.09159064160771
+  }
+ },
+ {
+  "monat": "2027-10",
+  "stadtteil": "Elfgen",
+  "veranstaltung": "Schützenfest",
+  "datum": "08.10. - 11.10.2027",
+  "informationen": "http://www.bsv-elfgen-belmen.de/",
+  "kirmesplatz": {
+   "lon": 6.568968769228019,
+   "lat": 51.08397802978366
+  }
+ },
+ {
+  "monat": "2027-10",
+  "stadtteil": "Hemmerden",
+  "veranstaltung": "Spätkirmes",
+  "datum": "09.10. - 10.10.2027",
+  "informationen": "http://www.bruderschaft-hemmerden.de/",
+  "kirmesplatz": {
+   "lon": 6.590806379181514,
+   "lat": 51.12583815134903
+  }
+ }
+]

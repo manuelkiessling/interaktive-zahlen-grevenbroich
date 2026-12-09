@@ -1,0 +1,107 @@
+[
+ {
+  "name": "Seniorengemeinschaft St. Andreas (für Männer)",
+  "trager": "Netzwerk Mensch, Kloster Langwaden",
+  "konfession": "katholisch",
+  "platze": 29,
+  "stadtteil": "Langwaden",
+  "strasse": "Kloster Langwaden",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 880231,\nE-Mail: netzwerkmensch@klosterlangwaden.de,\nInternet: klosterlangwaden.de/netzwerk-mensch/seniorengemeinschaft-st-andreas.html",
+  "geokoordinaten": {
+   "lon": 6.6461111,
+   "lat": 51.1172704
+  }
+ },
+ {
+  "name": "Seniorenhaus Lindenhof",
+  "trager": "Rheinland Klinikum GmbH",
+  "konfession": "konfessionslos",
+  "platze": 100,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Auf der Schanze 3",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 2340,\nInternet: www.lindenhof-grevenbroich.de",
+  "geokoordinaten": {
+   "lon": 6.594500286312659,
+   "lat": 51.08608695
+  }
+ },
+ {
+  "name": "Seniorenzentrum Lindencarré",
+  "trager": "Pro Talis GmbH",
+  "konfession": "konfessionslos",
+  "platze": 137,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Hundhausenstr. 11",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 4755 - 0,\nE-Mail: lindencare@pro-talis.de,\nInternet: www.pro-talis.de/pflege-grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.5996939,
+   "lat": 51.0876478
+  }
+ },
+ {
+  "name": "Haus St. Martinus",
+  "trager": "St. Augustinus-Seniorenhilfe gGmbH",
+  "konfession": "katholisch",
+  "platze": 80,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Klosterweg 1",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 228420,\nE-Mail: info@seniorenwohnstift-st-martinus.de,\nInternet: www.martinus-haus-st.de",
+  "geokoordinaten": {
+   "lon": 6.623243698119564,
+   "lat": 51.10977165
+  }
+ },
+ {
+  "name": "Albert-Schweitzer-Haus",
+  "trager": "Diakonie Rhein-Kreis Neuss",
+  "konfession": "evangelisch",
+  "platze": 135,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Am Ständehaus 10",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 605 - 1,\nInternet: www.diakonie-rkn.de/seniorenzentrum-albert-schweitzer-haus/",
+  "geokoordinaten": {
+   "lon": 6.591891706510417,
+   "lat": 51.08522865
+  }
+ },
+ {
+  "name": "Seniorenzentrum St. Barbara",
+  "trager": "Caritasverband Rhein-Kreis Neuss",
+  "konfession": "katholisch",
+  "platze": 80,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Montanusstr. 42",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 23802,\nE-Mail: barbara@caritas-neuss.de,\nInternet: www.caritas-neuss.de/hilfen-beratung/senioren-pflege/caritashaeuser/caritashaus-st.-barbara/",
+  "geokoordinaten": {
+   "lon": 6.595946817410091,
+   "lat": 51.0901643
+  }
+ },
+ {
+  "name": "Seniorenzentrum Bernardus",
+  "trager": "Alloheim Senioren-Residenzen SE",
+  "konfession": "konfessionslos",
+  "platze": 80,
+  "stadtteil": "Elsen",
+  "strasse": "Mathias-Esser-Straße 21",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "kontakt": "Telefon: 02181 / 2134 - 000,\nE-Mail: grevenbroich@alloheim.de,\nInternet: www.alloheim.de/pflege-grevenbroich-bernardus",
+  "geokoordinaten": {
+   "lon": 6.57233415616569,
+   "lat": 51.0889083
+  }
+ }
+]

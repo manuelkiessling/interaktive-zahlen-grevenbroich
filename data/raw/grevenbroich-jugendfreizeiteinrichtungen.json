@@ -1,0 +1,122 @@
+[
+ {
+  "name_einrichtung": "Jugendtreff St. Josef (GOT)",
+  "trager": "Kath. Kirchengemeinde St. Josef Südstadt",
+  "adresse_standort": "An St. Josef 1",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Südstadt",
+  "mail": "Jugendtreff-St.Josef@got-grevenbroich.de",
+  "webseite": "kath-gv-roki.de"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Grevenbroich",
+  "adresse_standort": "Markusplatz 13",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "ortsteil": "Gustorf",
+  "mail": "sabine.koch@ekir.de",
+  "webseite": "ekir.de"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Wevelinghoven",
+  "adresse_standort": "Landsbergerstr. 26",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Neukirchen",
+  "mail": "silke.lermann@ekir.de",
+  "webseite": "ekir.de"
+ },
+ {
+  "name_einrichtung": "Jugendhilfezentrum Alte Feuerwache",
+  "trager": "Stadt Grevenbroich",
+  "adresse_standort": "Schloßstraße 12",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "mail": "info@junges-gv.de",
+  "webseite": "junges-gv.de"
+ },
+ {
+  "name_einrichtung": "Café Kultus",
+  "trager": "Kath. Jugendagentur Düsseldorf",
+  "adresse_standort": "Ostwall 16",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "mail": "Stefan.Wehlings@kja-duesseldorf.de",
+  "webseite": "kja-duesseldorf.de"
+ },
+ {
+  "name_einrichtung": "Jugendkunstschule Grevenbroich",
+  "trager": "Kinder- und Jugendhilfe gGmbH",
+  "adresse_standort": "Bergheimerstr. 44",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "mail": "info@juks-gv.de",
+  "webseite": "juks-gv.de"
+ },
+ {
+  "name_einrichtung": "Kleine Offene Tür",
+  "trager": "Kath. Kirchengemeinde St. Clemens Kapellen",
+  "adresse_standort": "Kurze Straße 41",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Kapellen",
+  "mail": "johannes.kronen@pg-niedererft.de",
+  "webseite": "kath-gv-roki.de/kirche-vor-ort/grevenbroich-niedererft/index.html"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Wevelinghoven",
+  "adresse_standort": "Sankt-Johannis-Straße 9",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Kapellen",
+  "mail": "silke.lermann@ekir.de",
+  "webseite": "ekir.de"
+ },
+ {
+  "name_einrichtung": "Rheinflanke Treff",
+  "trager": "Rheinflanke gGmbH",
+  "adresse_standort": "Schloßstraße 12",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "mail": "marianne.blankenstein@rheinflanke.de",
+  "webseite": "https://rheinflanke.de/grevenbroich/"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Wevelinghoven",
+  "adresse_standort": "Burgstr. 4",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Wevelinghoven",
+  "mail": "silke.lermann@ekir.de",
+  "webseite": "wevelinghoven.ekir.de"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Grevenbroich",
+  "adresse_standort": "Graf-Kessel-Str. 7",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Innenstadt",
+  "mail": null,
+  "webseite": "ekir.de"
+ },
+ {
+  "name_einrichtung": "Offene Tür",
+  "trager": "Evangelische Kirchengemeinde Grevenbroich",
+  "adresse_standort": "Martin-Luther-Str. 1",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "ortsteil": "Neurath",
+  "mail": null,
+  "webseite": "ekir.de"
+ }
+]

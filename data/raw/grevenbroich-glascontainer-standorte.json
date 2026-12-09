@@ -1,0 +1,812 @@
+[
+ {
+  "nr": 1,
+  "stadtteil": "Allrath",
+  "strasse": "Allrather Platz",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.628288493272864,
+   "lat": 51.066009191445204
+  }
+ },
+ {
+  "nr": 2,
+  "stadtteil": "Allrath",
+  "strasse": "Bongarder Straße",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.624590131433078,
+   "lat": 51.0662132248743
+  }
+ },
+ {
+  "nr": 3,
+  "stadtteil": "Barrenstein",
+  "strasse": "Wevelinghovener Straße",
+  "standort": "Schützenhalle",
+  "koordinaten": {
+   "lon": 6.625568914749703,
+   "lat": 51.085368800601366
+  }
+ },
+ {
+  "nr": 4,
+  "stadtteil": "Busch",
+  "strasse": "Weilerbuschstraße",
+  "standort": "Hnr. 5",
+  "koordinaten": {
+   "lon": 6.596962465348553,
+   "lat": 51.14631989926621
+  }
+ },
+ {
+  "nr": 5,
+  "stadtteil": "Elsen",
+  "strasse": "Am Hammerwerk",
+  "standort": "Parkplatz Dross",
+  "koordinaten": {
+   "lon": 6.575045636596151,
+   "lat": 51.09049820984311
+  }
+ },
+ {
+  "nr": 6,
+  "stadtteil": "Elsen",
+  "strasse": "Auf dem Grießen / Am Klostereck",
+  "standort": "Buswendeplatz",
+  "koordinaten": {
+   "lon": 6.563232293577183,
+   "lat": 51.093319253768996
+  }
+ },
+ {
+  "nr": 7,
+  "stadtteil": "Elsen",
+  "strasse": "Deutsch-Ritter-Allee",
+  "standort": "ALDI-Markt",
+  "koordinaten": {
+   "lon": 6.573763211457162,
+   "lat": 51.08583489187816
+  }
+ },
+ {
+  "nr": 8,
+  "stadtteil": "Elsen",
+  "strasse": "Deutsch-Ritter-Allee",
+  "standort": "Kirmesplatz Elsen",
+  "koordinaten": {
+   "lon": 6.568380635943998,
+   "lat": 51.08814127216404
+  }
+ },
+ {
+  "nr": 9,
+  "stadtteil": "Elsen",
+  "strasse": "Deutsch-Ritter-Allee",
+  "standort": "Kirmesplatz Elsen",
+  "koordinaten": {
+   "lon": 6.568380635943998,
+   "lat": 51.08814127216404
+  }
+ },
+ {
+  "nr": 10,
+  "stadtteil": "Elsen",
+  "strasse": "Im Buschfeld",
+  "standort": "Stellplätze, gegenüber Hnr. 38",
+  "koordinaten": {
+   "lon": 6.558583402150714,
+   "lat": 51.092277558631174
+  }
+ },
+ {
+  "nr": 11,
+  "stadtteil": "Elsen",
+  "strasse": "Im Buschfeld / Rheydter Straße",
+  "standort": "Parkplatz, gegenüber von Hnr.  2",
+  "koordinaten": {
+   "lon": 6.561796209235626,
+   "lat": 51.09343655215022
+  }
+ },
+ {
+  "nr": 12,
+  "stadtteil": "Elsen",
+  "strasse": "Konrad-Thomas-Straße / Vom-Rath-Straße",
+  "standort": "an der Elsbachbrücke",
+  "koordinaten": {
+   "lon": 6.571933926286554,
+   "lat": 51.089792200385624
+  }
+ },
+ {
+  "nr": 13,
+  "stadtteil": "Frimmersdorf",
+  "strasse": "An der Erfthalle",
+  "standort": "Parkplatz am Ascheplatz",
+  "koordinaten": {
+   "lon": 6.577419062742356,
+   "lat": 51.0480125780947
+  }
+ },
+ {
+  "nr": 14,
+  "stadtteil": "Frimmersdorf",
+  "strasse": "An St. Martin",
+  "standort": "Altenpark",
+  "koordinaten": {
+   "lon": 6.576461139329647,
+   "lat": 51.04430344883008
+  }
+ },
+ {
+  "nr": 15,
+  "stadtteil": "Frimmersdorf",
+  "strasse": "Friedhofstraße",
+  "standort": "Parkplatz gegenüber dem Friedhof",
+  "koordinaten": {
+   "lon": 6.576009388060287,
+   "lat": 51.0422161596918
+  }
+ },
+ {
+  "nr": 16,
+  "stadtteil": "Frimmersdorf",
+  "strasse": "Gustorfer Straße / Erftstraße",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.570109623345951,
+   "lat": 51.04578145001809
+  }
+ },
+ {
+  "nr": 17,
+  "stadtteil": "Frimmersdorf",
+  "strasse": "Kasterstraße",
+  "standort": "Kindergarten",
+  "koordinaten": {
+   "lon": 6.5744254486853055,
+   "lat": 51.0456952823036
+  }
+ },
+ {
+  "nr": 18,
+  "stadtteil": "Gewerbegebiet Ost",
+  "strasse": "Benzstraße",
+  "standort": "Hnr. 1, NOEX-Zerlegezentrum",
+  "koordinaten": {
+   "lon": 6.615483180172323,
+   "lat": 51.08505636323936
+  }
+ },
+ {
+  "nr": 19,
+  "stadtteil": "Gindorf",
+  "strasse": "Am Schillingshof / Grubenstraße",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.561497140787789,
+   "lat": 51.06583276043028
+  }
+ },
+ {
+  "nr": 20,
+  "stadtteil": "Gindorf",
+  "strasse": "Zur Wassermühle",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.573129470162668,
+   "lat": 51.064317166194165
+  }
+ },
+ {
+  "nr": 21,
+  "stadtteil": "Gustorf",
+  "strasse": "Auf dem Wiler",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.567915839272218,
+   "lat": 51.07138004239358
+  }
+ },
+ {
+  "nr": 22,
+  "stadtteil": "Gustorf",
+  "strasse": "Eichenweg",
+  "standort": "Hochhaus",
+  "koordinaten": {
+   "lon": 6.567920674495786,
+   "lat": 51.07749827934243
+  }
+ },
+ {
+  "nr": 23,
+  "stadtteil": "Gustorf",
+  "strasse": "Josef-Bremer-Platz (Erlenstraße)",
+  "standort": "links neben dem Gebäude",
+  "koordinaten": {
+   "lon": 6.569435199347679,
+   "lat": 51.06702263377721
+  }
+ },
+ {
+  "nr": 24,
+  "stadtteil": "Gustorf",
+  "strasse": "Schellestraße",
+  "standort": "Marktplatz",
+  "koordinaten": {
+   "lon": 6.566984370474375,
+   "lat": 51.06884797332912
+  }
+ },
+ {
+  "nr": 25,
+  "stadtteil": "Hemmerden",
+  "strasse": "Goldregenstraße",
+  "standort": "Zufahrt Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.5914785086921315,
+   "lat": 51.12642389083653
+  }
+ },
+ {
+  "nr": 26,
+  "stadtteil": "Hemmerden",
+  "strasse": "Josefstraße / Sebastianusstraße",
+  "standort": "Friedhof",
+  "koordinaten": {
+   "lon": 6.595405610958258,
+   "lat": 51.127607812200395
+  }
+ },
+ {
+  "nr": 27,
+  "stadtteil": "Hemmerden",
+  "strasse": "Kästnerstraße / Schrieverspfad",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.585012477754266,
+   "lat": 51.12148020635411
+  }
+ },
+ {
+  "nr": 28,
+  "stadtteil": "Hemmerden",
+  "strasse": "Landstraße",
+  "standort": "Hnr. 16 / Parkplatz",
+  "koordinaten": {
+   "lon": 6.589768217272928,
+   "lat": 51.12111727904308
+  }
+ },
+ {
+  "nr": 29,
+  "stadtteil": "Hülchrath",
+  "strasse": "Auf der Heide",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.658421808470485,
+   "lat": 51.12529321847473
+  }
+ },
+ {
+  "nr": 30,
+  "stadtteil": "Kapellen",
+  "strasse": "Industriestraße",
+  "standort": "hinter der P+R Anlage",
+  "koordinaten": {
+   "lon": 6.622695607304188,
+   "lat": 51.13152882297103
+  }
+ },
+ {
+  "nr": 31,
+  "stadtteil": "Kapellen",
+  "strasse": "Neusser Straße / Ermlandstraße",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.62948811571682,
+   "lat": 51.131671238796976
+  }
+ },
+ {
+  "nr": 32,
+  "stadtteil": "Kapellen",
+  "strasse": "Philipp-Reis-Straße",
+  "standort": "Abzweig Auf den Hundert Morgen",
+  "koordinaten": {
+   "lon": 6.611860348218699,
+   "lat": 51.13082739248886
+  }
+ },
+ {
+  "nr": 33,
+  "stadtteil": "Kapellen",
+  "strasse": "Friedrichstraße",
+  "standort": "Ortsende Kapellen",
+  "koordinaten": {
+   "lon": 6.605558580750082,
+   "lat": 51.120246599312004
+  }
+ },
+ {
+  "nr": 34,
+  "stadtteil": "Kapellen",
+  "strasse": "Talstraße",
+  "standort": "Parkplatz am Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.625152857970517,
+   "lat": 51.12611915372748
+  }
+ },
+ {
+  "nr": 35,
+  "stadtteil": "Kapellen",
+  "strasse": "Weimarstraße",
+  "standort": "Parkplatz Sportplatz",
+  "koordinaten": {
+   "lon": 6.619780702979521,
+   "lat": 51.12322195395854
+  }
+ },
+ {
+  "nr": 36,
+  "stadtteil": "Laach",
+  "strasse": "Bergheimer Straße",
+  "standort": "Weg links hinter Hnr. 135, Ortsausgang Richtung Gustorf",
+  "koordinaten": {
+   "lon": 6.569579157212091,
+   "lat": 51.08127543253147
+  }
+ },
+ {
+  "nr": 37,
+  "stadtteil": "Langwaden",
+  "strasse": "Schloss Langwaden",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.648681245171273,
+   "lat": 51.117856035477836
+  }
+ },
+ {
+  "nr": 38,
+  "stadtteil": "Münchrath",
+  "strasse": "Auf der Metzenheide",
+  "standort": "Ortseingang Münchrath",
+  "koordinaten": {
+   "lon": 6.65734996462868,
+   "lat": 51.12981493847843
+  }
+ },
+ {
+  "nr": 39,
+  "stadtteil": "Neu-Elfgen",
+  "strasse": "An St. Georg",
+  "standort": "Wendehammer",
+  "koordinaten": {
+   "lon": 6.569269080109147,
+   "lat": 51.084891700208885
+  }
+ },
+ {
+  "nr": 40,
+  "stadtteil": "Neuenhausen",
+  "strasse": "Am Welchenberg / Hauptstraße",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.58385624697846,
+   "lat": 51.06754169834444
+  }
+ },
+ {
+  "nr": 41,
+  "stadtteil": "Neuenhausen",
+  "strasse": "Gut Welchenberg",
+  "standort": "Deponie Neuenhausen",
+  "koordinaten": {
+   "lon": 6.58694214605021,
+   "lat": 51.0607265789083
+  }
+ },
+ {
+  "nr": 42,
+  "stadtteil": "Neuenhausen",
+  "strasse": "Hauptstraße",
+  "standort": "Wendehammer, hinter Hnr. 151",
+  "koordinaten": {
+   "lon": 6.595940028587008,
+   "lat": 51.075270922556356
+  }
+ },
+ {
+  "nr": 43,
+  "stadtteil": "Neuenhausen",
+  "strasse": "Willibrordusstraße",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.593061061787081,
+   "lat": 51.07106022888976
+  }
+ },
+ {
+  "nr": 44,
+  "stadtteil": "Neuenhausen",
+  "strasse": "Willibrordusstraße",
+  "standort": "Parkplatz neuer Friedhof",
+  "koordinaten": {
+   "lon": 6.592608509735469,
+   "lat": 51.06571833333996
+  }
+ },
+ {
+  "nr": 45,
+  "stadtteil": "Neukirchen",
+  "strasse": "Hülchrather Straße",
+  "standort": "Bahndamm",
+  "koordinaten": {
+   "lon": 6.674588846448068,
+   "lat": 51.12072165219653
+  }
+ },
+ {
+  "nr": 46,
+  "stadtteil": "Neukirchen",
+  "strasse": "Landsberger Straße / Ackerstraße",
+  "standort": "ev. Kirche",
+  "koordinaten": {
+   "lon": 6.6786049212656255,
+   "lat": 51.12212615747744
+  }
+ },
+ {
+  "nr": 47,
+  "stadtteil": "Neukirchen",
+  "strasse": "Unterdorf",
+  "standort": "Friedhof",
+  "koordinaten": {
+   "lon": 6.6787644136877775,
+   "lat": 51.124186705480525
+  }
+ },
+ {
+  "nr": 48,
+  "stadtteil": "Neurath",
+  "strasse": "Donaustraße",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.590544158951064,
+   "lat": 51.041540056537066
+  }
+ },
+ {
+  "nr": 49,
+  "stadtteil": "Neurath",
+  "strasse": "Viktoriastraße",
+  "standort": "Parkplatz Bobolandia",
+  "koordinaten": {
+   "lon": 6.596075223724556,
+   "lat": 51.03571912870112
+  }
+ },
+ {
+  "nr": 50,
+  "stadtteil": "Neurath",
+  "strasse": "Welchenberger Straße",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.596730128507112,
+   "lat": 51.04346025458192
+  }
+ },
+ {
+  "nr": 51,
+  "stadtteil": "Noithausen",
+  "strasse": "Am Rittergut / Düsseldorfer Straße",
+  "standort": "Parkplatz Friedhof",
+  "koordinaten": {
+   "lon": 6.5782589417481985,
+   "lat": 51.10759711265908
+  }
+ },
+ {
+  "nr": 52,
+  "stadtteil": "Noithausen",
+  "strasse": "Fröbelstraße / Grabenstraße",
+  "standort": "an der Unterführung",
+  "koordinaten": {
+   "lon": 6.583053432081035,
+   "lat": 51.10248822918822
+  }
+ },
+ {
+  "nr": 53,
+  "stadtteil": "Orken",
+  "strasse": "Blumenstraße",
+  "standort": "Hnr. 26 / vor Bahnübergang",
+  "koordinaten": {
+   "lon": 6.5818408809722575,
+   "lat": 51.09834331507572
+  }
+ },
+ {
+  "nr": 54,
+  "stadtteil": "Orken",
+  "strasse": "Düsseldorfer Straße / Gierather Weg",
+  "standort": "Parkplätze",
+  "koordinaten": {
+   "lon": 6.569005220264943,
+   "lat": 51.09630792901697
+  }
+ },
+ {
+  "nr": 55,
+  "stadtteil": "Orken",
+  "strasse": "Mecklenburger Straße / Potsdamer Straße",
+  "standort": "an der Hnr. 2 (Garagen)",
+  "koordinaten": {
+   "lon": 6.574970241922245,
+   "lat": 51.09932241860669
+  }
+ },
+ {
+  "nr": 56,
+  "stadtteil": "Orken",
+  "strasse": "Noithausener Straße / Berliner Straße",
+  "standort": "Stellplätze",
+  "koordinaten": {
+   "lon": 6.578231172497927,
+   "lat": 51.10050651716376
+  }
+ },
+ {
+  "nr": 57,
+  "stadtteil": "Orken",
+  "strasse": "Merkatorstraße",
+  "standort": "gegenüber Hnr. 1b, neben dem Grundstück der Kita",
+  "koordinaten": {
+   "lon": 6.578629406427746,
+   "lat": 51.0919738190604
+  }
+ },
+ {
+  "nr": 58,
+  "stadtteil": "Orken",
+  "strasse": "Schillerstraße / Goethestraße",
+  "standort": "Grünanlage am Kreisverkehr",
+  "koordinaten": {
+   "lon": 6.575668172398109,
+   "lat": 51.09730919118629
+  }
+ },
+ {
+  "nr": 59,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Am Zehnthof / Am Markt",
+  "standort": "hinter der Kirche",
+  "koordinaten": {
+   "lon": 6.59081,
+   "lat": 51.0885
+  }
+ },
+ {
+  "nr": 60,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Montanusstraße",
+  "standort": "Montanushof, gegenüber Ein-, Ausfahrt unteres Parkdeck",
+  "koordinaten": {
+   "lon": 6.593355447896782,
+   "lat": 51.08903387728944
+  }
+ },
+ {
+  "nr": 61,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Nordstraße",
+  "standort": "100 m rechts von Zufahrt Lindenstraße",
+  "koordinaten": {
+   "lon": 6.603003506223069,
+   "lat": 51.0873196474065
+  }
+ },
+ {
+  "nr": 62,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Platz der Republik",
+  "standort": "Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.583781608526563,
+   "lat": 51.08766427363762
+  }
+ },
+ {
+  "nr": 63,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Uhlhornstraße",
+  "standort": "Kreishaus",
+  "koordinaten": {
+   "lon": 6.595533364751561,
+   "lat": 51.08714920156193
+  }
+ },
+ {
+  "nr": 64,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Von-Goldammer-Straße",
+  "standort": "Zum Türling",
+  "koordinaten": {
+   "lon": 6.583701559381166,
+   "lat": 51.09789208658288
+  }
+ },
+ {
+  "nr": 65,
+  "stadtteil": "Stadtmitte",
+  "strasse": "Zedernstraße / Am Hagelkreuz",
+  "standort": "neben der Unterführung",
+  "koordinaten": {
+   "lon": 6.601003667464868,
+   "lat": 51.08466019015364
+  }
+ },
+ {
+  "nr": 66,
+  "stadtteil": "Südstadt",
+  "strasse": "Kolpingstraße / Bischof-Nettekoven-Straße",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.605340657301429,
+   "lat": 51.0758332081462
+  }
+ },
+ {
+  "nr": 67,
+  "stadtteil": "Südstadt",
+  "strasse": "Kurt-Schumacher-Str. / Hermann-Ehlers-Str.",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.600616487337164,
+   "lat": 51.07933586465259
+  }
+ },
+ {
+  "nr": 68,
+  "stadtteil": "Südstadt",
+  "strasse": "Neuenhausener Straße",
+  "standort": "Verlängerung/Rückseite Ernst-Reuter-Straße",
+  "koordinaten": {
+   "lon": 6.597255080856261,
+   "lat": 51.07767281183122
+  }
+ },
+ {
+  "nr": 69,
+  "stadtteil": "Südstadt",
+  "strasse": "Walter-Rathenau-Straße",
+  "standort": "Spitze Grünanlage",
+  "koordinaten": {
+   "lon": 6.601645883921254,
+   "lat": 51.075823145307865
+  }
+ },
+ {
+  "nr": 70,
+  "stadtteil": "Vierwinden",
+  "strasse": "Vierwinden",
+  "standort": "BAB Raststätte Nord",
+  "koordinaten": {
+   "lon": 6.603197472878394,
+   "lat": 51.12969918324507
+  }
+ },
+ {
+  "nr": 71,
+  "stadtteil": "Vierwinden",
+  "strasse": "Vierwinden",
+  "standort": "BAB Raststätte Süd",
+  "koordinaten": {
+   "lon": 6.601708519210681,
+   "lat": 51.1253746495024
+  }
+ },
+ {
+  "nr": 72,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Am Böhnerfeld",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.61485,
+   "lat": 51.09802
+  }
+ },
+ {
+  "nr": 73,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "An der Untermühle",
+  "standort": "Straßenmeisterei",
+  "koordinaten": {
+   "lon": 6.624615217401684,
+   "lat": 51.115837643288664
+  }
+ },
+ {
+  "nr": 74,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Grevenbroicher Straße / An Mevissen",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.610810504141875,
+   "lat": 51.097583117762234
+  }
+ },
+ {
+  "nr": 75,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Grünstraße / Amselweg",
+  "standort": null,
+  "koordinaten": {
+   "lon": 6.63113,
+   "lat": 51.11343
+  }
+ },
+ {
+  "nr": 76,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Hofbuschweg",
+  "standort": "am Kanal",
+  "koordinaten": {
+   "lon": 6.62395,
+   "lat": 51.12052
+  }
+ },
+ {
+  "nr": 77,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Langwadener Straße",
+  "standort": "Friedhof",
+  "koordinaten": {
+   "lon": 6.63029650271412,
+   "lat": 51.111132781054074
+  }
+ },
+ {
+  "nr": 78,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Langwadener Straße",
+  "standort": "Friedhof",
+  "koordinaten": {
+   "lon": 6.63029650271412,
+   "lat": 51.111132781054074
+  }
+ },
+ {
+  "nr": 79,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Rudolf-Diesel-Straße",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.630756713125962,
+   "lat": 51.107019335534694
+  }
+ },
+ {
+  "nr": 80,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Sportplatzweg",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.610003228707947,
+   "lat": 51.10544107264816
+  }
+ },
+ {
+  "nr": 81,
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Sportplatzweg",
+  "standort": "Parkplatz",
+  "koordinaten": {
+   "lon": 6.610003228707947,
+   "lat": 51.10544107264816
+  }
+ }
+]

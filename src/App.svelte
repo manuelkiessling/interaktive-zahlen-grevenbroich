@@ -2,13 +2,33 @@
   import Jahrgang from './stories/Jahrgang.svelte';
   import Geburten from './stories/Geburten.svelte';
   import Notfall from './stories/Notfall.svelte';
+  import Stadtteile from './stories/Stadtteile.svelte';
+  import Zusammenleben from './stories/Zusammenleben.svelte';
+  import Hochzeiten from './stories/Hochzeiten.svelte';
+  import Spielen from './stories/Spielen.svelte';
+  import Unfaelle from './stories/Unfaelle.svelte';
+  import Rad from './stories/Rad.svelte';
+  import Feste from './stories/Feste.svelte';
+  import Kunst from './stories/Kunst.svelte';
+  import Stolpersteine from './stories/Stolpersteine.svelte';
+  import KurzNotiert from './stories/KurzNotiert.svelte';
   import { POPULATION, STAND } from './data';
   import { int } from './lib/format';
 
   const stories = [
     { id: 'jahrgang', q: 'Wie viele Grevenbroicher sind so alt wie Sie?' },
+    { id: 'stadtteile', q: 'Wo wohnen die Grevenbroicher?' },
+    { id: 'zusammenleben', q: 'Wie leben die Grevenbroicher zusammen?' },
     { id: 'geburten', q: 'Wie viele Kinder kamen 2025 in Grevenbroich zur Welt?' },
+    { id: 'hochzeiten', q: 'Wie oft wird in Grevenbroich geheiratet?' },
     { id: 'notfall', q: 'Wo hängt der nächste Defibrillator?' },
+    { id: 'spielen', q: 'Wo ist der nächste Spielplatz?' },
+    { id: 'unfaelle', q: 'Wann und wo passieren Unfälle?' },
+    { id: 'rad', q: 'Wann fahren die Grevenbroicher Rad?' },
+    { id: 'feste', q: 'Wann ist wo Kirmes?' },
+    { id: 'kunst', q: 'Welche Kunst steht in Grevenbroich auf der Straße?' },
+    { id: 'stolpersteine', q: 'Wer wohnte hier?' },
+    { id: 'kurz', q: 'Und sonst?' },
   ];
 </script>
 
@@ -31,8 +51,18 @@
 
 <main>
   <Jahrgang />
+  <Stadtteile />
+  <Zusammenleben />
   <Geburten />
+  <Hochzeiten />
   <Notfall />
+  <Spielen />
+  <Unfaelle />
+  <Rad />
+  <Feste />
+  <Kunst />
+  <Stolpersteine />
+  <KurzNotiert />
 </main>
 
 <footer class="foot">
@@ -41,7 +71,7 @@
       Alle Zahlen stammen aus dem
       <a href="https://opendata.rhein-kreis-neuss.de/">Open-Data-Portal des Rhein-Kreises Neuss</a>, über das die Stadt Grevenbroich
       ihre Daten veröffentlicht. Die Dateien liegen unverändert im
-      <a href="https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich">Quellcode dieser Seite</a>; die Seite rechnet nur mit ihnen.
+      <a href="https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich">Quellcode dieser Seite</a>.
     </p>
     <p>
       Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei der Notfallkarte die

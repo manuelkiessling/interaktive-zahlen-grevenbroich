@@ -1,0 +1,586 @@
+[
+ {
+  "stadtteil": "Allrath",
+  "adresse": "Im Kamp",
+  "gps_koordinaten": {
+   "lon": 6.6259790969324195,
+   "lat": 51.06635466528521
+  }
+ },
+ {
+  "stadtteil": "Allrath",
+  "adresse": "Am Windpark",
+  "gps_koordinaten": {
+   "lon": 6.627127646639275,
+   "lat": 51.06179913191661
+  }
+ },
+ {
+  "stadtteil": "Allrath",
+  "adresse": "Bongarder Straße",
+  "gps_koordinaten": {
+   "lon": 6.6240801166663905,
+   "lat": 51.06606372090525
+  }
+ },
+ {
+  "stadtteil": "Barrenstein",
+  "adresse": "Muchhausener Straße",
+  "gps_koordinaten": {
+   "lon": 6.641635084928074,
+   "lat": 51.0764591934064
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "An der Sud",
+  "gps_koordinaten": {
+   "lon": 6.559891339327996,
+   "lat": 51.09199634327938
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Grönland/ Matthias-Esser-Straße",
+  "gps_koordinaten": {
+   "lon": 6.57002303532649,
+   "lat": 51.08956055118215
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Im Buschfeld/Berger Busch",
+  "gps_koordinaten": {
+   "lon": 6.558912669630352,
+   "lat": 51.092274161742864
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Am Waddenberg",
+  "gps_koordinaten": {
+   "lon": 6.568460752573451,
+   "lat": 51.09680287386359
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Auf dem Griessen",
+  "gps_koordinaten": {
+   "lon": 6.5633141657298575,
+   "lat": 51.09489014027964
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Vogteistraße",
+  "gps_koordinaten": {
+   "lon": 6.564179328012243,
+   "lat": 51.092157217941235
+  }
+ },
+ {
+  "stadtteil": "Frimmersdorf",
+  "adresse": "In der Laag",
+  "gps_koordinaten": {
+   "lon": 6.580867288914221,
+   "lat": 51.04670676996278
+  }
+ },
+ {
+  "stadtteil": "Frimmersdorf",
+  "adresse": "Bedburger Hüll",
+  "gps_koordinaten": {
+   "lon": 6.577446562743772,
+   "lat": 51.04224799393564
+  }
+ },
+ {
+  "stadtteil": "Gindorf",
+  "adresse": "Eschenstraße",
+  "gps_koordinaten": {
+   "lon": 6.567784070907995,
+   "lat": 51.06687793316494
+  }
+ },
+ {
+  "stadtteil": "Gindorf",
+  "adresse": "Am Schillingshof",
+  "gps_koordinaten": {
+   "lon": 6.560699188863775,
+   "lat": 51.066514047483125
+  }
+ },
+ {
+  "stadtteil": "Gruissem",
+  "adresse": "Gruissem",
+  "gps_koordinaten": {
+   "lon": 6.65041885869094,
+   "lat": 51.13762670644446
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "adresse": "Am flachen Broich",
+  "gps_koordinaten": {
+   "lon": 6.57350647564214,
+   "lat": 51.07760057395476
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "adresse": "Frenzenhofstraße",
+  "gps_koordinaten": {
+   "lon": 6.572382431856278,
+   "lat": 51.071415561486575
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "adresse": "Richard-Strauss Straße",
+  "gps_koordinaten": {
+   "lon": 6.5667281509855435,
+   "lat": 51.07471148420104
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "adresse": "Zum Bussebach",
+  "gps_koordinaten": {
+   "lon": 6.563287895773864,
+   "lat": 51.071308547035414
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "adresse": "Goldregenstraße",
+  "gps_koordinaten": {
+   "lon": 6.592307303883715,
+   "lat": 51.127229732520405
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "adresse": "Humboldtstraße/Daimlerstraße",
+  "gps_koordinaten": {
+   "lon": 6.597586496164633,
+   "lat": 51.12512566290384
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "adresse": "Schrieverspfad",
+  "gps_koordinaten": {
+   "lon": 6.58513781315863,
+   "lat": 51.12182191740316
+  }
+ },
+ {
+  "stadtteil": "Hülchrath",
+  "adresse": "Ferdinandstraße",
+  "gps_koordinaten": {
+   "lon": 6.6672499209267455,
+   "lat": 51.1240301514249
+  }
+ },
+ {
+  "stadtteil": "Hülchrath",
+  "adresse": "Josef-Lecher-Weg",
+  "gps_koordinaten": {
+   "lon": 6.664760041583916,
+   "lat": 51.123529055627735
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Am Gehöft",
+  "gps_koordinaten": {
+   "lon": 6.620271809733163,
+   "lat": 51.13194574683196
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Melissenweg",
+  "gps_koordinaten": {
+   "lon": 6.615096166470548,
+   "lat": 51.13021249574108
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Am Lerchensporn",
+  "gps_koordinaten": {
+   "lon": 6.614851577142475,
+   "lat": 51.127947112651285
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Kamillenweg",
+  "gps_koordinaten": {
+   "lon": 6.612344611431678,
+   "lat": 51.129646573073465
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Ermlandstraße",
+  "gps_koordinaten": {
+   "lon": 6.632561831708061,
+   "lat": 51.132040960882236
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Gleiwitzer Straße",
+  "gps_koordinaten": {
+   "lon": 6.62418249879869,
+   "lat": 51.12945314601008
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Rilkestraße",
+  "gps_koordinaten": {
+   "lon": 6.614673980655937,
+   "lat": 51.12349914865986
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Schubertstraße",
+  "gps_koordinaten": {
+   "lon": 6.621490129872794,
+   "lat": 51.127761632718766
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Am Burghof",
+  "gps_koordinaten": {
+   "lon": 6.625612658776042,
+   "lat": 51.12608018311242
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Mistelweg/Malvenweg",
+  "gps_koordinaten": {
+   "lon": 6.618875906025254,
+   "lat": 51.13040325194397
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Neißestraße",
+  "gps_koordinaten": {
+   "lon": 6.63058935903975,
+   "lat": 51.1336214853534
+  }
+ },
+ {
+  "stadtteil": "Laach",
+  "adresse": "Wiesenstraße/Alte Schule",
+  "gps_koordinaten": {
+   "lon": 6.571688983111956,
+   "lat": 51.08229847683799
+  }
+ },
+ {
+  "stadtteil": "Langwaden",
+  "adresse": "Am Eichenbroich",
+  "gps_koordinaten": {
+   "lon": 6.651029155911103,
+   "lat": 51.11493695909993
+  }
+ },
+ {
+  "stadtteil": "Münchrath",
+  "adresse": "Am Reiherbusch",
+  "gps_koordinaten": {
+   "lon": 6.664973802489052,
+   "lat": 51.13215778187301
+  }
+ },
+ {
+  "stadtteil": "Neu-Elfgen",
+  "adresse": "An St. Georg",
+  "gps_koordinaten": {
+   "lon": 6.570488560075686,
+   "lat": 51.085215323751065
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Südanlage",
+  "gps_koordinaten": {
+   "lon": 6.601420199124235,
+   "lat": 51.074632893333735
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Königslindenstrasse",
+  "gps_koordinaten": {
+   "lon": 6.598094422991456,
+   "lat": 51.06920334963726
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Sanddornweg",
+  "gps_koordinaten": {
+   "lon": 6.599187645551389,
+   "lat": 51.07259877314976
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Damaschkestraße",
+  "gps_koordinaten": {
+   "lon": 6.592796488251845,
+   "lat": 51.06657580683176
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Neuhäuser Weg",
+  "gps_koordinaten": {
+   "lon": 6.681013767915764,
+   "lat": 51.12563293538381
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Ackerstraße",
+  "gps_koordinaten": {
+   "lon": 6.681128935305256,
+   "lat": 51.12207675684002
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Am Nussbaum",
+  "gps_koordinaten": {
+   "lon": 6.680072276090783,
+   "lat": 51.12055556729272
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Am Bürgerwäldchen",
+  "gps_koordinaten": {
+   "lon": 6.67895436902224,
+   "lat": 51.119210137631285
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "An den Pappeln",
+  "gps_koordinaten": {
+   "lon": 6.674528581578911,
+   "lat": 51.12274591611648
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Viehstraße",
+  "gps_koordinaten": {
+   "lon": 6.6772829412896,
+   "lat": 51.11733505758842
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "adresse": "An St. Lambertus",
+  "gps_koordinaten": {
+   "lon": 6.594265723251915,
+   "lat": 51.039285729281914
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "adresse": "Taubenweg/ Viktoriastraße",
+  "gps_koordinaten": {
+   "lon": 6.596666505546557,
+   "lat": 51.03642387472229
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "adresse": "Welchenbergerstr.",
+  "gps_koordinaten": {
+   "lon": 6.598992846412402,
+   "lat": 51.04455924407586
+  }
+ },
+ {
+  "stadtteil": "Noithausen",
+  "adresse": "Grabenstraße",
+  "gps_koordinaten": {
+   "lon": 6.583131111264627,
+   "lat": 51.102275759754704
+  }
+ },
+ {
+  "stadtteil": "Noithausen",
+  "adresse": "Am Alten Hof",
+  "gps_koordinaten": {
+   "lon": 6.590822521203518,
+   "lat": 51.10615331853902
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "adresse": "Düsseldorfer Straße",
+  "gps_koordinaten": {
+   "lon": 6.579737346789164,
+   "lat": 51.101043987402065
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "adresse": "Hans-Sachs-Straße",
+  "gps_koordinaten": {
+   "lon": 6.5750996205863235,
+   "lat": 51.094455970694234
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Am Flutgraben, Spielspinne",
+  "gps_koordinaten": {
+   "lon": 6.5874189606181055,
+   "lat": 51.08424344595393
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Wildgehege",
+  "gps_koordinaten": {
+   "lon": 6.589568872032643,
+   "lat": 51.079997189841265
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Rembrandtstraße/Buckau",
+  "gps_koordinaten": {
+   "lon": 6.6017090656627415,
+   "lat": 51.09034701354777
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Apfelwiese",
+  "gps_koordinaten": {
+   "lon": 6.5885532239438716,
+   "lat": 51.092519543079604
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Kamper Wald",
+  "gps_koordinaten": {
+   "lon": 6.586633989280307,
+   "lat": 51.086027478623386
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Rembrandtstraße",
+  "gps_koordinaten": {
+   "lon": 6.598586180992806,
+   "lat": 51.0901241616761
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Töpferstraße",
+  "gps_koordinaten": {
+   "lon": 6.584254823403109,
+   "lat": 51.096710812065275
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Südlicher Bend",
+  "gps_koordinaten": {
+   "lon": 6.5908297771254185,
+   "lat": 51.08460527436852
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "Kurt-Schumacher Str.",
+  "gps_koordinaten": {
+   "lon": 6.60240561893268,
+   "lat": 51.07935944807702
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "Von-Galen Straße",
+  "gps_koordinaten": {
+   "lon": 6.605933833380167,
+   "lat": 51.07785547666708
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "Karl-Arnold-Straße",
+  "gps_koordinaten": {
+   "lon": 6.600531660111691,
+   "lat": 51.07582593826157
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "Karl-Gördeler-Weg",
+  "gps_koordinaten": {
+   "lon": 6.608058719709776,
+   "lat": 51.077689183188504
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "An Mevissen",
+  "gps_koordinaten": {
+   "lon": 6.610720974601244,
+   "lat": 51.097539715351054
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "Dr.-Kottmann-Str.",
+  "gps_koordinaten": {
+   "lon": 6.6259058287653705,
+   "lat": 51.103615209799514
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "Lerchenweg",
+  "gps_koordinaten": {
+   "lon": 6.629095467933002,
+   "lat": 51.112449835021515
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "Am Sägewerk/Am Böhnerfeld",
+  "gps_koordinaten": {
+   "lon": 6.61750976292381,
+   "lat": 51.09913569066057
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "Heyerweg",
+  "gps_koordinaten": {
+   "lon": 6.623214200070226,
+   "lat": 51.10125832236366
+  }
+ }
+]

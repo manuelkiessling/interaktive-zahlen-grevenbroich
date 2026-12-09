@@ -1,0 +1,974 @@
+[
+ {
+  "id": 46587,
+  "name": "Energie Zwerge - Gottschall & Sohn Kita",
+  "strasse": "Talstraße 130",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 15,
+  "u3plaetze": 5,
+  "ue3plaetze": 10,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.613029999993466,
+   "lat": 51.13560000001417
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.613029999993466,
+     51.13560000001417
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "0202 299 868 10"
+ },
+ {
+  "id": 42328,
+  "name": "Städtische Kita Merkatorstraße",
+  "strasse": "Merkatorstraße",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 110,
+  "u3plaetze": 32,
+  "ue3plaetze": 78,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.578359999992989,
+   "lat": 51.0922200000141
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.578359999992989,
+     51.0922200000141
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181 6089321"
+ },
+ {
+  "id": 40696,
+  "name": "FRÖBEL-Kindergarten",
+  "strasse": "Wupperstraße 2- 4",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 102,
+  "u3plaetze": 32,
+  "ue3plaetze": 70,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.592359999993164,
+   "lat": 51.073780000014075
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592359999993164,
+     51.073780000014075
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "+49 173 3087862"
+ },
+ {
+  "id": 39882,
+  "name": "Vorgruppe DRK Kita Heldenkids",
+  "strasse": "Mathias-Esser-Str. 31",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 83,
+  "u3plaetze": 26,
+  "ue3plaetze": 57,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.570999999992885,
+   "lat": 51.08900000001412
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.570999999992885,
+     51.08900000001412
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181650013"
+ },
+ {
+  "id": 27164,
+  "name": "Kita Glückskinder",
+  "strasse": "Birkenstraße 38 a",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 98,
+  "u3plaetze": 22,
+  "ue3plaetze": 76,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.620189999993536,
+   "lat": 51.100350000014124
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.620189999993536,
+     51.100350000014124
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181-4768322"
+ },
+ {
+  "id": 16474,
+  "name": "Waldkindergarten e.V.",
+  "strasse": "Sauerbruchstr. 13",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 20,
+  "u3plaetze": 4,
+  "ue3plaetze": 16,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.628979999993651,
+   "lat": 51.11013000001414
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.628979999993651,
+     51.11013000001414
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "017661431935"
+ },
+ {
+  "id": 9629,
+  "name": "Tageseinrichtung für Kinder Sonnenland",
+  "strasse": "Hundhausenstraße 63",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 88,
+  "u3plaetze": 32,
+  "ue3plaetze": 56,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.60126999999329,
+   "lat": 51.08918000001411
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.60126999999329,
+     51.08918000001411
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181- 164 7600"
+ },
+ {
+  "id": 1714,
+  "name": "Städt. Tageseinrichtung für Kinder Neuenhausen",
+  "strasse": "Willibrordusstraße 2",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 45,
+  "u3plaetze": 0,
+  "ue3plaetze": 45,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.592049999993159,
+   "lat": 51.07187000001408
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592049999993159,
+     51.07187000001408
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181-6 49 54"
+ },
+ {
+  "id": 1713,
+  "name": "Städt. Tageseinrichtung für Kinder Die kleinen Kleckse Barrenstein",
+  "strasse": "Hoeninger Straße 2",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 43,
+  "u3plaetze": 10,
+  "ue3plaetze": 33,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.639469999993762,
+   "lat": 51.076680000014086
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.639469999993762,
+     51.076680000014086
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 62576"
+ },
+ {
+  "id": 1712,
+  "name": "Städt. Tageseinrichtung für Kinder Wevelinghoven",
+  "strasse": "Poststraße 19",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 125,
+  "u3plaetze": 23,
+  "ue3plaetze": 102,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.624789999993597,
+   "lat": 51.10857000001413
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.624789999993597,
+     51.10857000001413
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 72583"
+ },
+ {
+  "id": 1711,
+  "name": "Städt.  Familienzentrum Kleine Strolche Frimmersdorf",
+  "strasse": "Kasterstraße 17",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 86,
+  "u3plaetze": 18,
+  "ue3plaetze": 68,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.575029999992915,
+   "lat": 51.04536000001404
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.575029999992915,
+     51.04536000001404
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/80707"
+ },
+ {
+  "id": 1710,
+  "name": "Stadt. Tageseinrichtung für Kinder Abenteuerland",
+  "strasse": "Im Kamp 10a",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 22,
+  "u3plaetze": 6,
+  "ue3plaetze": 16,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.625819999993587,
+   "lat": 51.06550000001407
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.625819999993587,
+     51.06550000001407
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181 / 214378"
+ },
+ {
+  "id": 1709,
+  "name": "Städt. Tageseinrichtung für Kinder Neurath",
+  "strasse": "Donaustraße 45",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 55,
+  "u3plaetze": 16,
+  "ue3plaetze": 39,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.594809999993177,
+   "lat": 51.04000000001404
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.594809999993177,
+     51.04000000001404
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 28994"
+ },
+ {
+  "id": 1708,
+  "name": "Städt. Tageseinrichtung für Kinder Hemmerden",
+  "strasse": "Schulstraße 3",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 20,
+  "u3plaetze": 0,
+  "ue3plaetze": 20,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.59136999999318,
+   "lat": 51.124510000014155
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.59136999999318,
+     51.124510000014155
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/ 180 190"
+ },
+ {
+  "id": 1707,
+  "name": "Städt. Tageseinrichtung für Kinder Hülchrath",
+  "strasse": "Calvinerbuschstraße 10a",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 80,
+  "u3plaetze": 17,
+  "ue3plaetze": 63,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.66341999999407,
+   "lat": 51.12397000001417
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.66341999999407,
+     51.12397000001417
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/ 76 53"
+ },
+ {
+  "id": 1706,
+  "name": "Städt. Tageseinrichtung für Kinder Hartmannweg",
+  "strasse": "Hartmannweg",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 100,
+  "u3plaetze": 11,
+  "ue3plaetze": 89,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.585539999993082,
+   "lat": 51.0872700000141
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.585539999993082,
+     51.0872700000141
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 95 51"
+ },
+ {
+  "id": 1705,
+  "name": "Städt. Tageseinrichtung für Kinder Langwaden",
+  "strasse": "St.-Norber-Straße 23",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 97,
+  "u3plaetze": 24,
+  "ue3plaetze": 73,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.646519999993864,
+   "lat": 51.11250000001414
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.646519999993864,
+     51.11250000001414
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/ 9499"
+ },
+ {
+  "id": 1704,
+  "name": "Städt. Tageseinrichtung für Kinder Sonnenblumenhaus",
+  "strasse": "Schillerstraße 1a",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 105,
+  "u3plaetze": 11,
+  "ue3plaetze": 94,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.573429999992924,
+   "lat": 51.098170000014136
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.573429999992924,
+     51.098170000014136
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181.41152"
+ },
+ {
+  "id": 1703,
+  "name": "Städt. Tageseinrichtung für Kinder Südstadt",
+  "strasse": "Bischof-Nettekoven-Straße 23",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 77,
+  "u3plaetze": 11,
+  "ue3plaetze": 66,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.605419999993335,
+   "lat": 51.07721000001409
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.605419999993335,
+     51.07721000001409
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 6 21 22"
+ },
+ {
+  "id": 1702,
+  "name": "Städt. Tageseinrichtung für Kinder Pusteblume Kapellen",
+  "strasse": "St.-Clemens-Straße 1",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 114,
+  "u3plaetze": 12,
+  "ue3plaetze": 102,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.619039999993535,
+   "lat": 51.12600000001417
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619039999993535,
+     51.12600000001417
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/ 18288"
+ },
+ {
+  "id": 1701,
+  "name": "Villa Kunterbunt, Gustorf",
+  "strasse": "Hünselerstraße 1",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 132,
+  "u3plaetze": 24,
+  "ue3plaetze": 108,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.5686599999928434,
+   "lat": 51.069800000014084
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.568659999992843,
+     51.069800000014084
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 499 874"
+ },
+ {
+  "id": 1700,
+  "name": "Städt. Familienzentrum Traumzauberhaus Elsen",
+  "strasse": "Goethestraße 170",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 71,
+  "u3plaetze": 12,
+  "ue3plaetze": 59,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.568679999992857,
+   "lat": 51.09427000001413
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.568679999992857,
+     51.09427000001413
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 44 204"
+ },
+ {
+  "id": 1699,
+  "name": "Kindertagesstätte Zaubermühle",
+  "strasse": "Turmstr. 1",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 54,
+  "u3plaetze": 16,
+  "ue3plaetze": 38,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.565089999992791,
+   "lat": 51.06661000001409
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.565089999992791,
+     51.06661000001409
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181-470513"
+ },
+ {
+  "id": 1698,
+  "name": "Familienzentrum Blumenwiese",
+  "strasse": "Im Buschfeld 3",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 69,
+  "u3plaetze": 16,
+  "ue3plaetze": 53,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.559319999992728,
+   "lat": 51.09301000001411
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.559319999992728,
+     51.09301000001411
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181 - 2702200"
+ },
+ {
+  "id": 1697,
+  "name": "Ev. Tageseinrichtung für Kinder",
+  "strasse": "Kerbel Weg 38",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 79,
+  "u3plaetze": 16,
+  "ue3plaetze": 63,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.613349999993466,
+   "lat": 51.13051000001417
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.613349999993466,
+     51.13051000001417
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/5782598"
+ },
+ {
+  "id": 1696,
+  "name": "Kath. KGV Elsbach/Erft, Kita Mariä Himmelfahrt",
+  "strasse": "Zur Hammhöhe 11",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 42,
+  "u3plaetze": 6,
+  "ue3plaetze": 36,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.565069999992793,
+   "lat": 51.06741000001408
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.565069999992793,
+     51.06741000001408
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/42 158"
+ },
+ {
+  "id": 1695,
+  "name": "Kath. KGV GV-Niedererft, Kita St. Mauri",
+  "strasse": "Kirchplatz 24",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 56,
+  "u3plaetze": 16,
+  "ue3plaetze": 40,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.58981999999316,
+   "lat": 51.12455000001416
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.58981999999316,
+     51.12455000001416
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/34 24"
+ },
+ {
+  "id": 1694,
+  "name": "Kath. KGV GV-Niedererft, Kita St. Martinus Grevenbroich",
+  "strasse": "Poststr. 89",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 65,
+  "u3plaetze": 12,
+  "ue3plaetze": 53,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.621469999993556,
+   "lat": 51.10616000001412
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.621469999993556,
+     51.10616000001412
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/730 36"
+ },
+ {
+  "id": 1693,
+  "name": "Kath. KGV GV-Niedererft  Kita  St. Jakobus d.Ä.",
+  "strasse": "Lohweg 2",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 40,
+  "u3plaetze": 8,
+  "ue3plaetze": 32,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.684109999994306,
+   "lat": 51.12331000001415
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.684109999994306,
+     51.12331000001415
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182-7504"
+ },
+ {
+  "id": 1692,
+  "name": "Kath. KGV GV-Niedererft, Kita St. Clemens 1, Kurze Str. 37",
+  "strasse": "Kurze Str. 37",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 45,
+  "u3plaetze": 0,
+  "ue3plaetze": 45,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.620939999993558,
+   "lat": 51.12551000001416
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.620939999993558,
+     51.12551000001416
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/3388"
+ },
+ {
+  "id": 1691,
+  "name": "Kath. KGV GV-Niedererft, Kita St. Clemens 2, Josef-Thienen-Str. 61",
+  "strasse": "Josef -Thienen-Str. 61",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 51,
+  "u3plaetze": 16,
+  "ue3plaetze": 35,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.6237399999935915,
+   "lat": 51.12436000001417
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.623739999993592,
+     51.12436000001417
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02182/10131"
+ },
+ {
+  "id": 1690,
+  "name": "Kath. KGV  Elsbach/Erft, Kita  St. Peter und Paul",
+  "strasse": "Ostwall 18",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 40,
+  "u3plaetze": 6,
+  "ue3plaetze": 34,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.590849999993152,
+   "lat": 51.08889000001411
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.590849999993152,
+     51.08889000001411
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/ 1604044"
+ },
+ {
+  "id": 1689,
+  "name": "Kath. KGV GV Vollrather Höhe, Kita St. Matthäus",
+  "strasse": "August-Münker-Straße 5",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 45,
+  "u3plaetze": 4,
+  "ue3plaetze": 41,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.627229999993606,
+   "lat": 51.067380000014076
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.627229999993606,
+     51.067380000014076
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/614 30"
+ },
+ {
+  "id": 1688,
+  "name": "Kath. KGV Elsbach/Erft, Kita St. Mariä Geburt",
+  "strasse": "Fröbelstr. 23",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 38,
+  "u3plaetze": 8,
+  "ue3plaetze": 30,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.582509999993051,
+   "lat": 51.10525000001413
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.582509999993051,
+     51.10525000001413
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181-41505"
+ },
+ {
+  "id": 1687,
+  "name": "Kath. KGV GV-Vollrather Höhe, Kita St. Josef, GV-Süd",
+  "strasse": "Hans-Böckler-Straße 1",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 73,
+  "u3plaetze": 16,
+  "ue3plaetze": 57,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.602589999993301,
+   "lat": 51.07986000001411
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.602589999993301,
+     51.07986000001411
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181/57 51"
+ },
+ {
+  "id": 1686,
+  "name": "Deutschordens Kindergarten",
+  "strasse": "Elsener Haus 11",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gesamtplatze": 131,
+  "u3plaetze": 12,
+  "ue3plaetze": 119,
+  "schulk_pl": 0,
+  "geo_point_2d": {
+   "lon": 6.568869999992859,
+   "lat": 51.09061000001411
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.568869999992859,
+     51.09061000001411
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "telefon": "02181 490490"
+ }
+]

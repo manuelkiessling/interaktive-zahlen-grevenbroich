@@ -1,0 +1,173 @@
+[
+ {
+  "stadtteil": "Allrath",
+  "adresse": "Bongarder Straße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.624369720364462,
+   "lat": 51.0656591930594
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "adresse": "Grönland, Mathias-Esser-Straße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.570345478691529,
+   "lat": 51.090228707967796
+  }
+ },
+ {
+  "stadtteil": "Frimmersdorf",
+  "adresse": "In der Laag",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.581453972906971,
+   "lat": 51.046955054476605
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "adresse": "Torfstecherweg",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.5769580881271255,
+   "lat": 51.070633481990264
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "adresse": "Schrieverspfad",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.584170382688082,
+   "lat": 51.121755952450656
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "adresse": "Schulstraße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.591000050234173,
+   "lat": 51.126283085588675
+  }
+ },
+ {
+  "stadtteil": "Hülchrath",
+  "adresse": "Jägerhof",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.665757037713832,
+   "lat": 51.12133897806741
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Am Burghof",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.623445640572032,
+   "lat": 51.12519004824042
+  }
+ },
+ {
+  "stadtteil": "Laach",
+  "adresse": "Wiesenstraße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.571636156215054,
+   "lat": 51.08158487301922
+  }
+ },
+ {
+  "stadtteil": "Münchrath",
+  "adresse": "Am Reiherbusch",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.66449261552455,
+   "lat": 51.13236646074272
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Südanlage",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.599443165385602,
+   "lat": 51.07463684135129
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "adresse": "Bruchstraße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.588992054291571,
+   "lat": 51.07314808973412
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "adresse": "Ackerstraße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.680049838272265,
+   "lat": 51.12198464869884
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "adresse": "Viktoriastraße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.596216162696752,
+   "lat": 51.03533688131225
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "adresse": "Düsseldorfer Straße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.576432583064947,
+   "lat": 51.100552234952225
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Flutgraben",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.588241745807728,
+   "lat": 51.08389402829555
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "adresse": "Graf-Kessel-Straße",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.58499549897635,
+   "lat": 51.087680851263116
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "Herkenbuscherweg",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.604484975543218,
+   "lat": 51.07416080421514
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "adresse": "Heyerweg",
+  "kategorie": "Bolzplatz",
+  "gps_koordinaten": {
+   "lon": 6.622412900251081,
+   "lat": 51.100205336174
+  }
+ }
+]

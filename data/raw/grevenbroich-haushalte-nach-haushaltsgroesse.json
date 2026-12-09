@@ -1,0 +1,32 @@
+[
+ {
+  "haushaltsgrosse": "1 Person",
+  "anzahl": 11682,
+  "id": 39
+ },
+ {
+  "haushaltsgrosse": "2 Personen",
+  "anzahl": 9705,
+  "id": 32.4
+ },
+ {
+  "haushaltsgrosse": "3 Personen",
+  "anzahl": 4029,
+  "id": 13.5
+ },
+ {
+  "haushaltsgrosse": "4 Personen",
+  "anzahl": 3022,
+  "id": 10.1
+ },
+ {
+  "haushaltsgrosse": "5 Personen",
+  "anzahl": 994,
+  "id": 3.3
+ },
+ {
+  "haushaltsgrosse": "6 und mehr Personen",
+  "anzahl": 508,
+  "id": 1.7
+ }
+]

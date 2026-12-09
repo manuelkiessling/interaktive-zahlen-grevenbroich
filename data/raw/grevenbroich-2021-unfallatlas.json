@@ -1,0 +1,5567 @@
+[
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.601091103265223,
+   "lat": 51.043152573780674
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.601091103265223,
+     51.043152573780674
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "17",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.58014097331475,
+   "lat": 51.095835292573334
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.58014097331475,
+     51.095835292573334
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "17",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.566343917102178,
+   "lat": 51.09174288192935
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.566343917102178,
+     51.09174288192935
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "7",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.593288188891739,
+   "lat": 51.087796955214344
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.593288188891739,
+     51.087796955214344
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "12",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.624582118947818,
+   "lat": 51.06789300049626
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.624582118947818,
+     51.06789300049626
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "5",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.591596793242222,
+   "lat": 51.069974483111956
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.591596793242222,
+     51.069974483111956
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "1",
+  "ustunde": "18",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.570810065216239,
+   "lat": 51.09359362562395
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.570810065216239,
+     51.09359362562395
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "13",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.633222600621902,
+   "lat": 51.13400280000329
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.633222600621902,
+     51.13400280000329
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "7",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.56370814262462,
+   "lat": 51.092921891315676
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.56370814262462,
+     51.092921891315676
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "14",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6324013773340456,
+   "lat": 51.1069270686401
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.632401377334046,
+     51.1069270686401
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "14",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.595885307324544,
+   "lat": 51.07679162104447
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.595885307324544,
+     51.07679162104447
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "6",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.610388222116503,
+   "lat": 51.09555963723074
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.610388222116503,
+     51.09555963723074
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "11",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.670518191205223,
+   "lat": 51.124869310007085
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.670518191205223,
+     51.124869310007085
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "17",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.633213765121292,
+   "lat": 51.13401751047347
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.633213765121292,
+     51.13401751047347
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "15",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5754349717605525,
+   "lat": 51.088318880477395
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.575434971760552,
+     51.088318880477395
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "14",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.592199448294283,
+   "lat": 51.073970278472515
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592199448294283,
+     51.073970278472515
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "23",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6083323819709445,
+   "lat": 51.121376549565774
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.608332381970945,
+     51.121376549565774
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "4",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.56353802465183,
+   "lat": 51.07005508862665
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.56353802465183,
+     51.07005508862665
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "14",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.551465493196641,
+   "lat": 51.08869455656386
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.551465493196641,
+     51.08869455656386
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "18",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.580170139720157,
+   "lat": 51.054492527425516
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.580170139720157,
+     51.054492527425516
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "16",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.586302665223943,
+   "lat": 51.07140047164971
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.586302665223943,
+     51.07140047164971
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "18",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.581246503129817,
+   "lat": 51.09135835694457
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.581246503129817,
+     51.09135835694457
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "9",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.603605349804512,
+   "lat": 51.08906818039311
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.603605349804512,
+     51.08906818039311
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "19",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dämmerung",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.590840046349874,
+   "lat": 51.089214620358185
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.590840046349874,
+     51.089214620358185
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "12",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.61076974574801,
+   "lat": 51.09771115318405
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.61076974574801,
+     51.09771115318405
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "21",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.636102934255513,
+   "lat": 51.1117744207152
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.636102934255513,
+     51.1117744207152
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "18",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.608417096153582,
+   "lat": 51.14201128593119
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.608417096153582,
+     51.14201128593119
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "17",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.564073188112187,
+   "lat": 51.03807434698704
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.564073188112187,
+     51.03807434698704
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "15",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.564486034037763,
+   "lat": 51.10139429483215
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.564486034037763,
+     51.10139429483215
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "9",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.640053381521102,
+   "lat": 51.075840473301305
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.640053381521102,
+     51.075840473301305
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "1",
+  "ustunde": "13",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.600439100497012,
+   "lat": 51.125432549271935
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.600439100497012,
+     51.125432549271935
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "19",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach links",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.619190085302903,
+   "lat": 51.136118954247216
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619190085302903,
+     51.136118954247216
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "15",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.595853637476904,
+   "lat": 51.082835035458785
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.595853637476904,
+     51.082835035458785
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "10",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Abkommen von Fahrbahn nach links",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.577245924973862,
+   "lat": 51.0857843561453
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.577245924973862,
+     51.0857843561453
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "17",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.596001480492728,
+   "lat": 51.081365934097406
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.596001480492728,
+     51.081365934097406
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "8",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.559464102935716,
+   "lat": 51.09489366274067
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.559464102935716,
+     51.09489366274067
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "18",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.61905802221982,
+   "lat": 51.09100941743876
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.61905802221982,
+     51.09100941743876
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "10",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.578290663509817,
+   "lat": 51.107671505011844
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.578290663509817,
+     51.107671505011844
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "10",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.616366732357951,
+   "lat": 51.133738108586115
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.616366732357951,
+     51.133738108586115
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "13",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.596812615170579,
+   "lat": 51.078388465317246
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.596812615170579,
+     51.078388465317246
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "14",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.565596229007985,
+   "lat": 51.045450119527175
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.565596229007985,
+     51.045450119527175
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "16",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5641567410164665,
+   "lat": 51.070580844724454
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.564156741016467,
+     51.070580844724454
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "17",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.577742741699013,
+   "lat": 51.109574319674046
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.577742741699013,
+     51.109574319674046
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "10",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach links",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.678795283966392,
+   "lat": 51.120983188766374
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.678795283966392,
+     51.120983188766374
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "16",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.612605405588809,
+   "lat": 51.10552433190721
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.612605405588809,
+     51.10552433190721
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "17",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.568685999288858,
+   "lat": 51.06477342945929
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.568685999288858,
+     51.06477342945929
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "11",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.609651971778993,
+   "lat": 51.07974278406017
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.609651971778993,
+     51.07974278406017
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "9",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6077171302061055,
+   "lat": 51.14128129143831
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.607717130206106,
+     51.14128129143831
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "15",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.575708625068734,
+   "lat": 51.08669545453685
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.575708625068734,
+     51.08669545453685
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "17",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.55998158413326,
+   "lat": 51.07904110982549
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.55998158413326,
+     51.07904110982549
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "7",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6217720160752975,
+   "lat": 51.12911576371598
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.621772016075298,
+     51.12911576371598
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "1",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.621558463334038,
+   "lat": 51.107129137266064
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.621558463334038,
+     51.107129137266064
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "13",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.602190357242282,
+   "lat": 51.08070484578585
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.602190357242282,
+     51.08070484578585
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "7",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.622949170306139,
+   "lat": 51.14461878631102
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.622949170306139,
+     51.14461878631102
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "5",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.623993417496808,
+   "lat": 51.100451564002526
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.623993417496808,
+     51.100451564002526
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "0",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.596001480492728,
+   "lat": 51.081365934097406
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.596001480492728,
+     51.081365934097406
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "20",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dämmerung",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.566434227829413,
+   "lat": 51.07604884061932
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.566434227829413,
+     51.07604884061932
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "17",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.581964321992354,
+   "lat": 51.0920942313109
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.581964321992354,
+     51.0920942313109
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "1",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.578899092855071,
+   "lat": 51.0980363511763
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.578899092855071,
+     51.0980363511763
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "2",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.59146545198824,
+   "lat": 51.090359061003014
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.59146545198824,
+     51.090359061003014
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "9",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.631401014154691,
+   "lat": 51.068134285411766
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.631401014154691,
+     51.068134285411766
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "9",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.676809704291404,
+   "lat": 51.12092796915456
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.676809704291404,
+     51.12092796915456
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "17",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.61143391522602,
+   "lat": 51.1356655857647
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.61143391522602,
+     51.1356655857647
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "19",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.636705366570984,
+   "lat": 51.033209461138135
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.636705366570984,
+     51.033209461138135
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "6",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.553780523934054,
+   "lat": 51.08712617658656
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.553780523934054,
+     51.08712617658656
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "12",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.618114267350397,
+   "lat": 51.090186721037114
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.618114267350397,
+     51.090186721037114
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "11",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.577068625267971,
+   "lat": 51.094268588069276
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.577068625267971,
+     51.094268588069276
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "16",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.587746881451077,
+   "lat": 51.089771070308736
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.587746881451077,
+     51.089771070308736
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "9",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.563972789042234,
+   "lat": 51.06885771115592
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.563972789042234,
+     51.06885771115592
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "20",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.589796138085296,
+   "lat": 51.08940388569413
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.589796138085296,
+     51.08940388569413
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "16",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6023316895302155,
+   "lat": 51.11835445160897
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.602331689530216,
+     51.11835445160897
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "10",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.566262477066814,
+   "lat": 51.09231946819206
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.566262477066814,
+     51.09231946819206
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "22",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5635919183775995,
+   "lat": 51.073491924608724
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.563591918377599,
+     51.073491924608724
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "1",
+  "ustunde": "5",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.568524268627914,
+   "lat": 51.08785757753373
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.568524268627914,
+     51.08785757753373
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "9",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.574391031421063,
+   "lat": 51.1002896319704
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.574391031421063,
+     51.1002896319704
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "22",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.592274163433827,
+   "lat": 51.12391646427477
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592274163433827,
+     51.12391646427477
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "3",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.576074739330027,
+   "lat": 51.09107867160692
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.576074739330027,
+     51.09107867160692
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "19",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.592245554930218,
+   "lat": 51.07394822850583
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592245554930218,
+     51.07394822850583
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "7",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.607604800579691,
+   "lat": 51.07841172502169
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.607604800579691,
+     51.07841172502169
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "13",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Aufprall auf Fahrbahnhindernis",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.578767147681707,
+   "lat": 51.04410131214369
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.578767147681707,
+     51.04410131214369
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "12",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.572405160157555,
+   "lat": 51.10768498826042
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.572405160157555,
+     51.10768498826042
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "6",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.582690318604692,
+   "lat": 51.0677487782379
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.582690318604692,
+     51.0677487782379
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "16",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.564512376027735,
+   "lat": 51.101490795434806
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.564512376027735,
+     51.101490795434806
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "15",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.627414759050041,
+   "lat": 51.07097021395152
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.627414759050041,
+     51.07097021395152
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "6",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.646557581947066,
+   "lat": 51.11597777160847
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.646557581947066,
+     51.11597777160847
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "16",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.56828755473109,
+   "lat": 51.10668528824003
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.56828755473109,
+     51.10668528824003
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "7",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.595908673909236,
+   "lat": 51.07680430293954
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.595908673909236,
+     51.07680430293954
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "1",
+  "ustunde": "20",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.544800580576022,
+   "lat": 51.09388045451838
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.544800580576022,
+     51.09388045451838
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "9",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.581531410696778,
+   "lat": 51.094027372193565
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.581531410696778,
+     51.094027372193565
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "13",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.585829949439476,
+   "lat": 51.105909530494536
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.585829949439476,
+     51.105909530494536
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "13",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5822176055512704,
+   "lat": 51.02047388080775
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.58221760555127,
+     51.02047388080775
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "12",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.619270586425987,
+   "lat": 51.10555191716904
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619270586425987,
+     51.10555191716904
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "15",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.565601384106496,
+   "lat": 51.10560710836326
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.565601384106496,
+     51.10560710836326
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "21",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.567444115290775,
+   "lat": 51.092201051861366
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.567444115290775,
+     51.092201051861366
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "15",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.619808271526302,
+   "lat": 51.13659754624318
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619808271526302,
+     51.13659754624318
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "12",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5979313292209,
+   "lat": 51.12698844924666
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.5979313292209,
+     51.12698844924666
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "11",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.576074739330027,
+   "lat": 51.09107867160692
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.576074739330027,
+     51.09107867160692
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "8",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.682135198855185,
+   "lat": 51.115329086237736
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.682135198855185,
+     51.115329086237736
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "18",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.59946326137197,
+   "lat": 51.042829531053066
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.59946326137197,
+     51.042829531053066
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "18",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.56429897209628,
+   "lat": 51.05196268734553
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.56429897209628,
+     51.05196268734553
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "21",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Aufprall auf Fahrbahnhindernis",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.63146092019507,
+   "lat": 51.15137350397539
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.63146092019507,
+     51.15137350397539
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "14",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.625595390467539,
+   "lat": 51.1194384597399
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.625595390467539,
+     51.1194384597399
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "1",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Aufprall auf Fahrbahnhindernis",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.59529230363825,
+   "lat": 51.10223380833546
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.59529230363825,
+     51.10223380833546
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "15",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.625266838913816,
+   "lat": 51.03612813360231
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.625266838913816,
+     51.03612813360231
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "5",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.593342406786544,
+   "lat": 51.119581227135704
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.593342406786544,
+     51.119581227135704
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "5",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.612028518562745,
+   "lat": 51.059179326557846
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.612028518562745,
+     51.059179326557846
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "8",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.614071458278068,
+   "lat": 51.083965775448505
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.614071458278068,
+     51.083965775448505
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "16",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.618478077159139,
+   "lat": 51.14107598880512
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.618478077159139,
+     51.14107598880512
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "20",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.663232922282812,
+   "lat": 51.10954516779622
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.663232922282812,
+     51.10954516779622
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "17",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.636112534355229,
+   "lat": 51.11178262995172
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.636112534355229,
+     51.11178262995172
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "9",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.581149587293493,
+   "lat": 51.051733308311405
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.581149587293493,
+     51.051733308311405
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "18",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.626987121360004,
+   "lat": 51.10313528044532
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.626987121360004,
+     51.10313528044532
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "16",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.650448864346398,
+   "lat": 51.11635889452316
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.650448864346398,
+     51.11635889452316
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "11",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.582409818687898,
+   "lat": 51.09411463491537
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.582409818687898,
+     51.09411463491537
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "19",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.598911966556805,
+   "lat": 51.03701597488386
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.598911966556805,
+     51.03701597488386
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "17",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.595034182760995,
+   "lat": 51.038632847443125
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.595034182760995,
+     51.038632847443125
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "2",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6134218074887565,
+   "lat": 51.134674115583664
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.613421807488757,
+     51.134674115583664
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "10",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.57577094554132,
+   "lat": 51.08695049002335
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.57577094554132,
+     51.08695049002335
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "1",
+  "ustunde": "12",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.619846261097151,
+   "lat": 51.136603009003686
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619846261097151,
+     51.136603009003686
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "15",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.585112694472363,
+   "lat": 51.0883689457019
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.585112694472363,
+     51.0883689457019
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "14",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.583222571317496,
+   "lat": 51.102442722281985
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.583222571317496,
+     51.102442722281985
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "13",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.59685879028822,
+   "lat": 51.07801317067936
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.59685879028822,
+     51.07801317067936
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "18",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Überschreiten-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.573542788917131,
+   "lat": 51.070281939640346
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.573542788917131,
+     51.070281939640346
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "12",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.586562877929483,
+   "lat": 51.09170026224666
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.586562877929483,
+     51.09170026224666
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "12",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.572990994360201,
+   "lat": 51.031236046795655
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.572990994360201,
+     51.031236046795655
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "4",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "1",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6262571473755365,
+   "lat": 51.03468578421135
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.626257147375537,
+     51.03468578421135
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "11",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.662440119378858,
+   "lat": 51.11576057223311
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.662440119378858,
+     51.11576057223311
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "14",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6056309521256935,
+   "lat": 51.07904131161997
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.605630952125694,
+     51.07904131161997
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "15",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit entgegenkommendem Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.680534007885405,
+   "lat": 51.119790999313935
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.680534007885405,
+     51.119790999313935
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "8",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "1",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.573592973397778,
+   "lat": 51.089639591524325
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.573592973397778,
+     51.089639591524325
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "11",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6273761563170295,
+   "lat": 51.07100063417503
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.627376156317029,
+     51.07100063417503
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "12",
+  "ustunde": "5",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.582376175959207,
+   "lat": 51.0649195289256
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.582376175959207,
+     51.0649195289256
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "3",
+  "ustunde": "6",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.638404024452701,
+   "lat": 51.1337199383754
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.638404024452701,
+     51.1337199383754
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "11",
+  "ustunde": "8",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Dämmerung",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6247738527718525,
+   "lat": 51.11595064034538
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.624773852771852,
+     51.11595064034538
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "20",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.574626769857327,
+   "lat": 51.10822079988936
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.574626769857327,
+     51.10822079988936
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "8",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit seitlich in gleicher Richtung  fahrendem Fahrzeug",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.639106524178217,
+   "lat": 51.075138364913165
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.639106524178217,
+     51.075138364913165
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "3",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.595318854580639,
+   "lat": 51.10222690775372
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.595318854580639,
+     51.10222690775372
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "16",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.564486034037763,
+   "lat": 51.10139429483215
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.564486034037763,
+     51.10139429483215
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "10",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach links",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.576427078630408,
+   "lat": 51.09908965692593
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.576427078630408,
+     51.09908965692593
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "16",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.561932739237749,
+   "lat": 51.09370140154191
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.561932739237749,
+     51.09370140154191
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "16",
+  "uwochentag": "Mittwoch",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.577460897470502,
+   "lat": 51.09872530581541
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.577460897470502,
+     51.09872530581541
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "9",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.607052951261895,
+   "lat": 51.081890477313344
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.607052951261895,
+     51.081890477313344
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "16",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.601181120336613,
+   "lat": 51.127834548315235
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.601181120336613,
+     51.127834548315235
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "13",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Unfall im Längsverkehr",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.620577261524204,
+   "lat": 51.123404187056124
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.620577261524204,
+     51.123404187056124
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "14",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "0",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.596686654475729,
+   "lat": 51.07879424822789
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.596686654475729,
+     51.07879424822789
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "15",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "nass/feucht/schlüpfrig"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.608436604534946,
+   "lat": 51.1420048629478
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.608436604534946,
+     51.1420048629478
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "10",
+  "ustunde": "11",
+  "uwochentag": "Sonntag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.5858633548262535,
+   "lat": 51.02070553616302
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.585863354826254,
+     51.02070553616302
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "13",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.636286872556689,
+   "lat": 51.09559395352322
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.636286872556689,
+     51.09559395352322
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "13",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Abkommen von Fahrbahn nach rechts",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.620208017723935,
+   "lat": 51.105083117391644
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.620208017723935,
+     51.105083117391644
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "7",
+  "ustunde": "0",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit anfahrendem/  anhaltendem/ruhendem Fahrzeug",
+  "utyp1": "Unfall durch ruhenden Verkehr",
+  "ulichtverh": "Dunkelheit",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.600875521920412,
+   "lat": 51.08371668299129
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.600875521920412,
+     51.08371668299129
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "9",
+  "ustunde": "10",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.592997979348783,
+   "lat": 51.08506102154162
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.592997979348783,
+     51.08506102154162
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "10",
+  "uwochentag": "Donnerstag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß zwischen Fahrzeug und Fußgänger",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "1",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.619830265086449,
+   "lat": 51.13658944546985
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.619830265086449,
+     51.13658944546985
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "2",
+  "ustunde": "17",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.606849041641975,
+   "lat": 51.08177846969636
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.606849041641975,
+     51.08177846969636
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "13",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.583503318121557,
+   "lat": 51.0860223802293
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.583503318121557,
+     51.0860223802293
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "8",
+  "ustunde": "13",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "1",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6310026429907145,
+   "lat": 51.15101218624107
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.631002642990715,
+     51.15101218624107
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "13",
+  "uwochentag": "Freitag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Fahrunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.6022752893822,
+   "lat": 51.117428597937945
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.6022752893822,
+     51.117428597937945
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "17",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Unfall anderer Art",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "1",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.579417809458888,
+   "lat": 51.107619483152554
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.579417809458888,
+     51.107619483152554
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "6",
+  "ustunde": "13",
+  "uwochentag": "Samstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "Einbiegen / Kreuzen-Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "1",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.63322940381352,
+   "lat": 51.13399147317366
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.63322940381352,
+     51.13399147317366
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "4",
+  "ustunde": "16",
+  "uwochentag": "Dienstag",
+  "ukategorie": "Unfall mit Leichtverletzten",
+  "uart": "Zusammenstoß mit vorausfahrendem / wartendem  Fahrzeug",
+  "utyp1": "Abbiegeunfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ },
+ {
+  "kommune": "Stadt Grevenbroich",
+  "geo_point_2d": {
+   "lon": 6.618680541760994,
+   "lat": 51.1390791594173
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.618680541760994,
+     51.1390791594173
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  },
+  "umonat": "5",
+  "ustunde": "6",
+  "uwochentag": "Montag",
+  "ukategorie": "Unfall mit Schwerverletzten",
+  "uart": "Zusammenstoß mit einbiegendem / kreuzendem  Fahrzeug",
+  "utyp1": "sonstiger Unfall",
+  "ulichtverh": "Tageslicht",
+  "istrad": "0",
+  "istpkw": "1",
+  "istfuss": "0",
+  "istkrad": "0",
+  "istgkfz": "0",
+  "istsonstig": "0",
+  "uland": "5",
+  "uregbez": "1",
+  "ukreis": "62",
+  "ustrzustan": "trocken"
+ }
+]

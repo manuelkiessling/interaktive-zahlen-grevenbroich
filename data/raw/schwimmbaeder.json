@@ -1,0 +1,44 @@
+[
+ {
+  "stadtteil": "Frimmersdorf",
+  "art_des_bades": "Kleinschwimmbecken",
+  "nutzung": "Schul- und Vereinssport",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "strasse": "Weidenpeschstraße 3",
+  "betreiber": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geopunkt": {
+   "lon": 6.574125732507516,
+   "lat": 51.04741009999999
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "art_des_bades": "Hallenbad",
+  "nutzung": "Öffentlich",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "strasse": "Schloßstraße 11",
+  "betreiber": "NEW (Schlossbad Grevenbroich)",
+  "telefon": "02181 / 1645960",
+  "geopunkt": {
+   "lon": 6.58866067218401,
+   "lat": 51.086091800000005
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "art_des_bades": "Kleinschwimmbecken",
+  "nutzung": "Schul- und Vereinssport",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "strasse": "Heyerweg 12",
+  "betreiber": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geopunkt": {
+   "lon": 6.622709907460914,
+   "lat": 51.10071695
+  }
+ }
+]

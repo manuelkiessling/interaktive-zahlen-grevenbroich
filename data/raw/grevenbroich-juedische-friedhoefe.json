@@ -1,0 +1,46 @@
+[
+ {
+  "bezeichnung": "Jüdischer Friedhof Hemmerden",
+  "strasse": "Bedburdycker Straße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Hemmerden",
+  "geokoordinaten": {
+   "lon": 6.576846148223687,
+   "lat": 51.1217662215432
+  }
+ },
+ {
+  "bezeichnung": "Jüdischer Friedhof Hülchrath",
+  "strasse": "Jahnstraße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Hülchrath",
+  "geokoordinaten": {
+   "lon": 6.667083088098467,
+   "lat": 51.12405137160577
+  }
+ },
+ {
+  "bezeichnung": "Jüdischer Friedhof Stadtmitte",
+  "strasse": "Montanusstraße",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "ortsteil": "Stadtmitte",
+  "geokoordinaten": {
+   "lon": 6.59703943759282,
+   "lat": 51.09078227318196
+  }
+ },
+ {
+  "bezeichnung": "Jüdischer Friedhof Wevelinghoven",
+  "strasse": "Zehntstraße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "ortsteil": "Wevelinghoven",
+  "geokoordinaten": {
+   "lon": 6.626226261088411,
+   "lat": 51.10218964163645
+  }
+ }
+]

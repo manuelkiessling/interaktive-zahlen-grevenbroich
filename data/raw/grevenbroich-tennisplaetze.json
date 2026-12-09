@@ -1,0 +1,110 @@
+[
+ {
+  "stadtteil": "Gustorf",
+  "strasse": "Torfstecherweg 17",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "verein": "Tennis-Club Gustorf 1980 e.V.",
+  "internet": "https://tc-gustorf.de",
+  "gps": {
+   "lon": 6.577394053212508,
+   "lat": 51.069639507113514
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "strasse": "Buscher Straße 12",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "verein": "Tennisclub Hemmerden e.V.",
+  "internet": "http://www.tc-hemmerden.de",
+  "gps": {
+   "lon": 6.595704245242994,
+   "lat": 51.129878478705834
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "strasse": "Weimarstraße 16 c",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "verein": "TV Jahn 06 e.V. Kapellen (Erft)",
+  "internet": "https://www.tvj.de",
+  "gps": {
+   "lon": 6.618287502401745,
+   "lat": 51.12378444673301
+  }
+ },
+ {
+  "stadtteil": "Neu-Elfgen",
+  "strasse": "Am Sodbach",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "verein": "SV Rot-Weiss Elfgen 1957 e.V.",
+  "internet": "https://www.rot-weiss-elfgen.de",
+  "gps": {
+   "lon": 6.580647482589085,
+   "lat": 51.08183383030118
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "strasse": "Hauptstraße 132",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "verein": "TC Welchenberg",
+  "internet": "https://tc-welchenberg.de",
+  "gps": {
+   "lon": 6.600649434006251,
+   "lat": 51.07389977801009
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "strasse": "Friedel-Netzer-Weg 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "verein": "SG Neukirchen-Hülchrath e.V.",
+  "internet": "https://sgnh.de",
+  "gps": {
+   "lon": 6.680464326488778,
+   "lat": 51.11684501518752
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "strasse": "Viktoriastraße 49",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "verein": "TC Rot-Weiß Frimmersdorf-Neurath e.V.",
+  "internet": "http://www.tc-frimmersdorf-neurath.de",
+  "gps": {
+   "lon": 6.595218056192788,
+   "lat": 51.03397363433411
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "strasse": "Schloßstraße 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "verein": "TC Rot-Weiss 1949 Grevenbroich e.V.",
+  "internet": "https://www.tennis-grevenbroich.de",
+  "gps": {
+   "lon": 6.589661295259405,
+   "lat": 51.084367687900986
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "strasse": "Sportplatzweg 2",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "verein": "Tennisclub Blau-Weiss Wevelinghoven e.V. 1971",
+  "internet": "https://www.tc-wevelinghoven.de",
+  "gps": {
+   "lon": 6.606962386524573,
+   "lat": 51.10573047507609
+  }
+ }
+]

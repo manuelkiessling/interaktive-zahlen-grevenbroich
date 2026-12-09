@@ -1,0 +1,512 @@
+[
+ {
+  "name": "Hotel Restaurant Stenbrock",
+  "art": "Hotel",
+  "ortsteil": "Neukirchen",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "adresse": "Jakobusplatz 7",
+  "telefon": "+49 (0) 2182 / 7145",
+  "fax": "+49 (0) 2182 / 9026",
+  "e_mail": "mail@hotel-stenbrock.de",
+  "webseite": "http://www.hotel-stenbrock.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.6848448,
+   "lat": 51.1217082
+  }
+ },
+ {
+  "name": "Christa Gesch",
+  "art": "Ferienwohnung",
+  "ortsteil": "Gierath",
+  "plz": "41363",
+  "ort": "Jüchen",
+  "adresse": "Rosenweg 2",
+  "telefon": "+49 (0)2181 / 42418 und +49 (0)160-8340443",
+  "fax": null,
+  "e_mail": "juergenges@freenet.de",
+  "webseite": null,
+  "beschreibung": "Wohnung im Dachgeschoss, 1 Doppelzimmer + 1 Einzelzimmer, Mini-Küche inkl. Mikrowelle, Klimaanlage, Sat-TV und WLAN, Parkfläche vor dem Haus",
+  "geopunkt": {
+   "lon": 6.549801,
+   "lat": 51.1133489
+  }
+ },
+ {
+  "name": "Josef und Marita Klus",
+  "art": "Ferienwohnung",
+  "ortsteil": "Südstadt",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Gustav-Lück-Straße 33",
+  "telefon": "+49 (0)2181 / 5487 und +49 (0)163-8741236",
+  "fax": "+49 (0)2181 / 162671",
+  "e_mail": "josefklus@web.de",
+  "webseite": "http://www.ferienwohnung-klus.de",
+  "beschreibung": "Ferienwohnung (Nichtraucher), maximal 4 Personen, Wohnzimmer, Küche, Dusche, Bad mit WC, TV. Handtücher und Bettwäsche werden gestellt. Haustiere nicht erlaubt.",
+  "geopunkt": {
+   "lon": 6.6019954,
+   "lat": 51.0828809
+  }
+ },
+ {
+  "name": "Villa Jucunda",
+  "art": "Ferienhaus",
+  "ortsteil": "Jüchen-Zentrum",
+  "plz": "41363",
+  "ort": "Jüchen",
+  "adresse": "Odenkirchener Str. 28",
+  "telefon": "+49 (0)2594 / 785094 und +49 (0)178-8665519",
+  "fax": null,
+  "e_mail": "kontakt@juechen-fewo.de",
+  "webseite": "http://www.juechen-fewo.de",
+  "beschreibung": "Ferienhaus, 85qm, 1 Wohnzimmer, 1 Esszimmer, 1 Küche, 1 Bad / Wanne / WC, 3 Schlafzimmer (DZ, ZBZ, EZ = 5 Betten), Waschmaschine, Innenhof mit Terrassenmöbeln und Grill, Unterstellmöglichkeiten für Fahrräder\n\nElvira Kuhn-Renken\nLuise-Hensel-Pfad 19\n48249 Dülmen",
+  "geopunkt": {
+   "lon": 6.5022248,
+   "lat": 51.1024058
+  }
+ },
+ {
+  "name": "Hotel Alte Schmiede",
+  "art": "Hotel",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Karl-Oberbach-Str 25",
+  "telefon": "+49 (0)2181 / 21497-0",
+  "fax": "+49 (0)2181 / 21497-10",
+  "e_mail": "info@hotel-alte-schmiede.net",
+  "webseite": "http://www.hotel-alte-schmiede.net",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5901996,
+   "lat": 51.0874441
+  }
+ },
+ {
+  "name": "Hotel Sonderfeld",
+  "art": "Hotel",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Bahnhofsvorplatz 6-8",
+  "telefon": "+49 (0) 2181 / 2272 - 0",
+  "fax": "+49 (0) 2181 / 2272 - 60",
+  "e_mail": "kontakt@hotel-sonderfeld.de",
+  "webseite": "http://www.hotel-sonderfeld.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5810914,
+   "lat": 51.0929899
+  }
+ },
+ {
+  "name": "Hotel Stadt Grevenbroich",
+  "art": "Hotel",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Röntgenstraße 40",
+  "telefon": "+49 (0) 2181 / 3048",
+  "fax": "+49 (0) 2181 / 3705",
+  "e_mail": "reservierung@hotel-grevenbroich.de",
+  "webseite": "http://www.hotel-grevenbroich.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5981537,
+   "lat": 51.0863228
+  }
+ },
+ {
+  "name": "Hotel und Restaurant Elsen",
+  "art": "Hotel",
+  "ortsteil": "Elsen",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Rheydter Straße 77",
+  "telefon": "+49 (0) 2181 / 49120",
+  "fax": "+49 (0) 2181 / 490632",
+  "e_mail": "info@hotel-elsen.de",
+  "webseite": "http://www.hotel-elsen.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5763448,
+   "lat": 51.0917799
+  }
+ },
+ {
+  "name": "Gästehaus Kloster Langwaden",
+  "art": "Pension",
+  "ortsteil": "Langwaden",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "adresse": "Kloster Langwaden",
+  "telefon": "+49 (0) 2182 / 8802 - 0",
+  "fax": "+49 (0) 2182 / 8802 - 12",
+  "e_mail": "pforte@klosterlangwaden.de",
+  "webseite": "http://klosterlangwaden.de/uebernachtungen.html",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.6461111,
+   "lat": 51.1172704
+  }
+ },
+ {
+  "name": "Anita Käs",
+  "art": "Ferienwohnung",
+  "ortsteil": "Rubbelrath",
+  "plz": "41352",
+  "ort": "Korschenbroich",
+  "adresse": "Kommerweg 19",
+  "telefon": "+49 (0)2166 / 88218",
+  "fax": null,
+  "e_mail": "kaes.anna@gmail.com",
+  "webseite": null,
+  "beschreibung": "Wohnung für 3 Personen + Wohnung für 2 Personen, komplett eingerichtet. Parkplatz am Haus. In ländlicher, ruhiger Lage.",
+  "geopunkt": {
+   "lon": 6.5483645,
+   "lat": 51.1505846
+  }
+ },
+ {
+  "name": "Haus Lind Ferienwohnung / Gästehaus",
+  "art": "Ferienwohnung",
+  "ortsteil": "Neurath",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "adresse": "Auf dem Goldacker 1",
+  "telefon": "+49 (0)2181 / 82127 und +49 (0)173-3192109",
+  "fax": null,
+  "e_mail": "hauslind@t-online.de",
+  "webseite": "http://www.haus-lind.de",
+  "beschreibung": "Ferienwohnung, -haus, möbl. Appartement",
+  "geopunkt": {
+   "lon": 6.5935475,
+   "lat": 51.0405599
+  }
+ },
+ {
+  "name": "Markus Hesemann",
+  "art": "Ferienwohnung",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Lindenstraße 21",
+  "telefon": "+49 (0)2181 / 212391 und +49 (0)172-2451972",
+  "fax": null,
+  "e_mail": "info@hp-werbeservice.de",
+  "webseite": null,
+  "beschreibung": "Wohnung (Nichtraucher) bestehend aus Wohnzimmer, 2 Doppelzimmer, komplett eingerichtete Küche, Bad-WC, Balkon, alle Zimmer mit TV und WLAN, Parken vor dem Haus",
+  "geopunkt": {
+   "lon": 6.595087,
+   "lat": 51.0876251
+  }
+ },
+ {
+  "name": "Familie Rademacher",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Allrath",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Matthäusstraße 3",
+  "telefon": "+49 (0)2181 / 2287803 und +49 (0)173 - 5104243",
+  "fax": "+49 (0)2181 / 231150",
+  "e_mail": "nicole@3rademacher.de",
+  "webseite": "http://www.3rademacher.de",
+  "beschreibung": "Einraum-Appartments, sep. Eingang, Miniküche, Kabel-TV, Dusche und WC. Reinigung und Wäschewechsel inkl.",
+  "geopunkt": {
+   "lon": 6.6261401,
+   "lat": 51.0668063
+  }
+ },
+ {
+  "name": "Hans Dielmann GbR",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Meisenweg 7",
+  "telefon": "+49 (0)163-7761861",
+  "fax": "+49 (0)2181 / 243954",
+  "e_mail": "hans@dielmann.net",
+  "webseite": "http://www.monteurzimmergrevenbroich.de",
+  "beschreibung": "ingesamt 6 Häuser und über 110 Betten, die speziell für die Unterbringung von Monteuren /Handwerkern und Messegästen eingerichtet sind.",
+  "geopunkt": {
+   "lon": 6.5899756,
+   "lat": 51.0918674
+  }
+ },
+ {
+  "name": "Haus Maria",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Hülchrath",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "adresse": "Herzogstraße 14",
+  "telefon": "+49 (0)2182 / 6228",
+  "fax": "+49 (0)2182 / 871118",
+  "e_mail": "hermann.v@gmx.net",
+  "webseite": null,
+  "beschreibung": "Aufenthaltsraum mit Sat-TV, komplett eingerichtete Küche",
+  "geopunkt": {
+   "lon": 6.6599054,
+   "lat": 51.1245391
+  }
+ },
+ {
+  "name": "Sieglinde Fuhrmann",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Neuenhoven",
+  "plz": "41363",
+  "ort": "Jüchen",
+  "adresse": "Flaßrather Weg 13",
+  "telefon": "+49 (0)2165 / 2829 und +49 (0)163-1623950",
+  "fax": null,
+  "e_mail": "sieglinde.fuhrmann@gmx.net",
+  "webseite": null,
+  "beschreibung": "Möbiliertes Appartment, ca. 25qm, Küchennutzung",
+  "geopunkt": {
+   "lon": 6.5193715,
+   "lat": 51.1314333
+  }
+ },
+ {
+  "name": "Hotel Garni Haus Kirsch",
+  "art": "Hotel",
+  "ortsteil": "Neuenhausen",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "adresse": "Willibrordusstraße 74",
+  "telefon": "+49 (0) 2181 / 3616",
+  "fax": "+49 (0) 2181 / 62780",
+  "e_mail": "service@hotel-haus-kirsch.de",
+  "webseite": "http://www.hotel-haus-kirsch.de/",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5914879,
+   "lat": 51.0656479
+  }
+ },
+ {
+  "name": "Hotel Restaurant Drei Könige",
+  "art": "Hotel",
+  "ortsteil": "Kapellen",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "adresse": "Neusser Straße 49",
+  "telefon": "+49 (0) 2182 / 812153",
+  "fax": null,
+  "e_mail": "info@drei-koenige.net",
+  "webseite": "http://www.drei-koenige.net",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.6277068,
+   "lat": 51.12992
+  }
+ },
+ {
+  "name": "Hotel Restaurant Kupferkanne",
+  "art": "Hotel",
+  "ortsteil": "Neurath",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "adresse": "An St. Lambertus 39",
+  "telefon": "+49 (0) 2181 / 28963",
+  "fax": "+49 (0) 2181 / 28964",
+  "e_mail": "kupferkanne-neurath@t-online.de",
+  "webseite": "http://www.kupferkanne-neurath.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5969147,
+   "lat": 51.0387355
+  }
+ },
+ {
+  "name": "Hotel Restaurant Noithausen",
+  "art": "Hotel",
+  "ortsteil": "Noithausen",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Fröbelstr. 60",
+  "telefon": "+49 (0) 176 - 72766260",
+  "fax": null,
+  "e_mail": "info@hrnoithausen.de",
+  "webseite": "http://hrnoithausen.de/",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5850041,
+   "lat": 51.1055898
+  }
+ },
+ {
+  "name": "Landhotel Lindenhof",
+  "art": "Hotel",
+  "ortsteil": "Gustorf",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "adresse": "Marienplatz 7",
+  "telefon": "+49 (0) 2181 / 7064710 oder +49 (0) 162 - 9108199",
+  "fax": "+49 (0) 2181 / 7064720",
+  "e_mail": "info@landhotel-lindenhof.com",
+  "webseite": "http://www.landhotel-lindenhof.com",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5669773,
+   "lat": 51.0706175
+  }
+ },
+ {
+  "name": "PLAZA Hotel Grevenbroich",
+  "art": "Hotel",
+  "ortsteil": "Stadtmitte",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Montanusstraße 100",
+  "telefon": "+49 (0) 02181 / 609 - 0",
+  "fax": "+49 (0) 2181 / 609 - 600",
+  "e_mail": "grevenbroich@plazahotels.de",
+  "webseite": "https://plazahotels.de/grevenbroich.html",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.5951969,
+   "lat": 51.0886747
+  }
+ },
+ {
+  "name": "Frühstückspension Garni Stenbrock",
+  "art": "Pension",
+  "ortsteil": "Neukirchen",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "adresse": "Lohweg 6 a",
+  "telefon": "+49 (0) 2182 / 60044",
+  "fax": "+49 (0) 2182 / 69483",
+  "e_mail": "info@pension-stenbrock.de",
+  "webseite": "http://www.pension-stenbrock.de",
+  "beschreibung": null,
+  "geopunkt": {
+   "lon": 6.6846231,
+   "lat": 51.123667
+  }
+ },
+ {
+  "name": "Eheleute Josef Schmidt",
+  "art": "Ferienwohnung",
+  "ortsteil": "Bedburdyck",
+  "plz": "41363",
+  "ort": "Jüchen",
+  "adresse": "In der Bausch 24",
+  "telefon": "+49 (0)2181 / 45328 und +49 (0)173-1055609",
+  "fax": null,
+  "e_mail": "-",
+  "webseite": null,
+  "beschreibung": "Komplett eingerichtete 3,5-Zimmer-Wohnung, ca. 75qm, Dusche, WC, große Terrasse, Gartennutzung, im Sommer Außenschwimmbad, Parkplatz am Haus, Tennisplätze und Reitmöglichkeiten ca. 250m entfernt.",
+  "geopunkt": {
+   "lon": 6.5611511,
+   "lat": 51.1207007
+  }
+ },
+ {
+  "name": "Gertrud Schmitz",
+  "art": "Ferienwohnung",
+  "ortsteil": "Schlich",
+  "plz": "41352",
+  "ort": "Korschenbroich",
+  "adresse": "An der Au 15",
+  "telefon": "+49 (0)2182 / 50483 und +49 (0)151-54804827",
+  "fax": null,
+  "e_mail": "gertaschmitz@brossog.de",
+  "webseite": null,
+  "beschreibung": "Übernachtungsmöglichkeiten für bis zu 7 Personen in ländlicher, ruhiger Lage mit bester Verkehrsanbindung",
+  "geopunkt": {
+   "lon": 6.5569321,
+   "lat": 51.1667765
+  }
+ },
+ {
+  "name": "Heinz Hösen",
+  "art": "Ferienwohnung",
+  "ortsteil": "Villau",
+  "plz": "41569",
+  "ort": "Rommerskirchen",
+  "adresse": "Hellenbergstr. 138",
+  "telefon": "+49 (0)2182 / 9714",
+  "fax": "+49 (0)2182 / 9714",
+  "e_mail": "heinz-hoesen@t-online.de",
+  "webseite": null,
+  "beschreibung": "Wohnung mit 2 Doppel- und 2 Einzelzimmern, TV, komplett eingerichtete Gemeinschaftsküche inkl. Mikrowelle, Parkplatz am Haus",
+  "geopunkt": {
+   "lon": 6.6705847,
+   "lat": 51.099963
+  }
+ },
+ {
+  "name": "Weng-Hennen-House - Familie Hennen und Weng",
+  "art": "Ferienwohnung",
+  "ortsteil": "Noithausen",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Fröbelstraße 60",
+  "telefon": "+49 (0)2181 / 245854 und +49 (0)159-05351597",
+  "fax": null,
+  "e_mail": "wenghennenhouse@gmail.com",
+  "webseite": "http://www.weng-hennen-house.com",
+  "beschreibung": "Ferienwohnung (Nichtraucher) in ruhiger Lage, für max. 6 Personen, 4 Schlafzimmer, 2 Bäder, komplett eingerichtete Küche, TV und freies WLAN in allen Zimmern, Terrasse",
+  "geopunkt": {
+   "lon": 6.5850041,
+   "lat": 51.1055898
+  }
+ },
+ {
+  "name": "Alexander Wache",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Bedburdyck",
+  "plz": "41363",
+  "ort": "Jüchen",
+  "adresse": "Oststraße 17",
+  "telefon": "+49 (0)2181 / 4766847 und +49 (0)157-70338492",
+  "fax": null,
+  "e_mail": "info@freierwohnraum.de",
+  "webseite": null,
+  "beschreibung": "Zimmervermietung an Monteure, Messebesucher, Außendienstler, etc.",
+  "geopunkt": {
+   "lon": 6.5672515,
+   "lat": 51.1155598
+  }
+ },
+ {
+  "name": "Familie Schubert und Hilgers",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Ramrath",
+  "plz": "41569",
+  "ort": "Rommerskirchen",
+  "adresse": "Am Pfaffenbusch 12",
+  "telefon": "+49 (0)2131 / 177466 und +49 (0)163-3700701",
+  "fax": "+49 (0)2131 / 101998",
+  "e_mail": "moni.schubert@t-online.de",
+  "webseite": "http://www.haus-am-pfaffenbusch.de",
+  "beschreibung": "15 Zimmer mit 1 - 4 Einzelbetten, dazu 8 vollständig eingerichtete Küchen und 8 Bäder. Bis 40 Personen. Sat-TV (Astra und Eutelsat), Waschmaschine und Trockner zur Benutzung. Bettwäsche und Handtücher sind vorhanden, ebenso Geschirr. Zweimal wöchentlich Reinigungsservice. Parkplätze am Haus.",
+  "geopunkt": {
+   "lon": 6.6835186,
+   "lat": 51.0982504
+  }
+ },
+ {
+  "name": "Familie Sommer",
+  "art": "Zimmer / Monteuerzimmer",
+  "ortsteil": "Allrath",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "adresse": "Matthäusstraße 5",
+  "telefon": "+49 (0)2181 / 5423",
+  "fax": "+49 (0)2181 / 5430",
+  "e_mail": "architekt.sommer@gmx.de",
+  "webseite": null,
+  "beschreibung": "Zwei- und Dreibett-Zimmer, sep. Eingang, Küche, Bad, Kabel-TV",
+  "geopunkt": {
+   "lon": 6.6258911,
+   "lat": 51.0668175
+  }
+ }
+]

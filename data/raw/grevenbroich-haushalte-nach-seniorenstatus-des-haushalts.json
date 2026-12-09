@@ -1,0 +1,17 @@
+[
+ {
+  "haushalte": "Haushalte mit Senioren/-innen\nund Jüngeren",
+  "anzahl": 2671,
+  "id": 8.9
+ },
+ {
+  "haushalte": "Haushalte mit ausschließlich\nSenioren/-innen",
+  "anzahl": 7506,
+  "id": 25.1
+ },
+ {
+  "haushalte": "Haushalte ohne\nSenioren/-innen",
+  "anzahl": 19767,
+  "id": 66
+ }
+]

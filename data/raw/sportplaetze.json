@@ -1,0 +1,182 @@
+[
+ {
+  "stadtteil": "Barrenstein",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Ja",
+  "strasse": "Wevelinghovener Straße 1B",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.632944294097222,
+   "lat": 51.0798312
+  }
+ },
+ {
+  "stadtteil": "Frimmersdorf",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "An der Erfthalle 4",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.578583904163443,
+   "lat": 51.04872815
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "Torfstecherweg 18",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.573373047720393,
+   "lat": 51.070346753976544
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "fussball": "Ascheplatz",
+  "leichtathletik": "Nein",
+  "strasse": "Buscher Straße 10",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.595849942650853,
+   "lat": 51.129438300000004
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Ja",
+  "strasse": "Weimarstraße 16 c",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.618685101961437,
+   "lat": 51.12286385
+  }
+ },
+ {
+  "stadtteil": "Neu-Elfgen",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "Am Sodbach 31",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.577566763240724,
+   "lat": 51.080811876311
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Ja",
+  "strasse": "Hauptstraße 130",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.601420611596886,
+   "lat": 51.07404605
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Ja",
+  "strasse": "Friedel-Netzer-Weg 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.679615830819412,
+   "lat": 51.1165771
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "Glück-auf-Straße 5",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.595874465038772,
+   "lat": 51.03718875
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "Zum Türling 5",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.583893610386464,
+   "lat": 51.09785253807253
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "fussball": "Hybridrasen",
+  "leichtathletik": "Ja",
+  "strasse": "Schlossstraße 13",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.585778248073972,
+   "lat": 51.08588699389431
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "fussball": "Kunstrasen",
+  "leichtathletik": "Nein",
+  "strasse": "Hemmerdener Weg 37",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.609421570581558,
+   "lat": 51.10527915
+  }
+ }
+]

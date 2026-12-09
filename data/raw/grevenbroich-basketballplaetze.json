@@ -1,0 +1,29 @@
+[
+ {
+  "stadtteil": "Allrath",
+  "adresse": "Bongarder Straße",
+  "kategorie": "Basketballplatz",
+  "gps_koordinaten": {
+   "lon": 6.624369720364462,
+   "lat": 51.0656591930594
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "adresse": "Am Burghof",
+  "kategorie": "Basketballplatz",
+  "gps_koordinaten": {
+   "lon": 6.623445640572032,
+   "lat": 51.12519004824042
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "adresse": "GoT",
+  "kategorie": "Basketballplatz",
+  "gps_koordinaten": {
+   "lon": 6.604247436364315,
+   "lat": 51.0801896609273
+  }
+ }
+]

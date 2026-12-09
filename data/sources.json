@@ -26,6 +26,15 @@
     "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/gv-bevoelkerungsdaten_31-12-2025/",
     "fetched": "2026-12-09"
   },
+  "bevoelkerungsdaten-31-12-2024": {
+    "title": "Grevenbroich: Bevölkerungsdaten 31.12.2024",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-25T09:01:37+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 33,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/bevoelkerungsdaten-31-12-2024/",
+    "fetched": "2026-12-09"
+  },
   "grevenbroich-bevoelkerungsentwicklung": {
     "title": "Grevenbroich: Bevölkerungsentwicklung",
     "publisher": "Stadt Grevenbroich",
@@ -35,6 +44,60 @@
     "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bevoelkerungsentwicklung/",
     "fetched": "2026-12-09"
   },
+  "grevenbroich-bevoelkerung-nach-familienstand": {
+    "title": "Grevenbroich: Bevölkerung nach Familienstand 31.12.2025",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-19T12:32:10+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 6,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bevoelkerung-nach-familienstand/",
+    "fetched": "2026-12-09"
+  },
+  "bevoelkerung-nach-familienstand-31-12-2024": {
+    "title": "Grevenbroich: Bevölkerung nach Familienstand 31.12.2024",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-25T08:43:58+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 7,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/bevoelkerung-nach-familienstand-31-12-2024/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-haushalte-nach-haushaltsgroesse": {
+    "title": "Grevenbroich: Haushalte nach Haushaltsgröße",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-12T15:52:06+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 6,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-haushalte-nach-haushaltsgroesse/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-haushalte-nach-seniorenstatus-des-haushalts": {
+    "title": "Grevenbroich: Haushalte nach Seniorenstatus des Haushalts",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-13T10:04:55+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 3,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-haushalte-nach-seniorenstatus-des-haushalts/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-haushalte-nach-typ-des-privaten-haushalts-familien": {
+    "title": "Grevenbroich: Haushalte nach Typ des privaten Haushalts (Familien)",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-13T09:21:54+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 5,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-haushalte-nach-typ-des-privaten-haushalts-familien/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-haushalte-nach-typ-des-privaten-haushalts-lebensform": {
+    "title": "Grevenbroich: Haushalte nach Typ des privaten Haushalts (Lebensform)",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-13T10:47:46+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 7,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-haushalte-nach-typ-des-privaten-haushalts-lebensform/",
+    "fetched": "2026-12-09"
+  },
   "grevenbroich-geburten": {
     "title": "Grevenbroich: Geburten",
     "publisher": "Stadt Grevenbroich",
@@ -42,6 +105,33 @@
     "license": "Creative Commons CC Zero License (cc-zero)",
     "records": 11,
     "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-geburten/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-eheschliessungen": {
+    "title": "Grevenbroich: Eheschließungen",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-11T10:42:32+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 11,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-eheschliessungen/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-sterbefaelle": {
+    "title": "Grevenbroich: Sterbefälle",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-11T10:40:00+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 11,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-sterbefaelle/",
+    "fetched": "2026-12-09"
+  },
+  "stadtteile_grevenbroich": {
+    "title": "Grevenbroich: Stadtteile",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2022-12-28T09:32:56.082000+00:00",
+    "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+    "records": 9,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/stadtteile_grevenbroich/",
     "fetched": "2026-12-09"
   },
   "grevenbroich-defibrillatoren": {
@@ -71,13 +161,285 @@
     "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-notanlaufstellen-flaechendeckender-stromausfall/",
     "fetched": "2026-12-09"
   },
-  "stadtteile_grevenbroich": {
-    "title": "Grevenbroich: Stadtteile",
-    "publisher": "Rhein-Kreis Neuss",
-    "modified": "2022-12-28T09:32:56.082000+00:00",
-    "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+  "grevenbroich-stolpersteine-gv-18012023": {
+    "title": "Grevenbroich: Stolpersteine",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-07-13T08:01:46.352000+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 83,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-stolpersteine-gv-18012023/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-kunst-im-offenen-raum": {
+    "title": "Grevenbroich: Kunst im öffentlichen Raum",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-24T09:30:46+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 68,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-kunst-im-offenen-raum/",
+    "fetched": "2026-12-09"
+  },
+  "spielplaetze": {
+    "title": "Grevenbroich: Spielplätze",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-10T06:56:12+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 73,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/spielplaetze/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-bolzplaetze": {
+    "title": "Grevenbroich: Bolzplätze",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-07T12:13:07+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 19,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bolzplaetze/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-basketballplaetze": {
+    "title": "Grevenbroich: Basketballplätze",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-07T12:25:51+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 3,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-basketballplaetze/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-tennisplaetze": {
+    "title": "Grevenbroich: Tennisplätze",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-07T15:20:07+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
     "records": 9,
-    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/stadtteile_grevenbroich/",
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-tennisplaetze/",
+    "fetched": "2026-12-09"
+  },
+  "sportplaetze": {
+    "title": "Grevenbroich: Sportplätze",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-11T14:14:32+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 12,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/sportplaetze/",
+    "fetched": "2026-12-09"
+  },
+  "sporthallen": {
+    "title": "Grevenbroich: Turn- und Sporthallen",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-11T13:40:17+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 24,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/sporthallen/",
+    "fetched": "2026-12-09"
+  },
+  "schwimmbaeder": {
+    "title": "Grevenbroich: Schwimmbäder",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-11T12:42:29+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 3,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/schwimmbaeder/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-kindertageseinrichtungen": {
+    "title": "Grevenbroich: Kindertageseinrichtungen (Landesdaten)",
+    "publisher": "Ministerium für Kinder, Familie, Flüchtlinge und Integration Nordrhein-Westfalen",
+    "modified": "2026-06-17T14:50:33.310000+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 36,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-kindertageseinrichtungen/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-schulen": {
+    "title": "Grevenbroich: Schulen",
+    "publisher": "Ministerium für Schule und Bildung NRW (MSB)",
+    "modified": "2026-06-17T14:48:09.718000+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 18,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-schulen/",
+    "fetched": "2026-12-09"
+  },
+  "ogs-grevenbroich": {
+    "title": "Grevenbroich: Offener Ganztag",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-27T14:54:51+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 11,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/ogs-grevenbroich/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-jugendfreizeiteinrichtungen": {
+    "title": "Grevenbroich: Jugendfreizeiteinrichtungen",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2024-03-09T08:23:13+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 12,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-jugendfreizeiteinrichtungen/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-e-ladesaeulen": {
+    "title": "Grevenbroich: E-Ladesäulen",
+    "publisher": "Bundesnetzagentur",
+    "modified": "2026-06-17T14:50:35.277000+00:00",
+    "license": "Creative Commons Namensnennung – 4.0 International (CC BY 4.0)",
+    "records": 46,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-e-ladesaeulen/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-glascontainer-standorte": {
+    "title": "Grevenbroich: Glascontainer-Standorte",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-05T10:21:19+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 81,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-glascontainer-standorte/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-friedhoefe": {
+    "title": "Grevenbroich: Friedhöfe",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-20T16:03:18+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 18,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-friedhoefe/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-juedische-friedhoefe": {
+    "title": "Grevenbroich: Jüdische Friedhöfe",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-20T15:50:59+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 4,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-juedische-friedhoefe/",
+    "fetched": "2026-12-09"
+  },
+  "seniorenwohnheime": {
+    "title": "Grevenbroich: Seniorenwohnheime",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-13T16:14:36+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 7,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/seniorenwohnheime/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-altentagesstaetten": {
+    "title": "Grevenbroich: Altentagesstätten",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-03-10T09:32:07+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 6,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-altentagesstaetten/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-unterkuenfte": {
+    "title": "Grevenbroich: Unterkünfte",
+    "publisher": "Stadt Grevenbroich, Grevenbroich Tourismus e.V.",
+    "modified": "2026-04-13T10:38:32+00:00",
+    "license": "Creative Commons Namensnennung – 4.0 International (CC BY 4.0)",
+    "records": 30,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-unterkuenfte/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-partnerstaedte": {
+    "title": "Grevenbroich: Partnerstädte",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-21T09:54:34+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 4,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-partnerstaedte/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-volks-und-heimatfeste-2027": {
+    "title": "Grevenbroich: Volks- und Heimatfeste 2027",
+    "publisher": null,
+    "modified": "2026-10-13T11:27:44+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 22,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-volks-und-heimatfeste-2027/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-sankt-martinsumzuege-2026": {
+    "title": "Grevenbroich: Sankt Martinsumzüge 2026",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-10-08T12:33:56+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 34,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-sankt-martinsumzuege-2026/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-stadtschuetzenorden": {
+    "title": "Grevenbroich: Stadtschützenorden",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-07-30T13:30:56+00:00",
+    "license": "Creative Commons Namensnennung – 4.0 International (CC BY 4.0)",
+    "records": 86,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-stadtschuetzenorden/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-brauchtumsvereine": {
+    "title": "Grevenbroich: Brauchtumsvereine",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-10-30T08:51:10+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 28,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-brauchtumsvereine/",
+    "fetched": "2026-12-09"
+  },
+  "rhein-kreis-neuss-ueberblick-karnevalsumzuege": {
+    "title": "Rhein-Kreis Neuss: Überblick Karnevalsumzüge",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2026-02-04T13:01:06.622000+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 30,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/rhein-kreis-neuss-ueberblick-karnevalsumzuege/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-2021-unfallatlas": {
+    "title": "Grevenbroich: 2021 Unfallatlas",
+    "publisher": "Statistische Ämter des Bundes und der Länder",
+    "modified": "2022-07-15T07:44:29.402000+00:00",
+    "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+    "records": 159,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-2021-unfallatlas/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-stadtbuecherei-besuche": {
+    "title": "Grevenbroich: Stadtbücherei - Besuche",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-18T10:11:14+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 2,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-stadtbuecherei-besuche/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-stadtbuecherei-bestand-und-entleihungen": {
+    "title": "Grevenbroich: Stadtbücherei - Bestand und Entleihungen",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-18T10:30:09+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 2,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-stadtbuecherei-bestand-und-entleihungen/",
+    "fetched": "2026-12-09"
+  },
+  "radzaehlstelle-grevenbroich-tage": {
+    "title": "Rhein-Kreis Neuss: Radzählstationen Auswertung – Zählstelle Grevenbroich, summiert",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2026-07-05T22:15:28.410000+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 3406,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/eco-counter-data/",
+    "query": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/eco-counter-data/records?where=counter_name%3D%22Grevenbroich%22&select=sum%28counts%29+as+anzahl&group_by=date_format%28date%2C+%22yyyy-MM-dd%22%29+as+tag&timezone=Europe%2FBerlin&limit=10000",
+    "fetched": "2026-12-09"
+  },
+  "radzaehlstelle-grevenbroich-wochentag-stunde": {
+    "title": "Rhein-Kreis Neuss: Radzählstationen Auswertung – Zählstelle Grevenbroich, summiert",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2026-07-05T22:15:28.410000+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 168,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/eco-counter-data/",
+    "query": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/eco-counter-data/records?where=counter_name%3D%22Grevenbroich%22&select=sum%28counts%29+as+anzahl&group_by=date_format%28date%2C+%22e%22%29+as+wochentag%2C+date_format%28date%2C+%22HH%22%29+as+stunde&timezone=Europe%2FBerlin&limit=10000",
     "fetched": "2026-12-09"
   }
 }

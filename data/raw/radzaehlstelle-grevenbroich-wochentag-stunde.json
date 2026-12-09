@@ -1,0 +1,842 @@
+[
+ {
+  "wochentag": "1",
+  "stunde": "00",
+  "anzahl": 36
+ },
+ {
+  "wochentag": "1",
+  "stunde": "01",
+  "anzahl": 31
+ },
+ {
+  "wochentag": "1",
+  "stunde": "02",
+  "anzahl": 10
+ },
+ {
+  "wochentag": "1",
+  "stunde": "03",
+  "anzahl": 8
+ },
+ {
+  "wochentag": "1",
+  "stunde": "04",
+  "anzahl": 31
+ },
+ {
+  "wochentag": "1",
+  "stunde": "05",
+  "anzahl": 71
+ },
+ {
+  "wochentag": "1",
+  "stunde": "06",
+  "anzahl": 513
+ },
+ {
+  "wochentag": "1",
+  "stunde": "07",
+  "anzahl": 1198
+ },
+ {
+  "wochentag": "1",
+  "stunde": "08",
+  "anzahl": 1126
+ },
+ {
+  "wochentag": "1",
+  "stunde": "09",
+  "anzahl": 1544
+ },
+ {
+  "wochentag": "1",
+  "stunde": "10",
+  "anzahl": 2775
+ },
+ {
+  "wochentag": "1",
+  "stunde": "11",
+  "anzahl": 3581
+ },
+ {
+  "wochentag": "1",
+  "stunde": "12",
+  "anzahl": 4250
+ },
+ {
+  "wochentag": "1",
+  "stunde": "13",
+  "anzahl": 4516
+ },
+ {
+  "wochentag": "1",
+  "stunde": "14",
+  "anzahl": 5528
+ },
+ {
+  "wochentag": "1",
+  "stunde": "15",
+  "anzahl": 5836
+ },
+ {
+  "wochentag": "1",
+  "stunde": "16",
+  "anzahl": 5578
+ },
+ {
+  "wochentag": "1",
+  "stunde": "17",
+  "anzahl": 4765
+ },
+ {
+  "wochentag": "1",
+  "stunde": "18",
+  "anzahl": 3830
+ },
+ {
+  "wochentag": "1",
+  "stunde": "19",
+  "anzahl": 2349
+ },
+ {
+  "wochentag": "1",
+  "stunde": "20",
+  "anzahl": 1397
+ },
+ {
+  "wochentag": "1",
+  "stunde": "21",
+  "anzahl": 516
+ },
+ {
+  "wochentag": "1",
+  "stunde": "22",
+  "anzahl": 166
+ },
+ {
+  "wochentag": "1",
+  "stunde": "23",
+  "anzahl": 87
+ },
+ {
+  "wochentag": "2",
+  "stunde": "00",
+  "anzahl": 40
+ },
+ {
+  "wochentag": "2",
+  "stunde": "01",
+  "anzahl": 17
+ },
+ {
+  "wochentag": "2",
+  "stunde": "02",
+  "anzahl": 16
+ },
+ {
+  "wochentag": "2",
+  "stunde": "03",
+  "anzahl": 12
+ },
+ {
+  "wochentag": "2",
+  "stunde": "04",
+  "anzahl": 19
+ },
+ {
+  "wochentag": "2",
+  "stunde": "05",
+  "anzahl": 82
+ },
+ {
+  "wochentag": "2",
+  "stunde": "06",
+  "anzahl": 503
+ },
+ {
+  "wochentag": "2",
+  "stunde": "07",
+  "anzahl": 1339
+ },
+ {
+  "wochentag": "2",
+  "stunde": "08",
+  "anzahl": 1228
+ },
+ {
+  "wochentag": "2",
+  "stunde": "09",
+  "anzahl": 1811
+ },
+ {
+  "wochentag": "2",
+  "stunde": "10",
+  "anzahl": 2767
+ },
+ {
+  "wochentag": "2",
+  "stunde": "11",
+  "anzahl": 3785
+ },
+ {
+  "wochentag": "2",
+  "stunde": "12",
+  "anzahl": 3986
+ },
+ {
+  "wochentag": "2",
+  "stunde": "13",
+  "anzahl": 4356
+ },
+ {
+  "wochentag": "2",
+  "stunde": "14",
+  "anzahl": 4924
+ },
+ {
+  "wochentag": "2",
+  "stunde": "15",
+  "anzahl": 5281
+ },
+ {
+  "wochentag": "2",
+  "stunde": "16",
+  "anzahl": 5170
+ },
+ {
+  "wochentag": "2",
+  "stunde": "17",
+  "anzahl": 4649
+ },
+ {
+  "wochentag": "2",
+  "stunde": "18",
+  "anzahl": 4090
+ },
+ {
+  "wochentag": "2",
+  "stunde": "19",
+  "anzahl": 2453
+ },
+ {
+  "wochentag": "2",
+  "stunde": "20",
+  "anzahl": 1395
+ },
+ {
+  "wochentag": "2",
+  "stunde": "21",
+  "anzahl": 532
+ },
+ {
+  "wochentag": "2",
+  "stunde": "22",
+  "anzahl": 189
+ },
+ {
+  "wochentag": "2",
+  "stunde": "23",
+  "anzahl": 113
+ },
+ {
+  "wochentag": "3",
+  "stunde": "00",
+  "anzahl": 47
+ },
+ {
+  "wochentag": "3",
+  "stunde": "01",
+  "anzahl": 22
+ },
+ {
+  "wochentag": "3",
+  "stunde": "02",
+  "anzahl": 18
+ },
+ {
+  "wochentag": "3",
+  "stunde": "03",
+  "anzahl": 15
+ },
+ {
+  "wochentag": "3",
+  "stunde": "04",
+  "anzahl": 16
+ },
+ {
+  "wochentag": "3",
+  "stunde": "05",
+  "anzahl": 82
+ },
+ {
+  "wochentag": "3",
+  "stunde": "06",
+  "anzahl": 554
+ },
+ {
+  "wochentag": "3",
+  "stunde": "07",
+  "anzahl": 1195
+ },
+ {
+  "wochentag": "3",
+  "stunde": "08",
+  "anzahl": 1276
+ },
+ {
+  "wochentag": "3",
+  "stunde": "09",
+  "anzahl": 1602
+ },
+ {
+  "wochentag": "3",
+  "stunde": "10",
+  "anzahl": 2752
+ },
+ {
+  "wochentag": "3",
+  "stunde": "11",
+  "anzahl": 3944
+ },
+ {
+  "wochentag": "3",
+  "stunde": "12",
+  "anzahl": 4369
+ },
+ {
+  "wochentag": "3",
+  "stunde": "13",
+  "anzahl": 4478
+ },
+ {
+  "wochentag": "3",
+  "stunde": "14",
+  "anzahl": 5443
+ },
+ {
+  "wochentag": "3",
+  "stunde": "15",
+  "anzahl": 5534
+ },
+ {
+  "wochentag": "3",
+  "stunde": "16",
+  "anzahl": 5527
+ },
+ {
+  "wochentag": "3",
+  "stunde": "17",
+  "anzahl": 4983
+ },
+ {
+  "wochentag": "3",
+  "stunde": "18",
+  "anzahl": 3975
+ },
+ {
+  "wochentag": "3",
+  "stunde": "19",
+  "anzahl": 2718
+ },
+ {
+  "wochentag": "3",
+  "stunde": "20",
+  "anzahl": 1511
+ },
+ {
+  "wochentag": "3",
+  "stunde": "21",
+  "anzahl": 779
+ },
+ {
+  "wochentag": "3",
+  "stunde": "22",
+  "anzahl": 291
+ },
+ {
+  "wochentag": "3",
+  "stunde": "23",
+  "anzahl": 119
+ },
+ {
+  "wochentag": "4",
+  "stunde": "00",
+  "anzahl": 68
+ },
+ {
+  "wochentag": "4",
+  "stunde": "01",
+  "anzahl": 24
+ },
+ {
+  "wochentag": "4",
+  "stunde": "02",
+  "anzahl": 24
+ },
+ {
+  "wochentag": "4",
+  "stunde": "03",
+  "anzahl": 23
+ },
+ {
+  "wochentag": "4",
+  "stunde": "04",
+  "anzahl": 29
+ },
+ {
+  "wochentag": "4",
+  "stunde": "05",
+  "anzahl": 76
+ },
+ {
+  "wochentag": "4",
+  "stunde": "06",
+  "anzahl": 487
+ },
+ {
+  "wochentag": "4",
+  "stunde": "07",
+  "anzahl": 1197
+ },
+ {
+  "wochentag": "4",
+  "stunde": "08",
+  "anzahl": 1185
+ },
+ {
+  "wochentag": "4",
+  "stunde": "09",
+  "anzahl": 1727
+ },
+ {
+  "wochentag": "4",
+  "stunde": "10",
+  "anzahl": 2965
+ },
+ {
+  "wochentag": "4",
+  "stunde": "11",
+  "anzahl": 4127
+ },
+ {
+  "wochentag": "4",
+  "stunde": "12",
+  "anzahl": 4889
+ },
+ {
+  "wochentag": "4",
+  "stunde": "13",
+  "anzahl": 5053
+ },
+ {
+  "wochentag": "4",
+  "stunde": "14",
+  "anzahl": 5785
+ },
+ {
+  "wochentag": "4",
+  "stunde": "15",
+  "anzahl": 6210
+ },
+ {
+  "wochentag": "4",
+  "stunde": "16",
+  "anzahl": 5983
+ },
+ {
+  "wochentag": "4",
+  "stunde": "17",
+  "anzahl": 4988
+ },
+ {
+  "wochentag": "4",
+  "stunde": "18",
+  "anzahl": 3901
+ },
+ {
+  "wochentag": "4",
+  "stunde": "19",
+  "anzahl": 2441
+ },
+ {
+  "wochentag": "4",
+  "stunde": "20",
+  "anzahl": 1465
+ },
+ {
+  "wochentag": "4",
+  "stunde": "21",
+  "anzahl": 619
+ },
+ {
+  "wochentag": "4",
+  "stunde": "22",
+  "anzahl": 249
+ },
+ {
+  "wochentag": "4",
+  "stunde": "23",
+  "anzahl": 107
+ },
+ {
+  "wochentag": "5",
+  "stunde": "00",
+  "anzahl": 66
+ },
+ {
+  "wochentag": "5",
+  "stunde": "01",
+  "anzahl": 23
+ },
+ {
+  "wochentag": "5",
+  "stunde": "02",
+  "anzahl": 16
+ },
+ {
+  "wochentag": "5",
+  "stunde": "03",
+  "anzahl": 14
+ },
+ {
+  "wochentag": "5",
+  "stunde": "04",
+  "anzahl": 25
+ },
+ {
+  "wochentag": "5",
+  "stunde": "05",
+  "anzahl": 89
+ },
+ {
+  "wochentag": "5",
+  "stunde": "06",
+  "anzahl": 473
+ },
+ {
+  "wochentag": "5",
+  "stunde": "07",
+  "anzahl": 1000
+ },
+ {
+  "wochentag": "5",
+  "stunde": "08",
+  "anzahl": 1139
+ },
+ {
+  "wochentag": "5",
+  "stunde": "09",
+  "anzahl": 1621
+ },
+ {
+  "wochentag": "5",
+  "stunde": "10",
+  "anzahl": 2503
+ },
+ {
+  "wochentag": "5",
+  "stunde": "11",
+  "anzahl": 3550
+ },
+ {
+  "wochentag": "5",
+  "stunde": "12",
+  "anzahl": 3910
+ },
+ {
+  "wochentag": "5",
+  "stunde": "13",
+  "anzahl": 4341
+ },
+ {
+  "wochentag": "5",
+  "stunde": "14",
+  "anzahl": 5206
+ },
+ {
+  "wochentag": "5",
+  "stunde": "15",
+  "anzahl": 5624
+ },
+ {
+  "wochentag": "5",
+  "stunde": "16",
+  "anzahl": 5572
+ },
+ {
+  "wochentag": "5",
+  "stunde": "17",
+  "anzahl": 4654
+ },
+ {
+  "wochentag": "5",
+  "stunde": "18",
+  "anzahl": 3828
+ },
+ {
+  "wochentag": "5",
+  "stunde": "19",
+  "anzahl": 2511
+ },
+ {
+  "wochentag": "5",
+  "stunde": "20",
+  "anzahl": 1371
+ },
+ {
+  "wochentag": "5",
+  "stunde": "21",
+  "anzahl": 708
+ },
+ {
+  "wochentag": "5",
+  "stunde": "22",
+  "anzahl": 325
+ },
+ {
+  "wochentag": "5",
+  "stunde": "23",
+  "anzahl": 193
+ },
+ {
+  "wochentag": "6",
+  "stunde": "00",
+  "anzahl": 143
+ },
+ {
+  "wochentag": "6",
+  "stunde": "01",
+  "anzahl": 97
+ },
+ {
+  "wochentag": "6",
+  "stunde": "02",
+  "anzahl": 56
+ },
+ {
+  "wochentag": "6",
+  "stunde": "03",
+  "anzahl": 28
+ },
+ {
+  "wochentag": "6",
+  "stunde": "04",
+  "anzahl": 29
+ },
+ {
+  "wochentag": "6",
+  "stunde": "05",
+  "anzahl": 65
+ },
+ {
+  "wochentag": "6",
+  "stunde": "06",
+  "anzahl": 145
+ },
+ {
+  "wochentag": "6",
+  "stunde": "07",
+  "anzahl": 554
+ },
+ {
+  "wochentag": "6",
+  "stunde": "08",
+  "anzahl": 944
+ },
+ {
+  "wochentag": "6",
+  "stunde": "09",
+  "anzahl": 1820
+ },
+ {
+  "wochentag": "6",
+  "stunde": "10",
+  "anzahl": 3759
+ },
+ {
+  "wochentag": "6",
+  "stunde": "11",
+  "anzahl": 6409
+ },
+ {
+  "wochentag": "6",
+  "stunde": "12",
+  "anzahl": 7608
+ },
+ {
+  "wochentag": "6",
+  "stunde": "13",
+  "anzahl": 8289
+ },
+ {
+  "wochentag": "6",
+  "stunde": "14",
+  "anzahl": 9389
+ },
+ {
+  "wochentag": "6",
+  "stunde": "15",
+  "anzahl": 9040
+ },
+ {
+  "wochentag": "6",
+  "stunde": "16",
+  "anzahl": 7522
+ },
+ {
+  "wochentag": "6",
+  "stunde": "17",
+  "anzahl": 5664
+ },
+ {
+  "wochentag": "6",
+  "stunde": "18",
+  "anzahl": 3773
+ },
+ {
+  "wochentag": "6",
+  "stunde": "19",
+  "anzahl": 2361
+ },
+ {
+  "wochentag": "6",
+  "stunde": "20",
+  "anzahl": 1422
+ },
+ {
+  "wochentag": "6",
+  "stunde": "21",
+  "anzahl": 709
+ },
+ {
+  "wochentag": "6",
+  "stunde": "22",
+  "anzahl": 273
+ },
+ {
+  "wochentag": "6",
+  "stunde": "23",
+  "anzahl": 139
+ },
+ {
+  "wochentag": "7",
+  "stunde": "00",
+  "anzahl": 113
+ },
+ {
+  "wochentag": "7",
+  "stunde": "01",
+  "anzahl": 101
+ },
+ {
+  "wochentag": "7",
+  "stunde": "02",
+  "anzahl": 75
+ },
+ {
+  "wochentag": "7",
+  "stunde": "03",
+  "anzahl": 50
+ },
+ {
+  "wochentag": "7",
+  "stunde": "04",
+  "anzahl": 33
+ },
+ {
+  "wochentag": "7",
+  "stunde": "05",
+  "anzahl": 28
+ },
+ {
+  "wochentag": "7",
+  "stunde": "06",
+  "anzahl": 100
+ },
+ {
+  "wochentag": "7",
+  "stunde": "07",
+  "anzahl": 241
+ },
+ {
+  "wochentag": "7",
+  "stunde": "08",
+  "anzahl": 894
+ },
+ {
+  "wochentag": "7",
+  "stunde": "09",
+  "anzahl": 2153
+ },
+ {
+  "wochentag": "7",
+  "stunde": "10",
+  "anzahl": 5534
+ },
+ {
+  "wochentag": "7",
+  "stunde": "11",
+  "anzahl": 10182
+ },
+ {
+  "wochentag": "7",
+  "stunde": "12",
+  "anzahl": 13612
+ },
+ {
+  "wochentag": "7",
+  "stunde": "13",
+  "anzahl": 16000
+ },
+ {
+  "wochentag": "7",
+  "stunde": "14",
+  "anzahl": 17659
+ },
+ {
+  "wochentag": "7",
+  "stunde": "15",
+  "anzahl": 16497
+ },
+ {
+  "wochentag": "7",
+  "stunde": "16",
+  "anzahl": 12824
+ },
+ {
+  "wochentag": "7",
+  "stunde": "17",
+  "anzahl": 8824
+ },
+ {
+  "wochentag": "7",
+  "stunde": "18",
+  "anzahl": 4895
+ },
+ {
+  "wochentag": "7",
+  "stunde": "19",
+  "anzahl": 2450
+ },
+ {
+  "wochentag": "7",
+  "stunde": "20",
+  "anzahl": 1366
+ },
+ {
+  "wochentag": "7",
+  "stunde": "21",
+  "anzahl": 472
+ },
+ {
+  "wochentag": "7",
+  "stunde": "22",
+  "anzahl": 148
+ },
+ {
+  "wochentag": "7",
+  "stunde": "23",
+  "anzahl": 58
+ }
+]

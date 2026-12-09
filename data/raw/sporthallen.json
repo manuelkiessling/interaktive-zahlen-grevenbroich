@@ -1,0 +1,386 @@
+[
+ {
+  "stadtteil": "Allrath",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Am Schwanenhof 16",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Vereinseigen",
+  "kontakt": "TV Allrath",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.629389706100738,
+   "lat": 51.06648529608256
+  }
+ },
+ {
+  "stadtteil": "Elsen",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Hebbelstraße 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.5689325618576255,
+   "lat": 51.0927686
+  }
+ },
+ {
+  "stadtteil": "Frimmersdorf",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Weidenpeschstraße 3",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.574125732507516,
+   "lat": 51.04741009999999
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "kategorie": "Sporthalle",
+  "art": "Dreifachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Torfstecher Weg 18",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.573373047720393,
+   "lat": 51.070346753976544
+  }
+ },
+ {
+  "stadtteil": "Gustorf",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Dr. Hans-Wattler-Straße 40",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Vereinseigen",
+  "kontakt": "TV Germania Gustorf",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.5653307960471325,
+   "lat": 51.0702681
+  }
+ },
+ {
+  "stadtteil": "Hemmerden",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Schulstraße 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.590929475329036,
+   "lat": 51.124804850000004
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "St. Clemensstraße 2 a",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.620166472636152,
+   "lat": 51.126869150000005
+  }
+ },
+ {
+  "stadtteil": "Kapellen",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Weimarstraße 16 c",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch / Vereinsverwaltung",
+  "kontakt": "TV Jahn Kapellen",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.618685101961437,
+   "lat": 51.12286385
+  }
+ },
+ {
+  "stadtteil": "Neuenhausen",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Willibrordusstraße 2",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.591967493688796,
+   "lat": 51.07182225
+  }
+ },
+ {
+  "stadtteil": "Neukirchen",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "An den Hecken 4",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.684987262181304,
+   "lat": 51.12080985
+  }
+ },
+ {
+  "stadtteil": "Neurath",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Glück-auf-Straße 5",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.595874465038772,
+   "lat": 51.03718875
+  }
+ },
+ {
+  "stadtteil": "Noithausen",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Fröbelstraße 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.581574944546745,
+   "lat": 51.105173199999996
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Zum Türling 5",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Vereinseigen",
+  "kontakt": "TV Orken",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.583893610386464,
+   "lat": 51.09785253807253
+  }
+ },
+ {
+  "stadtteil": "Orken",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Gesamtschule",
+  "strasse": "Hans-Sachs-Straße 30/32",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.574307428478504,
+   "lat": 51.09478575
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Gymnasium",
+  "strasse": "Röntgenstraße 2 - 10",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.5958691527242586,
+   "lat": 51.08487855
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "kategorie": "Schulsporthalle",
+  "art": "Dreifachhalle",
+  "ortsbezeichnung": "Berufsbildungszentrum",
+  "strasse": "Bergheimer Straße 57",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Kreiseigen",
+  "kontakt": "Rhein-Kreis Neuss",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.571011413572233,
+   "lat": 51.08242416351331
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "kategorie": "Turnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Schlossstraße 23",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.586934809024484,
+   "lat": 51.08522375
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "kategorie": "Schulsporthalle",
+  "art": "Dreifachhalle",
+  "ortsbezeichnung": "Gymnasium",
+  "strasse": "Schwarzer Weg 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.581426792509722,
+   "lat": 51.0847433
+  }
+ },
+ {
+  "stadtteil": "Stadtmitte",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Gesamtschule",
+  "strasse": "Bergheimer Straße 49/51",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.571011413572233,
+   "lat": 51.08242416351331
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Hans-Böckler-Str. 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.604560308231046,
+   "lat": 51.078725649999996
+  }
+ },
+ {
+  "stadtteil": "Südstadt",
+  "kategorie": "Schulsporthalle",
+  "art": "Dreifachhalle",
+  "ortsbezeichnung": "Gesamtschule",
+  "strasse": "Geschwister-Scholl-Straße 4",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.603428230557519,
+   "lat": 51.07736511697799
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "kategorie": "Gymnastikhalle",
+  "art": "Gymnastikhalle",
+  "ortsbezeichnung": null,
+  "strasse": "Poststraße 21",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch / Vereinsverwaltung",
+  "kontakt": "TV Germania Wevelinghoven",
+  "telefon": null,
+  "geokoordinaten": {
+   "lon": 6.624602751598891,
+   "lat": 51.10841795
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Heyerweg 12",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.622709907460914,
+   "lat": 51.10071695
+  }
+ },
+ {
+  "stadtteil": "Wevelinghoven",
+  "kategorie": "Schulturnhalle",
+  "art": "Einfachhalle",
+  "ortsbezeichnung": "Grundschule",
+  "strasse": "Oststraße 20",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "zustandigkeit": "Städtisch",
+  "kontakt": "Stadt Grevenbroich",
+  "telefon": "02181 / 608 - 562",
+  "geokoordinaten": {
+   "lon": 6.623274941765059,
+   "lat": 51.10551795
+  }
+ }
+]

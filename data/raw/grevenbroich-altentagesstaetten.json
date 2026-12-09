@@ -1,0 +1,68 @@
+[
+ {
+  "ortsteil": "Frimmersdorf",
+  "name_und_trager": "Altentagesstätte der Arbeiterwohlfahrt",
+  "adresse_standort": "An St. Martin 37",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.576517377241203,
+   "lat": 51.0440997782469
+  }
+ },
+ {
+  "ortsteil": "Gustorf",
+  "name_und_trager": "Altentagesstätte der Kath. Kirchengemeinde St. Mariä Himmelfahrt",
+  "adresse_standort": "Christian-Kropp-Straße",
+  "plz": "41517",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.567320715434773,
+   "lat": 51.07165490404939
+  }
+ },
+ {
+  "ortsteil": "Hülchrath",
+  "name_und_trager": "Altentagesstätte der Kath. Kirchengemeinde St. Sebastianus",
+  "adresse_standort": "Sebastianusplatz",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.66047796422987,
+   "lat": 51.1248716445005
+  }
+ },
+ {
+  "ortsteil": "Kapellen",
+  "name_und_trager": "Altentagesstätte der Kath. Kirchengemeinde St. Clemens",
+  "adresse_standort": "Friedrichstr. 29",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.620661699313863,
+   "lat": 51.12611480061818
+  }
+ },
+ {
+  "ortsteil": "Neukirchen",
+  "name_und_trager": "Altentagesstätte der Kath. Kirchengemeinde St. Jakobus",
+  "adresse_standort": "Jakobusplatz 1",
+  "plz": "41516",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.683948977393171,
+   "lat": 51.122434815836634
+  }
+ },
+ {
+  "ortsteil": "Stadtmitte",
+  "name_und_trager": "Altentagesstätte der Arbeiterwohlfahrt",
+  "adresse_standort": "Auf der Schanze 5",
+  "plz": "41515",
+  "ort": "Grevenbroich",
+  "gps_koordinaten": {
+   "lon": 6.594718267336202,
+   "lat": 51.08571208701338
+  }
+ }
+]

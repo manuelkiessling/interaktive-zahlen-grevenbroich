@@ -1,0 +1,444 @@
+[
+ {
+  "datum": "2026-11-11",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Elfgen",
+  "veranstalter": "BSV Elfgen Belmen",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kirche (An St. Georg)",
+  "koordinaten": {
+   "lon": 6.569326358326875,
+   "lat": 51.08485661666196
+  }
+ },
+ {
+  "datum": "2026-11-09",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Elsen",
+  "veranstalter": "Kirmesgesellschaft Elsen-Fürth",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Kirmesplatz (Elsener Haus)",
+  "koordinaten": {
+   "lon": 6.568199975249625,
+   "lat": 51.09131358191809
+  }
+ },
+ {
+  "datum": "2026-11-12",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Gindorf",
+  "veranstalter": "Kindertageseinrichtung Zaubermühle",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Turmstraße) / Kirmesplatz Gustorf",
+  "koordinaten": {
+   "lon": 6.564991785714037,
+   "lat": 51.066642351464395
+  }
+ },
+ {
+  "datum": "2026-11-13",
+  "uhrzeit": "16:30:00",
+  "stadtteil": "Hemmerden",
+  "veranstalter": "IG Hemmerden",
+  "umzug": "nein",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "St. Martinfest auf dem Kirchplatz",
+  "koordinaten": {
+   "lon": 6.593892383562299,
+   "lat": 51.12512387492555
+  }
+ },
+ {
+  "datum": "2026-11-05",
+  "uhrzeit": null,
+  "stadtteil": "Hemmerden",
+  "veranstalter": "Kindertageseinrichtung St. Mauri",
+  "umzug": "nein",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "auf dem Kita-Gelände",
+  "koordinaten": {
+   "lon": 6.590064818279935,
+   "lat": 51.12470728108451
+  }
+ },
+ {
+  "datum": "2026-11-13",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Hemmerden",
+  "veranstalter": "Grundschule Kapellen-Hemmerden",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "an der Grundschule (Schulstraße)",
+  "koordinaten": {
+   "lon": 6.591248268215465,
+   "lat": 51.12483731203284
+  }
+ },
+ {
+  "datum": "2026-11-04",
+  "uhrzeit": "17:30:00",
+  "stadtteil": "Langwaden",
+  "veranstalter": "Sankt Martinskomitee Langwaden",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Norbertstraße) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.646911128535406,
+   "lat": 51.11241816407541
+  }
+ },
+ {
+  "datum": "2026-11-09",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Neuenhausen",
+  "veranstalter": "Grundschule am Welchenberg",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Grundschule (Pestalozzistraße) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.591588685488221,
+   "lat": 51.071831382749664
+  }
+ },
+ {
+  "datum": "2026-11-04",
+  "uhrzeit": "16:45:00",
+  "stadtteil": "Stadtmitte",
+  "veranstalter": "Grundschule Sankt Martin",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kirche (Am Markt) / Schützenplatz Stadtmitte",
+  "koordinaten": {
+   "lon": 6.589961756986706,
+   "lat": 51.08901153679414
+  }
+ },
+ {
+  "datum": null,
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Stadtmitte",
+  "veranstalter": "Kindertageseinrichtung St. Peter und Paul",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Ostwall)",
+  "koordinaten": {
+   "lon": 6.590751280680882,
+   "lat": 51.08898261998763
+  }
+ },
+ {
+  "datum": "2026-11-08",
+  "uhrzeit": "16:15:00",
+  "stadtteil": "Barrenstein",
+  "veranstalter": "Sankt Martinskomitee Barrenstein",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "an der Kirche (Wevelinghovener Straße)",
+  "koordinaten": {
+   "lon": 6.638425319110196,
+   "lat": 51.076835104849934
+  }
+ },
+ {
+  "datum": "2026-11-12",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Elsen",
+  "veranstalter": "Kindertageseinrichtung Bumenwiese",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "an der Kita (Im Buschfeld)",
+  "koordinaten": {
+   "lon": 6.56177331770088,
+   "lat": 51.093272644492856
+  }
+ },
+ {
+  "datum": "2026-11-12",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Gindorf",
+  "veranstalter": "Kindertageseinrichtung St. Maria Himmelfahrt",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Zur Hammhöhe) / Kirmesplatz Gustorf",
+  "koordinaten": {
+   "lon": 6.564955153294576,
+   "lat": 51.06762323539388
+  }
+ },
+ {
+  "datum": "2026-11-13",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Hemmerden",
+  "veranstalter": "Mosaik-Schule",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Schulhof (Winzerather Straße)",
+  "koordinaten": {
+   "lon": 6.587033958889583,
+   "lat": 51.119654613867944
+  }
+ },
+ {
+  "datum": "2026-11-09",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Kapellen",
+  "veranstalter": "Sankt Martinskomitee Kapellen/ Erft",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Grundschule (Sankt-Clemens-Straße) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.619623013220105,
+   "lat": 51.126203051350885
+  }
+ },
+ {
+  "datum": "2026-11-07",
+  "uhrzeit": "17:30:00",
+  "stadtteil": "Laach",
+  "veranstalter": "Volks und Heimatverein Laach",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "am Wilhelm-Laux-Haus (Wiesenstraße) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.571566105478097,
+   "lat": 51.08239371964617
+  }
+ },
+ {
+  "datum": "2026-11-10",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Neukirchen",
+  "veranstalter": "Kindertageseinrichtung St. Jakobus",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "an der Kita (Jakobusplatz)",
+  "koordinaten": {
+   "lon": 6.683783538182715,
+   "lat": 51.122382124861694
+  }
+ },
+ {
+  "datum": "2026-11-11",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Orken",
+  "veranstalter": "BSV Orken",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Schulhof Gesamtschule (Hans-Sachs-Straße)",
+  "koordinaten": {
+   "lon": 6.574061319380666,
+   "lat": 51.09508530965713
+  }
+ },
+ {
+  "datum": "2026-11-09",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Stadtmitte",
+  "veranstalter": "Kindertageseinrichtung Sonnenland",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Außenbereich Kita (Hundhausenstraße)",
+  "koordinaten": {
+   "lon": 6.601224692188963,
+   "lat": 51.08887406461632
+  }
+ },
+ {
+  "datum": "2026-11-10",
+  "uhrzeit": "17:15:00",
+  "stadtteil": "Südstadt",
+  "veranstalter": "Sankt Martinskomitee Südstadt",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "am GOT (An St. Josef) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.604436906808296,
+   "lat": 51.080179199728455
+  }
+ },
+ {
+  "datum": "2026-11-05",
+  "uhrzeit": "18:15:00",
+  "stadtteil": "Wevelinghoven",
+  "veranstalter": "BSV Wevelinghoven / WIG Wevelinghoven",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Marktplatz Wevelinghoven",
+  "koordinaten": {
+   "lon": 6.623240892745319,
+   "lat": 51.10690992259871
+  }
+ },
+ {
+  "datum": "2026-11-04",
+  "uhrzeit": "17:30:00",
+  "stadtteil": "Allrath",
+  "veranstalter": "Sankt Martinskomitee Allrath",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Kirmesplatz Allrath (Bongarder Straße)",
+  "koordinaten": {
+   "lon": 6.624402653574577,
+   "lat": 51.066293287653146
+  }
+ },
+ {
+  "datum": "2026-11-03",
+  "uhrzeit": "16:00:00",
+  "stadtteil": "Frimmersdorf",
+  "veranstalter": "Sankt Martinskomitee Frimmersdorf",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Schulhof Viktoria-Schule (Weidenpeschstraße)",
+  "koordinaten": {
+   "lon": 6.574279975205443,
+   "lat": 51.047454222198006
+  }
+ },
+ {
+  "datum": "2026-11-12",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Gustorf",
+  "veranstalter": "Förderverein der Grundschule Erftaue",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Schulhof (Hünselerstraße) / Kirmesplatz Gustorf",
+  "koordinaten": {
+   "lon": 6.568571005482064,
+   "lat": 51.06925258229134
+  }
+ },
+ {
+  "datum": "2026-11-12",
+  "uhrzeit": "18:00:00",
+  "stadtteil": "Gustorf",
+  "veranstalter": "Kindertageseinrichtung Kunterbunt",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Hünselerstraße) / Kirmesplatz Gustorf",
+  "koordinaten": {
+   "lon": 6.568523651029168,
+   "lat": 51.06984734559323
+  }
+ },
+ {
+  "datum": "2026-11-04",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Hülchrath",
+  "veranstalter": "Kindertageseinrichtung Spatzennest",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Calvinerbuschstraße)",
+  "koordinaten": {
+   "lon": 6.664218250005981,
+   "lat": 51.123976751640264
+  }
+ },
+ {
+  "datum": "2026-11-07",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Hülchrath",
+  "veranstalter": "St. Martinskomitee Hülchrath, Münchrath, Mühlrath",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "Ecke Alt Mühlrath, Zum Vogelsang",
+  "koordinaten": {
+   "lon": 6.644361563047561,
+   "lat": 51.12910043355093
+  }
+ },
+ {
+  "datum": "2026-11-11",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Neukirchen",
+  "veranstalter": "Sankt Martinskomitee Neukirchen",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kirche (Jakobusplatz) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.684299403953354,
+   "lat": 51.1219566200096
+  }
+ },
+ {
+  "datum": "2026-11-13",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Neurath",
+  "veranstalter": "Sankt Martinskomitee Neurath",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "Kirmesplatz (Donaustraße)",
+  "koordinaten": {
+   "lon": 6.589184617642483,
+   "lat": 51.0420139008721
+  }
+ },
+ {
+  "datum": "2026-11-13",
+  "uhrzeit": "16:30:00",
+  "stadtteil": "Noithausen",
+  "veranstalter": "BSV Noithausen",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Grundschule (Fröbelstraße) / Kirmesplatz",
+  "koordinaten": {
+   "lon": 6.582428725933768,
+   "lat": 51.10486315935703
+  }
+ },
+ {
+  "datum": null,
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Stadtmitte",
+  "veranstalter": "Kindertageseinrichtung Hartmannweg",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Hartmannweg)",
+  "koordinaten": {
+   "lon": 6.585469681330295,
+   "lat": 51.087235177881055
+  }
+ },
+ {
+  "datum": null,
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Südstadt",
+  "veranstalter": "Kindertageseinrichtung St. Josef",
+  "umzug": "ja",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "an der Kita (Hans-Böckler-Straße)",
+  "koordinaten": {
+   "lon": 6.603104921967777,
+   "lat": 51.0801537942882
+  }
+ },
+ {
+  "datum": "2026-11-03",
+  "uhrzeit": null,
+  "stadtteil": "Wevelinghoven",
+  "veranstalter": "Kindertageseinrichtung St. Martinus",
+  "umzug": "nein",
+  "brauchtumsfeuer": "ja",
+  "aufstellort_martinsfeuer": "auf dem Kita-Gelände",
+  "koordinaten": {
+   "lon": 6.620994258181445,
+   "lat": 51.10657508798698
+  }
+ },
+ {
+  "datum": "2026-11-11",
+  "uhrzeit": "17:00:00",
+  "stadtteil": "Wevelinghoven",
+  "veranstalter": "Kindertageseinrichtung Glückskinder",
+  "umzug": "ja",
+  "brauchtumsfeuer": "nein",
+  "aufstellort_martinsfeuer": "an der Kita (Birkenstraße)",
+  "koordinaten": {
+   "lon": 6.619784250386086,
+   "lat": 51.10069886322173
+  }
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "familienstand": "Aufgehobene Lebenspartnerschaft",
+  "personen_gesamt": 12,
+  "mannlich": 4,
+  "weiblich": 8
+ },
+ {
+  "familienstand": "Ledig",
+  "personen_gesamt": 26272,
+  "mannlich": 14365,
+  "weiblich": 11907
+ },
+ {
+  "familienstand": "Geschieden",
+  "personen_gesamt": 5238,
+  "mannlich": 2252,
+  "weiblich": 2986
+ },
+ {
+  "familienstand": "Verheiratet",
+  "personen_gesamt": 31089,
+  "mannlich": 15602,
+  "weiblich": 15487
+ },
+ {
+  "familienstand": "Verwitwet",
+  "personen_gesamt": 4606,
+  "mannlich": 926,
+  "weiblich": 3680
+ },
+ {
+  "familienstand": "Lebenspartnerschaft",
+  "personen_gesamt": 36,
+  "mannlich": 20,
+  "weiblich": 16
+ }
+]

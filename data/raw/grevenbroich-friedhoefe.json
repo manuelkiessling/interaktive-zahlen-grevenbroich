@@ -1,0 +1,236 @@
+[
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Allrath",
+  "strasse": "Bongarder Straße",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 8930,
+  "geokoordinaten": {
+   "lon": 6.625168863362865,
+   "lat": 51.06895655918221
+  }
+ },
+ {
+  "bezeichnung": "Pfarrfriedhof",
+  "ortsteil": "Barrenstein",
+  "strasse": "Wevelinghovener Straße",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": null,
+  "geokoordinaten": {
+   "lon": 6.634425634707377,
+   "lat": 51.079060915793995
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Elsen",
+  "strasse": "Deutsch-Ritter-Allee",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 38800,
+  "geokoordinaten": {
+   "lon": 6.5675860324556865,
+   "lat": 51.09045689367862
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Frimmersdorf",
+  "strasse": "Friedhofstraße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 16572,
+  "geokoordinaten": {
+   "lon": 6.576557490440311,
+   "lat": 51.042932131771025
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Gustorf",
+  "strasse": "Torfstecherweg",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 17094,
+  "geokoordinaten": {
+   "lon": 6.575532132929098,
+   "lat": 51.07253295560843
+  }
+ },
+ {
+  "bezeichnung": "Pfarrfriedhof",
+  "ortsteil": "Gustorf",
+  "strasse": "Christian-Kropp-Straße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 10150,
+  "geokoordinaten": {
+   "lon": 6.565893742658308,
+   "lat": 51.07110695852142
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Hemmerden",
+  "strasse": "Sebastianusstraße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 14484,
+  "geokoordinaten": {
+   "lon": 6.594192242164209,
+   "lat": 51.12689743305005
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Hülchrath",
+  "strasse": "Josef-Lecher-Weg",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 5392,
+  "geokoordinaten": {
+   "lon": 6.66389359424738,
+   "lat": 51.123318487893826
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Kapellen",
+  "strasse": "Sankt-Clemens-Straße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 22878,
+  "geokoordinaten": {
+   "lon": 6.617927826713811,
+   "lat": 51.12745068918284
+  }
+ },
+ {
+  "bezeichnung": "Alter Friedhof",
+  "ortsteil": "Neuenhausen",
+  "strasse": "Hauptstraße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "nein",
+  "flache_m2": null,
+  "geokoordinaten": {
+   "lon": 6.59288460287824,
+   "lat": 51.07402442779482
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Neuenhausen",
+  "strasse": "Wiilibrordusstraße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 36702,
+  "geokoordinaten": {
+   "lon": 6.592367094178858,
+   "lat": 51.06589026555425
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Neukirchen",
+  "strasse": "Unterdorf",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 10933,
+  "geokoordinaten": {
+   "lon": 6.67862422660039,
+   "lat": 51.124606556612875
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Neurath",
+  "strasse": "Glück-Auf-Straße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 15554,
+  "geokoordinaten": {
+   "lon": 6.591043553027064,
+   "lat": 51.03815632833945
+  }
+ },
+ {
+  "bezeichnung": "Alter Friedhof",
+  "ortsteil": "Neurath",
+  "strasse": "Donaustraße",
+  "postleitzahl": "41517",
+  "ort": "Grevenbroich",
+  "in_nutzung": "nein",
+  "flache_m2": null,
+  "geokoordinaten": {
+   "lon": 6.595700960220732,
+   "lat": 51.039901638470646
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Noithausen",
+  "strasse": "Am Rittergut",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 7457,
+  "geokoordinaten": {
+   "lon": 6.576942678959999,
+   "lat": 51.107837354716224
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Stadtmitte",
+  "strasse": "Montanusstraße",
+  "postleitzahl": "41515",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 38829,
+  "geokoordinaten": {
+   "lon": 6.597413478363397,
+   "lat": 51.09118799911506
+  }
+ },
+ {
+  "bezeichnung": "Städtischer Friedhof",
+  "ortsteil": "Wevelinghoven",
+  "strasse": "Langwadener Straße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "ja",
+  "flache_m2": 30913,
+  "geokoordinaten": {
+   "lon": 6.628844282560183,
+   "lat": 51.1106606431304
+  }
+ },
+ {
+  "bezeichnung": "Alter Friedhof",
+  "ortsteil": "Wevelinghoven",
+  "strasse": "Zehntstraße",
+  "postleitzahl": "41516",
+  "ort": "Grevenbroich",
+  "in_nutzung": "nein",
+  "flache_m2": null,
+  "geokoordinaten": {
+   "lon": 6.622727799234183,
+   "lat": 51.1041364864276
+  }
+ }
+]
