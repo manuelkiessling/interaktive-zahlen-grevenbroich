@@ -261,7 +261,9 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
       let k = 1;
       if (d > NEAR_FAR) {
         k = NEAR_FAR / d;
-        pos.copy(camera.position).add(dir.subVectors(pos, camera.position).multiplyScalar(k));
+        // the direction first: pos is overwritten after
+        dir.subVectors(pos, camera.position).multiplyScalar(k);
+        pos.copy(camera.position).add(dir);
       }
       const kind = KINDS[r.kind];
       const scale = drawScale(d, h, fov, kind.span, kind.minPx, 60) * k;
@@ -294,6 +296,8 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
     set,
     clear,
     update,
+    /** the drawn instances of one kind (checks) */
+    meshes,
     count: () => known.size,
     state: () => state,
     seenAny: () => seenAny,

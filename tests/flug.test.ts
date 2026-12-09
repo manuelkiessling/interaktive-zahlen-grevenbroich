@@ -761,3 +761,42 @@ describe('echter Flugverkehr (traffic.ts)', async () => {
     expect((34 * far * focal) / 20_000).toBeCloseTo(12, 6);
   });
 });
+
+describe('echter Flugverkehr: Zeichnen', async () => {
+  const { Scene, PerspectiveCamera, Matrix4, Vector3, Quaternion } = await import('three');
+  const { createTrafficView } = await import('../src/flug/traffic');
+  const { unproject } = await import('../src/flug/geo');
+
+  it('zeichnet Flugzeuge jenseits der Kamera-Reichweite in ihrer Richtung, 28 km weit, nie an der Kamera', () => {
+    const view = createTrafficView({ scene: new Scene(), layer: document.createElement('div') });
+    const camera = new PerspectiveCamera(60, 0.5, 2, 30000);
+    camera.position.set(0, 200, 0);
+    camera.lookAt(0, 200, -1);
+    camera.updateMatrixWorld();
+    const far = unproject(0, -40_000);
+    const near = unproject(3000, -2000);
+    view.set([[1, far.lat, far.lon, 3000, 0, 200, 0, 0, 1, 'EWG1AB'], [2, near.lat, near.lon, 800, 0, 200, 0, 0, 1, 'EWG2CD']], 0, 0, 1000);
+    view.update(camera, 400, 800, 1000);
+    const at = (i: number) => {
+      const m = new Matrix4();
+      view.meshes[1].getMatrixAt(i, m);
+      const p = new Vector3();
+      const s = new Vector3();
+      m.decompose(p, new Quaternion(), s);
+      return { p, s: s.x };
+    };
+    expect(view.meshes[1].count).toBe(2);
+    const a = at(0);
+    // 40 km off: drawn 28 km off in the same direction, not inside the camera
+    expect(a.p.distanceTo(camera.position)).toBeCloseTo(28_000, -1);
+    const dir = a.p.clone().sub(camera.position).normalize();
+    const want = new Vector3(0, 2800, -40_000).normalize();
+    expect(dir.angleTo(want)).toBeLessThan(1e-3);
+    // a near one where it is, life size or a little larger
+    const b = at(1);
+    expect(b.p.x).toBeCloseTo(3000, -1);
+    expect(b.p.z).toBeCloseTo(-2000, -1);
+    expect(b.s).toBeGreaterThanOrEqual(1);
+    expect(b.s).toBeLessThan(3);
+  });
+});
