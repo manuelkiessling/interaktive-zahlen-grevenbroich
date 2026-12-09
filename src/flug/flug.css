@@ -906,7 +906,7 @@ details.item summary {
   .panel.start {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: rgba(15, 34, 42, 0.62);
+    background: rgba(15, 34, 42, 0.7);
   }
 }
 /* while the town is still being built, its loading text stays out of the blurred background */
