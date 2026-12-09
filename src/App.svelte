@@ -16,6 +16,9 @@
   import { POPULATION, STAND } from './data';
   import { int } from './lib/format';
 
+  /** the sister site on the city's draft budget */
+  const HAUSHALT_URL = 'https://manuel.kiessling.net/haushalt-grevenbroich-2027/';
+
   const stories = [
     { id: 'jahrgang', q: 'Wie viele Grevenbroicher sind so alt wie Sie?' },
     { id: 'stadtteile', q: 'Wo wohnen die Grevenbroicher?' },
@@ -46,6 +49,7 @@
         {#each stories as s}
           <li><a href="#{s.id}">{s.q}</a></li>
         {/each}
+        <li><a class="ext" href={HAUSHALT_URL}>Wofür gibt die Stadt 2027 ihr Geld aus? <span>Eigene Seite zum Haushalt</span></a></li>
       </ol>
     </nav>
   </div>
@@ -74,6 +78,10 @@
       <a href="https://opendata.rhein-kreis-neuss.de/">Open-Data-Portal des Rhein-Kreises Neuss</a>, über das die Stadt Grevenbroich
       ihre Daten veröffentlicht. Die Dateien liegen unverändert im
       <a href="https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich">Quellcode dieser Seite</a>.
+    </p>
+    <p>
+      Was die Stadt 2027 einnehmen und ausgeben will, erklärt die Schwesterseite
+      <a href={HAUSHALT_URL}>Haushalt Grevenbroich 2027</a>.
     </p>
     <p>
       Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei einer Karte die
@@ -134,6 +142,14 @@
     font-size: 1.12rem;
     font-weight: 600;
     line-height: 1.25;
+  }
+  ol a.ext span {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--text);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #a9bfc6;
   }
   ol a:hover {
     color: #a9d6ea;
