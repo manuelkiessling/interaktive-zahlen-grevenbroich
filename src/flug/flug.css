@@ -1093,17 +1093,6 @@ details.item summary {
   font-size: 0.9rem;
   color: var(--accent-ink, #155877);
 }
-.mp-status {
-  margin: 0;
-  font-size: 0.76rem;
-  color: var(--muted);
-  background: var(--glass);
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-}
-.mp-status[hidden] {
-  display: none;
-}
 .mp-tag {
   position: absolute;
   z-index: 29000;

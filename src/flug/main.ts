@@ -95,15 +95,6 @@ function flyTogether(c: NameChoice | null) {
   } else for (const f of mpListeners) f({ state: c ? 'connecting' : 'off', name: c && composeName(c), others: 0 });
 }
 function onMpStatus(s: MpStatus) {
-  const el = $('mp-status');
-  const text =
-    s.state === 'off' ? '' : s.state === 'connecting' ? 'Verbindung zu den anderen …' : s.state === 'retry' ? 'Verbindung unterbrochen, neuer Versuch …' : s.state === 'full' ? 'Der Himmel ist gerade voll, neuer Versuch in Kürze' : s.others ? `${int(s.others)} ${s.others === 1 ? 'fliegt' : 'fliegen'} mit` : 'Noch fliegt niemand mit';
-  // the real air traffic, once the first list came: how many aircraft, or why there are none
-  const real =
-    s.state !== 'on' || s.real == null ? '' : s.realState === 1 ? 'echte Flüge für heute ausgeschöpft' : s.realState === 2 && !s.real ? 'echte Flüge gerade nicht erreichbar' : s.real === 1 ? '1 echter Flug in der Nähe' : `${int(s.real)} echte Flüge in der Nähe`;
-  const full = real ? `${text} · ${real}` : text;
-  if (el.textContent !== full) el.textContent = full;
-  el.hidden = !full;
   // the source of the real flights, named as its licence asks, as long as they are shown
   $('adsb-credit').hidden = s.state === 'off' || s.real == null;
   for (const f of mpListeners) f(s);
