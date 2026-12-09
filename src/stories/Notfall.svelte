@@ -1,11 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import L from 'leaflet';
-  import 'leaflet/dist/leaflet.css';
-  import { DEFIS, RESCUE_POINTS, BLACKOUT_POINTS, STADTTEILE, ACCESS_LABEL, type Defi } from '../data';
+  import { DEFIS, RESCUE_POINTS, BLACKOUT_POINTS, ACCESS_LABEL, type Defi } from '../data';
   import { int, distance } from '../lib/format';
   import Source from '../lib/Source.svelte';
-  import { reveal } from '../lib/reveal';
+  import Ortskarte, { type OrtskarteApi } from '../lib/Ortskarte.svelte';
+  import { esc, metres, type LatLon } from '../lib/geo';
 
   const always = DEFIS.filter((d) => d.access === 'immer');
   const byStadtteil = [...new Set(DEFIS.map((d) => d.stadtteil))].sort((a, b) => a.localeCompare(b, 'de')).map((s) => ({ s, list: DEFIS.filter((d) => d.stadtteil === s) }));
@@ -13,30 +12,11 @@
   let onlyAlways = $state(false);
   let showRescue = $state(true);
   let showBlackout = $state(true);
-  let tiles = $state(false);
-  let locating = $state(false);
-  let locError = $state('');
-  let here = $state<{ lat: number; lon: number } | null>(null);
+  let here = $state<LatLon | null>(null);
 
-  let box: HTMLDivElement;
-  let map: L.Map;
-  let defiLayer: L.LayerGroup, alwaysLayer: L.LayerGroup, rescueLayer: L.LayerGroup, blackoutLayer: L.LayerGroup, areas: L.GeoJSON;
-  let hereMarker: L.Marker | null = null;
+  let api = $state.raw<OrtskarteApi | null>(null);
+  let defiLayer: L.LayerGroup, alwaysLayer: L.LayerGroup, rescueLayer: L.LayerGroup, blackoutLayer: L.LayerGroup;
 
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  let popOrder = 0;
-  const icon = (cls: string, label: string) =>
-    L.divIcon({ className: `mk ${cls}`, html: `<span class="rv-pop" style="--rv-d:${400 + popOrder++ * 16}ms" aria-hidden="true"></span><b class="visually-hidden">${esc(label)}</b>`, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] });
-
-  /** straight-line distance in metres */
-  const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
-    const R = 6371000;
-    const r = Math.PI / 180;
-    const dLat = (b.lat - a.lat) * r;
-    const dLon = (b.lon - a.lon) * r;
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(h));
-  };
   const nearest = $derived(
     here
       ? DEFIS.filter((d) => !onlyAlways || d.access === 'immer')
@@ -53,28 +33,8 @@
   const defiPopup = (d: Defi) =>
     `<strong>${esc(d.name)}</strong><br>${d.spot ? esc(d.spot) + '<br>' : ''}${esc(d.street)}, ${esc(d.stadtteil)}<br><em>zugänglich: ${esc(ACCESS_LABEL[d.access])}</em>`;
 
-  onMount(() => {
-    map = L.map(box, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.25, attributionControl: true });
-    map.attributionControl.setPrefix(false);
-    // Stadtteil names sit above the areas but below the markers
-    map.createPane('labels').style.zIndex = '450';
-
-    areas = L.geoJSON(
-      { type: 'FeatureCollection', features: STADTTEILE.map((s) => ({ type: 'Feature', properties: { name: s.name, total: s.total }, geometry: s.geometry })) } as GeoJSON.FeatureCollection,
-      {
-        style: () => ({ color: '#52646a', weight: 1.2, fillColor: '#dfe8ea', fillOpacity: 0.7, className: 'rv-fade' }),
-        onEachFeature: (f, layer) => {
-          layer.bindTooltip(`${esc(f.properties.name)}`, { permanent: true, direction: 'center', className: 'area-label', pane: 'labels' });
-        },
-      },
-    ).addTo(map);
-    map.fitBounds(areas.getBounds(), { padding: [8, 8] });
-    // at town scale on small screens the names would cover the markers
-    const labels = map.getPane('labels')!;
-    const showLabels = () => (labels.style.display = map.getZoom() >= 11.5 ? '' : 'none');
-    map.on('zoomend', showLabels);
-    showLabels();
-
+  const ready = (m: OrtskarteApi) => {
+    const { map, icon } = m;
     defiLayer = L.layerGroup(DEFIS.filter((d) => d.access !== 'immer').map((d) => L.marker([d.lat, d.lon], { icon: icon('defi part', 'Defibrillator, eingeschränkt zugänglich') }).bindPopup(defiPopup(d))));
     alwaysLayer = L.layerGroup(always.map((d) => L.marker([d.lat, d.lon], { icon: icon('defi', 'Defibrillator, rund um die Uhr') }).bindPopup(defiPopup(d))));
     rescueLayer = L.layerGroup(
@@ -86,55 +46,22 @@
       BLACKOUT_POINTS.map((p) => L.marker([p.lat, p.lon], { icon: icon('blackout', 'Notanlaufstelle') }).bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(p.street)}, ${esc(p.stadtteil)}<br><em>${esc(p.kind)} bei Stromausfall</em>`)),
     );
     alwaysLayer.addTo(map);
-    return () => map.remove();
-  });
+    api = m;
+  };
 
   $effect(() => {
-    if (!map) return;
+    if (!api) return;
+    const map = api.map;
     const toggle = (layer: L.LayerGroup, on: boolean) => (on ? layer.addTo(map) : layer.remove());
     toggle(defiLayer, !onlyAlways);
     toggle(rescueLayer, showRescue);
     toggle(blackoutLayer, showBlackout);
   });
 
-  const loadTiles = () => {
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
-      // the tile servers ask for the origin of the page; nothing else is sent
-      referrerPolicy: 'strict-origin-when-cross-origin',
-    }).addTo(map);
-    // whoever asks for the street map wants to see the points now, not after a build-up
-    if (box.dataset.rv === 'wait') box.dataset.rv = 'done';
-    areas.setStyle({ fillOpacity: 0.08, weight: 2, color: '#17262b' });
-    areas.eachLayer((l) => l.closeTooltip());
-    tiles = true;
-  };
-
-  const locate = () => {
-    locError = '';
-    if (!('geolocation' in navigator)) {
-      locError = 'Ihr Browser kann den Standort nicht bestimmen.';
-      return;
-    }
-    locating = true;
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        locating = false;
-        here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        // around one's own position the town outline alone says little: show the streets
-        if (!tiles) loadTiles();
-        hereMarker?.remove();
-        hereMarker = L.marker([here.lat, here.lon], { icon: icon('here', 'Ihr Standort'), zIndexOffset: 1000 }).addTo(map);
-        const n = nearest[0];
-        if (n) map.fitBounds(L.latLngBounds([here.lat, here.lon], [n.d.lat, n.d.lon]), { padding: [40, 40], maxZoom: 16 });
-      },
-      () => {
-        locating = false;
-        locError = 'Der Standort ließ sich nicht bestimmen (nicht erlaubt oder nicht verfügbar).';
-      },
-      { enableHighAccuracy: true, timeout: 15000 },
-    );
+  const located = (pos: LatLon) => {
+    here = pos;
+    const n = nearest[0];
+    if (n) api!.map.fitBounds(L.latLngBounds([pos.lat, pos.lon], [n.d.lat, n.d.lon]), { padding: [40, 40], maxZoom: 16 });
   };
 </script>
 
@@ -160,26 +87,7 @@
       {#if here}<li><span class="key here"></span> Ihr Standort</li>{/if}
     </ul>
 
-    <div class="map" use:reveal bind:this={box} role="region" aria-label="Karte der Notfall-Standorte in Grevenbroich"></div>
-
-    <div class="actions">
-      <button class="btn primary" type="button" onclick={locate} disabled={locating}>
-        {locating ? 'Standort wird bestimmt …' : 'Nächsten Defibrillator zu meinem Standort finden'}
-      </button>
-      {#if !tiles}
-        <button class="btn" type="button" onclick={loadTiles}>Straßenkarte einblenden</button>
-      {/if}
-    </div>
-    <p class="note">
-      Ihr Standort wird nur in Ihrem Browser verwendet und nirgendwohin geschickt.
-      {#if !tiles}
-        Die Straßenkarte, die auch zur Standortsuche erscheint, kommt von OpenStreetMap: Ihr Browser lädt dann Kartenbilder von openstreetmap.org, der Dienst sieht dabei Ihre
-        IP-Adresse und diese Seite als Herkunft.
-      {:else}
-        Kartenbilder: © OpenStreetMap-Mitwirkende, geladen von openstreetmap.org.
-      {/if}
-    </p>
-    {#if locError}<p class="note err">{locError}</p>{/if}
+    <Ortskarte label="Karte der Notfall-Standorte in Grevenbroich" locateLabel="Nächsten Defibrillator zu meinem Standort finden" onready={ready} onlocate={located} />
 
     {#if nearest.length}
       <ol class="nearest" aria-label="Die nächsten Defibrillatoren">
@@ -267,29 +175,11 @@
     gap: 0.3rem 1.4rem;
     font-size: 0.92rem;
   }
-  .map {
-    aspect-ratio: 1 / 1;
-    max-height: min(36rem, 75vh);
-    width: 100%;
-    border: 1px solid var(--rule);
-    border-radius: 0.6rem;
-    background: #f7fafa;
-    z-index: 0;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 0.9rem;
-  }
   .note {
     font-size: 0.88rem;
     color: var(--muted);
     margin-top: 0.6rem;
     max-width: var(--measure);
-  }
-  .err {
-    color: #a3132a;
   }
   .nearest {
     list-style: none;
@@ -315,20 +205,15 @@
     text-align: right;
   }
 
-  /* marker shapes carry the meaning as well as the colours: heart-circle, diamond, square, ring */
-  .key,
-  :global(.mk span) {
+  /* marker shapes carry the meaning as well as the colours: heart-circle, diamond, square, ring
+     (the common base of the map markers sits in Ortskarte.svelte; .key repeats it for the legend) */
+  .key {
     display: inline-block;
     width: 16px;
     height: 16px;
     vertical-align: -3px;
     border: 2px solid #fff;
     box-shadow: 0 0 0 1px rgba(23, 38, 43, 0.55);
-  }
-  :global(.mk span) {
-    width: 18px;
-    height: 18px;
-    margin: 2px;
   }
   .key.defi,
   :global(.mk.defi span) {
@@ -352,29 +237,9 @@
     background: var(--blackout);
     border-radius: 3px;
   }
-  .key.here,
-  :global(.mk.here span) {
+  .key.here {
     background: var(--ink);
     border-radius: 50%;
     box-shadow: 0 0 0 4px rgba(23, 38, 43, 0.25);
-  }
-  :global(.mk) {
-    background: none;
-    border: 0;
-  }
-  :global(.leaflet-container) {
-    font-family: var(--text);
-    font-size: 0.9rem;
-  }
-  :global(.area-label) {
-    background: none;
-    border: 0;
-    box-shadow: none;
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 0.8rem;
-  }
-  :global(.area-label::before) {
-    display: none;
   }
 </style>

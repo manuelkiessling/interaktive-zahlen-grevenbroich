@@ -23,8 +23,8 @@
     { id: 'hochzeiten', q: 'Wie oft wird in Grevenbroich geheiratet?' },
     { id: 'notfall', q: 'Wo hängt der nächste Defibrillator?' },
     { id: 'spielen', q: 'Wo ist der nächste Spielplatz?' },
-    { id: 'unfaelle', q: 'Wann und wo passieren Unfälle?' },
-    { id: 'rad', q: 'Wann fahren die Grevenbroicher Rad?' },
+    { id: 'unfaelle', q: 'Wann und wo passieren Unfälle mit Verletzten?' },
+    { id: 'rad', q: 'Wann wird in Grevenbroich Rad gefahren?' },
     { id: 'feste', q: 'Wann ist wo Kirmes?' },
     { id: 'kunst', q: 'Welche Kunst steht in Grevenbroich auf der Straße?' },
     { id: 'stolpersteine', q: 'Wer wohnte hier?' },
@@ -74,8 +74,8 @@
       <a href="https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich">Quellcode dieser Seite</a>.
     </p>
     <p>
-      Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei der Notfallkarte die
-      Straßenkarte einblendet, lädt Kartenbilder von OpenStreetMap.
+      Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei einer Karte die
+      Straßenkarte einblendet oder seinen Standort sucht, lädt Kartenbilder von OpenStreetMap.
     </p>
     <p>Ein privates Projekt von Manuel Kießling, kein Angebot der Stadt Grevenbroich. Quelltext unter MIT-Lizenz.</p>
   </div>
@@ -110,26 +110,26 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    columns: 3 16rem;
+    column-gap: 2.5rem;
+    border-top: 1px solid #3c5057;
+  }
+  li {
+    break-inside: avoid;
+    border-bottom: 1px solid #3c5057;
   }
   ol a {
     display: block;
-    height: 100%;
-    padding: 1rem 1.1rem 1.1rem;
-    border: 1px solid #4d6168;
-    border-radius: 0.6rem;
+    padding: 0.7rem 0 0.75rem;
     color: var(--paper);
     text-decoration: none;
     font-family: var(--display);
-    font-size: 1.25rem;
+    font-size: 1.12rem;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
   }
   ol a:hover {
-    border-color: var(--paper);
-    background: #22363c;
+    color: #a9d6ea;
   }
   .foot {
     background: var(--band);
