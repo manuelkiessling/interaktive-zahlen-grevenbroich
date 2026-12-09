@@ -2,6 +2,7 @@
   import { COHORTS, COHORTS_2024, OLDER_GROUP, POPULATION, LARGEST, MEDIAN_YEAR, STAND, STAND_YEAR, olderThan, youngerThan, rank } from '../data';
   import { int, pct } from '../lib/format';
   import Source from '../lib/Source.svelte';
+  import { reveal } from '../lib/reveal';
 
   const FIRST = OLDER_GROUP?.from ?? COHORTS[0].year;
   const LAST = STAND_YEAR;
@@ -115,6 +116,7 @@
       <!-- pointing at the pyramid is a shortcut for mouse and touch; keyboard users choose the year in the field above -->
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
       <svg
+        use:reveal
         bind:this={svg}
         viewBox="0 0 {W} {H}"
         role="img"
@@ -128,14 +130,14 @@
         }}
         class:picked={shown != null}
       >
-        {#each COHORTS as c (c.year)}
-          <g class="row" class:on={c.year === shown}>
-            <rect class="m" x={HALF - sx(c.men)} y={y(c.year) + 0.6} width={sx(c.men)} height={ROW - 1.2} />
-            <rect class="w" x={HALF + GAP} y={y(c.year) + 0.6} width={sx(c.women)} height={ROW - 1.2} />
+        {#each COHORTS as c, i (c.year)}
+          <g class="row" class:on={c.year === shown} style:--rv-d="{(COHORTS.length - 1 - i) * 9}ms">
+            <rect class="m rv-xr" x={HALF - sx(c.men)} y={y(c.year) + 0.6} width={sx(c.men)} height={ROW - 1.2} />
+            <rect class="w rv-x" x={HALF + GAP} y={y(c.year) + 0.6} width={sx(c.women)} height={ROW - 1.2} />
           </g>
         {/each}
         {#each decades as d}
-          <text class="dec" x={W / 2} y={y(d) + ROW - 0.5}>{d}</text>
+          <text class="dec rv-fade" style:--rv-d="{(COHORTS[COHORTS.length - 1].year - d) * 9 + 300}ms" x={W / 2} y={y(d) + ROW - 0.5}>{d}</text>
         {/each}
         {#if cohort}
           <line class="mark" x1="0" x2={W} y1={y(cohort.year) + ROW / 2} y2={y(cohort.year) + ROW / 2} />

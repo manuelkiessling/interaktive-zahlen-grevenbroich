@@ -2,6 +2,7 @@
   import { BIRTHS_VS_COHORT, SAME_YEAR, STAND, STAND_YEAR } from '../data';
   import { int } from '../lib/format';
   import Source from '../lib/Source.svelte';
+  import { reveal } from '../lib/reveal';
 
   const now = SAME_YEAR[SAME_YEAR.length - 1];
   const prev = SAME_YEAR[0];
@@ -55,20 +56,20 @@
         <li><span class="sw place"></span>im Stadtgebiet geboren (Standesamt)</li>
         <li><span class="sw people"></span>Kinder dieses Jahrgangs, die heute in Grevenbroich leben</li>
       </ul>
-      <svg viewBox="0 0 {W} {H}" role="img" aria-label="Geburten im Stadtgebiet und Kinder je Jahrgang, {rows[0].year} bis {STAND_YEAR}. Die Zahlen stehen in der Tabelle darunter.">
+      <svg use:reveal viewBox="0 0 {W} {H}" role="img" aria-label="Geburten im Stadtgebiet und Kinder je Jahrgang, {rows[0].year} bis {STAND_YEAR}. Die Zahlen stehen in der Tabelle darunter.">
         <line class="base" x1={L} x2={W - L} y1={H - B} y2={H - B} />
         {#if closeIdx > 0}
-          <line class="event" x1={L + closeIdx * gw} x2={L + closeIdx * gw} y1={T - 18} y2={H - B} />
-          <text class="event-t" x={L + closeIdx * gw + 6} y={T - 8}>Feb. 2021: Geburtsstation geschlossen</text>
+          <line class="event rv-fade" style:--rv-d="900ms" x1={L + closeIdx * gw} x2={L + closeIdx * gw} y1={T - 18} y2={H - B} />
+          <text class="event-t rv-fade" style:--rv-d="1000ms" x={L + closeIdx * gw + 6} y={T - 8}>Feb. 2021: Geburtsstation geschlossen</text>
         {/if}
         {#each rows as r, i}
-          <rect class="place grow" style:--d="{i * 60}ms" x={gx(i) - cw - 1} y={H - B - sy(r.births)} width={cw} height={Math.max(sy(r.births), 0.8)} rx="2" />
+          <rect class="place rv-y" style:--rv-d="{i * 70}ms" x={gx(i) - cw - 1} y={H - B - sy(r.births)} width={cw} height={Math.max(sy(r.births), 0.8)} rx="2" />
           {#if r.cohort != null}
-            <rect class="people grow" style:--d="{i * 60 + 120}ms" x={gx(i) + 1} y={H - B - sy(r.cohort)} width={cw} height={sy(r.cohort)} rx="2" />
+            <rect class="people rv-y" style:--rv-d="{i * 70 + 140}ms" x={gx(i) + 1} y={H - B - sy(r.cohort)} width={cw} height={sy(r.cohort)} rx="2" />
           {/if}
           <text class="yr" x={gx(i)} y={H - 8}>{String(r.year).slice(2)}</text>
           {#if r === peak || r.year === STAND_YEAR}
-            <text class="v" x={gx(i) - cw / 2 - 1} y={H - B - sy(r.births) - 5}>{int(r.births)}</text>
+            <text class="v rv-fade" style:--rv-d="1100ms" x={gx(i) - cw / 2 - 1} y={H - B - sy(r.births) - 5}>{int(r.births)}</text>
           {/if}
         {/each}
       </svg>
@@ -209,17 +210,6 @@
     font-weight: 700;
     fill: var(--ink);
     text-anchor: middle;
-  }
-  .grow {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: rise 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
-    animation-delay: var(--d);
-  }
-  @keyframes rise {
-    from {
-      transform: scaleY(0);
-    }
   }
   figcaption {
     font-size: 0.85rem;

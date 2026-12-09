@@ -180,3 +180,40 @@ details.more[open] > summary {
     animation-duration: 0s !important;
   }
 }
+
+/*
+ * Build-up when a chart scrolls into view (src/lib/reveal.ts sets data-rv on the chart: wait → in → done).
+ * rv-x: a bar uncovered from its zero on the left; rv-xr: from its zero on the right; rv-y: a column from its base;
+ * rv-pop: a marker grows into place; rv-fade: areas and labels. The order comes from --rv-d.
+ * Doubled class names lift the rules above the components' own (scoped) rules.
+ */
+[data-rv][data-rv='wait'] .rv-x.rv-x {
+  clip-path: inset(-6px 100% -6px -6px);
+}
+[data-rv][data-rv='wait'] .rv-xr.rv-xr {
+  clip-path: inset(-6px -6px -6px 100%);
+}
+[data-rv][data-rv='wait'] .rv-y.rv-y {
+  clip-path: inset(100% -6px -6px -6px);
+}
+[data-rv][data-rv='in'] .rv-x.rv-x,
+[data-rv][data-rv='in'] .rv-xr.rv-xr,
+[data-rv][data-rv='in'] .rv-y.rv-y {
+  clip-path: inset(-6px);
+  transition: clip-path 1.1s cubic-bezier(0.45, 0, 0.2, 1) var(--rv-d, 0ms);
+}
+[data-rv][data-rv='wait'] .rv-pop.rv-pop {
+  opacity: 0;
+  scale: 0.3;
+}
+[data-rv][data-rv='in'] .rv-pop.rv-pop {
+  transition:
+    scale 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) var(--rv-d, 0ms),
+    opacity 0.5s ease var(--rv-d, 0ms);
+}
+[data-rv][data-rv='wait'] .rv-fade.rv-fade {
+  opacity: 0;
+}
+[data-rv][data-rv='in'] .rv-fade.rv-fade {
+  transition: opacity 0.9s ease var(--rv-d, 0ms);
+}

@@ -5,6 +5,7 @@
   import { DEFIS, RESCUE_POINTS, BLACKOUT_POINTS, STADTTEILE, ACCESS_LABEL, type Defi } from '../data';
   import { int, distance } from '../lib/format';
   import Source from '../lib/Source.svelte';
+  import { reveal } from '../lib/reveal';
 
   const always = DEFIS.filter((d) => d.access === 'immer');
   const byStadtteil = [...new Set(DEFIS.map((d) => d.stadtteil))].sort((a, b) => a.localeCompare(b, 'de')).map((s) => ({ s, list: DEFIS.filter((d) => d.stadtteil === s) }));
@@ -23,8 +24,9 @@
   let hereMarker: L.Marker | null = null;
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  let popOrder = 0;
   const icon = (cls: string, label: string) =>
-    L.divIcon({ className: `mk ${cls}`, html: `<span aria-hidden="true"></span><b class="visually-hidden">${esc(label)}</b>`, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] });
+    L.divIcon({ className: `mk ${cls}`, html: `<span class="rv-pop" style="--rv-d:${400 + popOrder++ * 16}ms" aria-hidden="true"></span><b class="visually-hidden">${esc(label)}</b>`, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] });
 
   /** straight-line distance in metres */
   const metres = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
@@ -60,7 +62,7 @@
     areas = L.geoJSON(
       { type: 'FeatureCollection', features: STADTTEILE.map((s) => ({ type: 'Feature', properties: { name: s.name, total: s.total }, geometry: s.geometry })) } as GeoJSON.FeatureCollection,
       {
-        style: () => ({ color: '#52646a', weight: 1.2, fillColor: '#dfe8ea', fillOpacity: 0.7 }),
+        style: () => ({ color: '#52646a', weight: 1.2, fillColor: '#dfe8ea', fillOpacity: 0.7, className: 'rv-fade' }),
         onEachFeature: (f, layer) => {
           layer.bindTooltip(`${esc(f.properties.name)}`, { permanent: true, direction: 'center', className: 'area-label', pane: 'labels' });
         },
@@ -154,7 +156,7 @@
       {#if here}<li><span class="key here"></span> Ihr Standort</li>{/if}
     </ul>
 
-    <div class="map" bind:this={box} role="region" aria-label="Karte der Notfall-Standorte in Grevenbroich"></div>
+    <div class="map" use:reveal bind:this={box} role="region" aria-label="Karte der Notfall-Standorte in Grevenbroich"></div>
 
     <div class="actions">
       <button class="btn primary" type="button" onclick={locate} disabled={locating}>
