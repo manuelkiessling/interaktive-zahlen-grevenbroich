@@ -11,6 +11,30 @@ export type Controls = {
   dispose: () => void;
 };
 
+/**
+ * No zoom by double tap. Safari on the iPhone zooms on two quick taps even where touch-action forbids it (on the
+ * stick, for instance), and the flight cannot be zoomed out again. So a second tap within DOUBLE_TAP ms is cancelled
+ * at its end; that also cancels the click the browser would make of it, so a button is clicked here instead (quick
+ * taps on + still count). Fields to type in or choose from are left alone. The stick and the map work with pointer
+ * events, which cancelling does not touch.
+ */
+export const DOUBLE_TAP = 350;
+export function blockDoubleTapZoom(root: HTMLElement, now: () => number = () => performance.now()) {
+  let last = -Infinity;
+  const onEnd = (e: Event) => {
+    if ((e as TouchEvent).touches?.length) return;
+    const t = now();
+    const target = e.target instanceof Element ? e.target : null;
+    if (t - last < DOUBLE_TAP && !target?.closest('input, select, textarea, a, [contenteditable]')) {
+      e.preventDefault();
+      target?.closest('button')?.click();
+    }
+    last = t;
+  };
+  root.addEventListener('touchend', onEnd, { passive: false });
+  return () => root.removeEventListener('touchend', onEnd);
+}
+
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 const dead = (v: number, d = 0.08) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
 
