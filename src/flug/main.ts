@@ -10,7 +10,7 @@ import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene
 import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, START, type Category, type Landmark } from './landmarks';
 import { createInstallation } from './installation';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
-import { createControls } from './controls';
+import { blockDoubleTapZoom, createControls } from './controls';
 import { makePlane } from './plane';
 import { createMarks, ICON } from './marks';
 import { pickFocus } from './focus';
@@ -28,6 +28,7 @@ const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
 // zoomed in anyway (a double tap in a browser that ignores touch-action): back to 100 %, as the flight cannot be
 // zoomed out by pinching. A viewport with maximum-scale=1 for a moment makes mobile browsers drop their zoom.
+blockDoubleTapZoom(document.getElementById('flug')!);
 const viewportMeta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
 let unzooming = false;
 window.visualViewport?.addEventListener('resize', () => {

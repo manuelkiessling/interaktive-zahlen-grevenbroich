@@ -330,7 +330,34 @@ describe('flug: aerial photograph tiles', async () => {
 });
 
 describe('flug: controls', async () => {
-  const { createControls } = await import('../src/flug/controls');
+  const { createControls, blockDoubleTapZoom, DOUBLE_TAP } = await import('../src/flug/controls');
+  it('kein Zoom per Doppel-Tap: der zweite schnelle Tap wird abgefangen, ein Knopf trotzdem ausgelöst', () => {
+    let t = 0;
+    const root = document.createElement('div');
+    const stick = document.createElement('div');
+    const plus = document.createElement('button');
+    const field = document.createElement('input');
+    root.append(stick, plus, field);
+    let clicks = 0;
+    plus.addEventListener('click', () => clicks++);
+    const off = blockDoubleTapZoom(root, () => t);
+    const tap = (el: Element, at: number) => {
+      t = at;
+      const e = new Event('touchend', { bubbles: true, cancelable: true });
+      el.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(tap(stick, 1000)).toBe(false);
+    expect(tap(stick, 1000 + DOUBLE_TAP - 50)).toBe(true);
+    expect(tap(stick, 3000)).toBe(false);
+    expect(tap(plus, 5000)).toBe(false);
+    expect(tap(plus, 5200)).toBe(true);
+    expect(clicks).toBe(1);
+    expect(tap(field, 5300)).toBe(false);
+    off();
+    expect(tap(stick, 5400)).toBe(false);
+  });
+
   it('up arrow and W push the nose down, down arrow and S pull it up (like the stick in a plane)', () => {
     const stick = document.createElement('div');
     const c = createControls(stick, document.createElement('div'), document.createElement('canvas'));
