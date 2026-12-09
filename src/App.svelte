@@ -79,7 +79,10 @@
       Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei einer Karte die
       Straßenkarte einblendet oder seinen Standort sucht, lädt Kartenbilder von OpenStreetMap.
     </p>
-    <p>Ein privates Projekt von Manuel Kießling, kein Angebot der Stadt Grevenbroich. Quelltext unter MIT-Lizenz.</p>
+    <p>
+      Ein privates Projekt von Manuel Kießling, kein Angebot der Stadt Grevenbroich. Quelltext unter MIT-Lizenz.
+      <a href="impressum/">Impressum und Datenschutz</a>
+    </p>
   </div>
 </footer>
 

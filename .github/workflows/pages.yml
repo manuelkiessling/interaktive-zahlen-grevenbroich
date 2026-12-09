@@ -1,10 +1,17 @@
-# Builds the site (tests, read-only check included) and publishes it on GitHub Pages.
+# Builds the site (tests, read-only check included) and publishes it on GitHub Pages and on the webspace
+# (https://manuel.kiessling.net/grevenbroich-interaktiv/, by SFTP). A failing check stops both.
+# Preview only: commit with [skip ci], then start this workflow by hand with "webspace" unticked.
 name: Publish
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      webspace:
+        description: Auch auf den Webspace (manuel.kiessling.net) hochladen
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -31,6 +38,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # the same files once more for the webspace, .htaccess included
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 1
 
   deploy:
     needs: build
@@ -41,3 +55,44 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Uploads dist/ to the webspace by SFTP. Assets go first, pages and .htaccess last, so no page ever points to a
+  # file that is not there yet. Nothing on the server is deleted: old assets/ files stay until removed by hand, and
+  # the folder luftbild/ (ground textures, from the workflow "Luftbild-Kacheln") is never touched.
+  webspace:
+    needs: build
+    if: github.event_name == 'push' || inputs.webspace
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://manuel.kiessling.net/grevenbroich-interaktiv/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Check the download
+        run: test -f dist/.htaccess && test -f dist/index.html && test ! -e dist/luftbild
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            mirror --reverse --no-perms --verbose --exclude-glob *.html --exclude-glob .htaccess --exclude luftbild/ dist \"$SFTP_FOLDER\"
+            mirror --reverse --no-perms --verbose --exclude luftbild/ dist \"$SFTP_FOLDER\"
+          "
+      - name: Check the live site
+        run: |
+          curl -fsS -o live.html "$SITE_URL" && cmp live.html dist/index.html
+          curl -fsS -o flug.html "${SITE_URL}flug/" && cmp flug.html dist/flug/index.html
+          curl -fsSI -o headers.txt "$SITE_URL"
+          grep -i '^content-security-policy:' headers.txt
+          grep -i '^content-type: text/html' headers.txt
+          curl -fsSI "${SITE_URL}luftbild/tiles.json" | grep -i '^access-control-allow-origin: \*'
+          echo "Live: $SITE_URL"

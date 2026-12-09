@@ -169,6 +169,7 @@ function buildHelp(webgl: boolean) {
       h('p', null, 'Die Seite lädt nichts nach, setzt keine Cookies und speichert nichts.'),
       !webgl && h('p', { class: 'draft' }, 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Die Liste „Orte“ enthält alle Zahlen.'),
       h('p', null, h('a', { href: '../' }, 'Zur Startseite „Grevenbroich in Zahlen“')),
+      h('p', null, h('a', { href: '../impressum/' }, 'Impressum und Datenschutz')),
     ),
   );
   tiltBtn.addEventListener('click', async () => {

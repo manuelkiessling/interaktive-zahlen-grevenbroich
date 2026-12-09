@@ -108,8 +108,8 @@ export default defineConfig({
   plugins: [svelte(), readOnly()],
   build: {
     modulePreload: { polyfill: false },
-    // second page: "Grevenbroich von oben", the flight over the town (flug/index.html, code in src/flug)
-    rollupOptions: { input: { main: 'index.html', flug: 'flug/index.html' } },
+    // more pages: "Grevenbroich von oben", the flight over the town (flug/index.html, code in src/flug), and the Impressum (impressum/index.html)
+    rollupOptions: { input: { main: 'index.html', flug: 'flug/index.html', impressum: 'impressum/index.html' } },
   },
   test: { environment: 'jsdom', include: ['tests/**/*.test.ts'] },
   resolve: process.env.VITEST ? { conditions: ['browser'] } : undefined,
