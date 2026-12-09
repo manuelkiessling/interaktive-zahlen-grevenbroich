@@ -1,0 +1,827 @@
+[
+ {
+  "nr": 26,
+  "stadtteil": "Allrath",
+  "standort": "Forum Alte Schule",
+  "standplatz": "Außenwand der alten Grundschule an der Treppe",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Allrather Platz",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.628761503247457,
+   "lat": 51.06607051595524
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 25,
+  "stadtteil": "Allrath",
+  "standort": "Grillhütte Allrath",
+  "standplatz": "Außenwand Grillhütte",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Bongarder Straße 12",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.623800159909397,
+   "lat": 51.06611803328503
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 28,
+  "stadtteil": "Elfgen",
+  "standort": "SV Rot-Weiß Elfgen 1957 e.V.",
+  "standplatz": "im Vereinsheim",
+  "zuganglichkeit": "keine Informationen",
+  "strasse": "Am Sodbach",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.577954084117093,
+   "lat": 51.083980264586216
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 29,
+  "stadtteil": "Elfgen",
+  "standort": "Praxis Dr. med. Frank Wolff",
+  "standplatz": "an der Hauswand gegenüber Gaststätte",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Elfgener Platz 7",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.569171573713702,
+   "lat": 51.086552160596256
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 27,
+  "stadtteil": "Elfgen",
+  "standort": "ADAC Fahrsicherheitszentrum",
+  "standplatz": "im Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Elfgener Dorfstraße 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.551876644677235,
+   "lat": 51.08338993776563
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 30,
+  "stadtteil": "Elsen",
+  "standort": "Zahngesundheit Grevenbroich",
+  "standplatz": "im Dentallabor",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Goethestraße 142",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.56893361247384,
+   "lat": 51.09396149941687
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 31,
+  "stadtteil": "Frimmersdorf",
+  "standort": "Golfclub Erftaue e.V.",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Zur Mühlenerft 1",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.570834772539023,
+   "lat": 51.03128472357728
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 34,
+  "stadtteil": "Frimmersdorf",
+  "standort": "Viktoria-Grundschule",
+  "standplatz": "Turnhalle Ersthilfe-Raum",
+  "zuganglichkeit": "während des Sportbetriebs",
+  "strasse": "Weidenpeschstraße 3",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.574149251318577,
+   "lat": 51.04771515281993
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 32,
+  "stadtteil": "Frimmersdorf",
+  "standort": "Feuerwehrgerätehaus Frimmerdorf/Neurath",
+  "standplatz": "Außen, Eingangsbereich",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Frankenstraße 157",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.584843332268154,
+   "lat": 51.042115557936164
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 33,
+  "stadtteil": "Frimmersdorf",
+  "standort": "Viktoria-Grundschule",
+  "standplatz": "Gebäude B, Erdgeschoss",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Weidenpeschstraße 3",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.573971070170031,
+   "lat": 51.04724836618161
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 35,
+  "stadtteil": "Gindorf",
+  "standort": "Familienzentrum Zaubermühle",
+  "standplatz": "Außenwand Gebäudeseite Eschenstraße",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Turmstraße 1",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.565097224130797,
+   "lat": 51.06667136168225
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 36,
+  "stadtteil": "Hemmerden",
+  "standort": "Mosaik-Schule",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Winzerather Straße 21",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.587242558531174,
+   "lat": 51.11968838091188
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 39,
+  "stadtteil": "Hemmerden",
+  "standort": "Feuerwehrgerätehaus Hemmerden",
+  "standplatz": "Außenwand Gebäude",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Schulstraße 15a",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.591804715663633,
+   "lat": 51.12554535231596
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 37,
+  "stadtteil": "Hemmerden",
+  "standort": "Grundschule Hemmerden, TV 1910 Hemmerden e. V.",
+  "standplatz": "im Eingangsbereich der Turnhalle",
+  "zuganglichkeit": "während des Sportbetriebs",
+  "strasse": "Schulstraße 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.59125102787492,
+   "lat": 51.12532977013461
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 38,
+  "stadtteil": "Hemmerden",
+  "standort": "TKD Maschinenbau OHG",
+  "standplatz": "Außenwand Gebäude",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Im Weidendahl 1",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.582877793710056,
+   "lat": 51.12869471802245
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 40,
+  "stadtteil": "Hülchrath",
+  "standort": "Sankt Sebastianus Kirche",
+  "standplatz": "Außenwand Gebäude",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Sebastianusplatz 9",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.660350998810032,
+   "lat": 51.12461439585378
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 41,
+  "stadtteil": "Hülchrath",
+  "standort": "Feuerwehrgerätehaus Hülchrath",
+  "standplatz": "Außenwand",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Josef-Lecher-Weg 31",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.665136430598491,
+   "lat": 51.1236358012894
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 42,
+  "stadtteil": "Kapellen",
+  "standort": "KHT Fahrzeugteile",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "keine Informationen",
+  "strasse": "Am Schellberg 10",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.622190721815464,
+   "lat": 51.1333533665053
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 43,
+  "stadtteil": "Münchrath",
+  "standort": "Kapellchen / Ehrenmal",
+  "standplatz": "Außenwand, rechts vom Eingang",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Auf der Metzenheide/Ecke Im Kringsfeld",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.65730648688935,
+   "lat": 51.13291796219597
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 44,
+  "stadtteil": "Neuenhausen",
+  "standort": "Cyriakushaus",
+  "standplatz": "am Eingang des Cyriakushauses neben der Kirche",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Cyriakusplatz 6",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.589164362465783,
+   "lat": 51.07043598885798
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 46,
+  "stadtteil": "Neukirchen",
+  "standort": "Jakobus-Grundschule",
+  "standplatz": "kleine Turnhalle",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "An den Hecken 4",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.684793888534539,
+   "lat": 51.12129042071269
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 45,
+  "stadtteil": "Neukirchen",
+  "standort": "Hotel-Restaurant Stenbrock",
+  "standplatz": "Außenwand Hotel, Giebelseite",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Jakobusplatz 7",
+  "plz": "41516 Grevenbroich",
+  "stadt": null,
+  "geokoordinaten": {
+   "lon": 6.684863000033937,
+   "lat": 51.12179954560918
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 47,
+  "stadtteil": "Neukirchen",
+  "standort": "Wohnhaus",
+  "standplatz": "rechte Außenwand",
+  "zuganglichkeit": "ohne Einschränkung",
+  "strasse": "Neuhäuser Weg 27",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.679831457172731,
+   "lat": 51.125572452633264
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 48,
+  "stadtteil": "Neurath",
+  "standort": "Bauhof Stadtbetriebe",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Am Neurather See",
+  "plz": "41517",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.591983571465432,
+   "lat": 51.04693471421833
+  },
+  "ort": "41517 Grevenbroich"
+ },
+ {
+  "nr": 50,
+  "stadtteil": "Noithausen",
+  "standort": "Bauhof Rhein-Kreis Neuss",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Ringstraße 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.5908330738316465,
+   "lat": 51.104294569383214
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 49,
+  "stadtteil": "Noithausen",
+  "standort": "Bauhof Stadtbetriebe",
+  "standplatz": "Bürogebäude",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Dr.-Paul-Edelmann-Str. 2",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.590687785909281,
+   "lat": 51.10359410180781
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 1,
+  "stadtteil": "Stadtmitte",
+  "standort": "Altes Rathaus",
+  "standplatz": "2. Etage, Flur vor der Küche (Raum 29)",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Am Markt 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.590021768669308,
+   "lat": 51.08919818972522
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 4,
+  "stadtteil": "Stadtmitte",
+  "standort": "Alte Feuerwache",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Schloßstraße 12",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.585735053599855,
+   "lat": 51.08665043216268
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 15,
+  "stadtteil": "Stadtmitte",
+  "standort": "Pascal-Gymnasium",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Schwarzer Weg 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.581389281696513,
+   "lat": 51.08514004181667
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 17,
+  "stadtteil": "Stadtmitte",
+  "standort": "Altes Kreishaus",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Lindenstraße 4 - 6",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.593864102775613,
+   "lat": 51.08746067010396
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 23,
+  "stadtteil": "Stadtmitte",
+  "standort": "Jugendmusikschule Rhein-Kreis Neuss",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Auf der Schanze 5",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.594754490892716,
+   "lat": 51.085720520385415
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 24,
+  "stadtteil": "Stadtmitte",
+  "standort": "Business Center Rhein-Kreis Neuss",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Schloßstraße 20",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.584086244903447,
+   "lat": 51.08756337445947
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 3,
+  "stadtteil": "Stadtmitte",
+  "standort": "Bernardushaus",
+  "standplatz": "Erdgeschoss, an der Treppe",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Am Markt 3",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.590154714908626,
+   "lat": 51.089143204813645
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 8,
+  "stadtteil": "Stadtmitte",
+  "standort": "TuS Grevenbroich 1911 e.V.",
+  "standplatz": "Gebäude Schloßstadion",
+  "zuganglichkeit": "keine Informationen",
+  "strasse": "Schloßstraße 13",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.5872255381659395,
+   "lat": 51.08539137286572
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 12,
+  "stadtteil": "Stadtmitte",
+  "standort": "Montanushof",
+  "standplatz": "Eingangsbereich FitX Fitnessstudio",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Ostwall 31",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.593127237871929,
+   "lat": 51.08849795091623
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 13,
+  "stadtteil": "Stadtmitte",
+  "standort": "NEW AG",
+  "standplatz": "Gebäude 1, Eingangsbereich hinter Pförtner",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Nordstraße 36",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.603607532206842,
+   "lat": 51.088157003030176
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 16,
+  "stadtteil": "Stadtmitte",
+  "standort": "Ständehaus",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Lindenstraße 2",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.593366166922138,
+   "lat": 51.08736998788368
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 19,
+  "stadtteil": "Stadtmitte",
+  "standort": "Gesundheitsamt Rhein-Kreis Neuss",
+  "standplatz": "Foyer",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Auf der Schanze 1",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.594645482843926,
+   "lat": 51.08684104485821
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 21,
+  "stadtteil": "Stadtmitte",
+  "standort": "Kreisverwaltung Hochhaus",
+  "standplatz": "6. Obergeschoss",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Lindenstraße 10",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.595167231592966,
+   "lat": 51.087119329635
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 2,
+  "stadtteil": "Stadtmitte",
+  "standort": "Neues Rathaus",
+  "standplatz": "2. Etage, Gebäudeseite Ostwall, Flur vor der Küche (Raum 217)",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Am Markt 2",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.589625798750646,
+   "lat": 51.08923964180448
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 5,
+  "stadtteil": "Stadtmitte",
+  "standort": "Museum Villa Erckens",
+  "standplatz": "Kellergeschoss, neben den Schließfächern",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Am Stadtpark",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.586924576075926,
+   "lat": 51.09064391152222
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 6,
+  "stadtteil": "Stadtmitte",
+  "standort": "Sparkasse Neuss, Geschäftsstelle Grevenbroich",
+  "standplatz": "SB-Bereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Karl-Oberbach-Straße 40",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.591655465300151,
+   "lat": 51.0862650985474
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 7,
+  "stadtteil": "Stadtmitte",
+  "standort": "Volksbank Düsseldorf Neuss eG, Filiale Grevenbroich",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Breite Straße 2",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.587777945540422,
+   "lat": 51.08879974977536
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 9,
+  "stadtteil": "Stadtmitte",
+  "standort": "Tennisclub Rot Weiss Grevenbroich",
+  "standplatz": "auf der Anlage",
+  "zuganglichkeit": "während des Sportbetriebs",
+  "strasse": "Schloßstraße 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.589933688232891,
+   "lat": 51.084543543923566
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 10,
+  "stadtteil": "Stadtmitte",
+  "standort": "Turnklub Grevenbroich 1885 e.V.",
+  "standplatz": "Eingangsbereich, Haupteingangstüre, dann rechtsseitig",
+  "zuganglichkeit": "während des Sportbetriebs",
+  "strasse": "Schloßstraße 25",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.587826388276609,
+   "lat": 51.08473388218248
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 11,
+  "stadtteil": "Stadtmitte",
+  "standort": "Montanushof",
+  "standplatz": "am Informationsschalter, Erdgeschoss",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Ostwall 31",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.593550543274016,
+   "lat": 51.088698151152926
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 14,
+  "stadtteil": "Stadtmitte",
+  "standort": "Bahnhof Grevenbroich, DB Service Store",
+  "standplatz": "Bahnhofsgebäude, im Service Store",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Bahnhofsvorplatz 17",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.580607726930183,
+   "lat": 51.09327257750372
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 18,
+  "stadtteil": "Stadtmitte",
+  "standort": "Kreishaus Grevenbroich",
+  "standplatz": "Foyer",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Auf der Schanze 4",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.593711813509291,
+   "lat": 51.087278311122674
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 20,
+  "stadtteil": "Stadtmitte",
+  "standort": "Kreisverwaltung Hochhaus",
+  "standplatz": "2. Obergeschoss",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Lindenstraße 10",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.595167231592966,
+   "lat": 51.087119329635
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 22,
+  "stadtteil": "Stadtmitte",
+  "standort": "Kreisverwaltung Villa Walraf",
+  "standplatz": "Eingangsbereich",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Lindenstraße 16",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.595577059990592,
+   "lat": 51.08719433975357
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 51,
+  "stadtteil": "Südstadt",
+  "standort": "Speira Recycling Services Germany GmbH",
+  "standplatz": "Pförtnerhaus",
+  "zuganglichkeit": "keine Informationen",
+  "strasse": "Aluminiumstraße 3",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.617262268500365,
+   "lat": 51.0785062712941
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 52,
+  "stadtteil": "Südstadt",
+  "standort": "Käthe-Kollwitz Gesamtschule",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Hans-Böckler-Straße 19",
+  "plz": "41515",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.604733854108119,
+   "lat": 51.078869792971716
+  },
+  "ort": "41515 Grevenbroich"
+ },
+ {
+  "nr": 53,
+  "stadtteil": "Vierwinden",
+  "standort": "Vierwinden Nord - Tank- und Raststätte",
+  "standplatz": "keine Informationen",
+  "zuganglichkeit": "keine Informationen",
+  "strasse": "A46",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.603874565157324,
+   "lat": 51.13008675866657
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 54,
+  "stadtteil": "Wevelinghoven",
+  "standort": "Tennisclub Blau-Weiss Wevelinghoven",
+  "standplatz": "Erdgeschoss, Gastraum, Wand neben Theke, gegenüber Eingang",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Sportplatzweg 2",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.607452162471614,
+   "lat": 51.10557111458614
+  },
+  "ort": "41516 Grevenbroich"
+ },
+ {
+  "nr": 55,
+  "stadtteil": "Wevelinghoven",
+  "standort": "Sicherheitsingenieurbüro Teichmann GmbH",
+  "standplatz": "Erdgeschoss, Flur Büro",
+  "zuganglichkeit": "während der Öffnungszeiten",
+  "strasse": "Friedrich-Bergius-Strasse 5",
+  "plz": "41516",
+  "stadt": "Grevenbroich",
+  "geokoordinaten": {
+   "lon": 6.633114004726188,
+   "lat": 51.1108606964495
+  },
+  "ort": "41516 Grevenbroich"
+ }
+]

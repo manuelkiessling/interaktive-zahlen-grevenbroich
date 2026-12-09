@@ -1,0 +1,83 @@
+{
+  "grevenbroich-die-bevoelkerung-nach-geburtsjahrgaengen": {
+    "title": "Grevenbroich: Bevölkerung nach Geburtsjahrgängen 31.12.2025",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-19T12:44:57+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 102,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-die-bevoelkerung-nach-geburtsjahrgaengen/",
+    "fetched": "2026-12-09"
+  },
+  "bevoelkerung-nach-geburtsjahrgaengen-31-12-2024": {
+    "title": "Grevenbroich: Bevölkerung nach Geburtsjahrgängen 31.12.2024",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-02-25T08:20:34+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 101,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/bevoelkerung-nach-geburtsjahrgaengen-31-12-2024/",
+    "fetched": "2026-12-09"
+  },
+  "gv-bevoelkerungsdaten_31-12-2025": {
+    "title": "Grevenbroich: Bevölkerungsdaten 31.12.2025",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-19T12:07:49+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 33,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/gv-bevoelkerungsdaten_31-12-2025/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-bevoelkerungsentwicklung": {
+    "title": "Grevenbroich: Bevölkerungsentwicklung",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-19T10:58:34+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 14,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-bevoelkerungsentwicklung/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-geburten": {
+    "title": "Grevenbroich: Geburten",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-02-11T10:41:49+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 11,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-geburten/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-defibrillatoren": {
+    "title": "Grevenbroich: Defibrillatoren",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2026-01-19T13:12:02+00:00",
+    "license": "Creative Commons CC Zero License (cc-zero)",
+    "records": 55,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-defibrillatoren/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-rettungspunkte": {
+    "title": "Grevenbroich: Rettungspunkte",
+    "publisher": "Stadt Grevenbroich",
+    "modified": "2025-08-21T07:16:06+00:00",
+    "license": "Datenlizenz Deutschland Namensnennung 2.0",
+    "records": 29,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-rettungspunkte/",
+    "fetched": "2026-12-09"
+  },
+  "grevenbroich-notanlaufstellen-flaechendeckender-stromausfall": {
+    "title": "Grevenbroich: Notanlaufstellen flächendeckender Stromausfall",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2026-06-17T10:21:27.897000+00:00",
+    "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+    "records": 8,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-notanlaufstellen-flaechendeckender-stromausfall/",
+    "fetched": "2026-12-09"
+  },
+  "stadtteile_grevenbroich": {
+    "title": "Grevenbroich: Stadtteile",
+    "publisher": "Rhein-Kreis Neuss",
+    "modified": "2022-12-28T09:32:56.082000+00:00",
+    "license": "Datenlizenz Deutschland – Zero – Version 2.0",
+    "records": 9,
+    "url": "https://opendata.rhein-kreis-neuss.de/explore/dataset/stadtteile_grevenbroich/",
+    "fetched": "2026-12-09"
+  }
+}

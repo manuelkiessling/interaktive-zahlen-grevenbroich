@@ -1,0 +1,182 @@
+/*
+ * Palette (chart colours checked with the dataviz palette validator, light surface #fff: CVD, normal vision and
+ * contrast pass for every pair that appears together):
+ *   --men #0a8a73 / --women #7a4fb5        Jahrgänge
+ *   --place #cc6d00 / --people #1d6f99    Geburten: im Stadtgebiet geboren / Grevenbroicher Jahrgang
+ *   --defi #0a8a73 / --rescue #cc6d00 / --blackout #1d6f99   Notfallkarte (plus distinct marker shapes)
+ * Text never wears a series colour; the *-ink variants are darker steps for text next to a mark.
+ */
+:root {
+  --paper: #ffffff;
+  --band: #eef3f4;
+  --ink: #17262b;
+  --muted: #52646a;
+  --rule: #d5dfe2;
+  --accent: #1d6f99;
+  --accent-ink: #155877;
+
+  --men: #0a8a73;
+  --women: #7a4fb5;
+  --men-ink: #07705d;
+  --women-ink: #643d9a;
+  --place: #cc6d00;
+  --place-ink: #a85600;
+  --people: #1d6f99;
+  --people-ink: #155877;
+  --defi: #0a8a73;
+  --rescue: #cc6d00;
+  --blackout: #1d6f99;
+
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --measure: 40rem;
+  --wide: 62rem;
+
+  color-scheme: light;
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0 0 0.9em;
+}
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* one story = one section; the text column is narrow, figures may use the wide column */
+.story {
+  padding: clamp(3rem, 8vw, 6rem) 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.story:nth-of-type(even) {
+  background: var(--band);
+}
+.story > * {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.story > .wide {
+  max-width: var(--wide);
+}
+.story h3 {
+  margin-block: 2.2rem 0.5rem;
+}
+.story h2 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  margin-bottom: 0.6em;
+}
+.story .lead {
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.source {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1.5rem;
+}
+.source a {
+  color: inherit;
+}
+
+/* plain button with a clear edge; .primary for the one main action of a block */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  border-radius: 0.5rem;
+  padding: 0.45em 0.9em;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.btn:hover {
+  background: var(--band);
+}
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.primary:hover {
+  background: #2c3f45;
+}
+
+table.data {
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+table.data th,
+table.data td {
+  text-align: left;
+  padding: 0.3em 0.6em 0.3em 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+table.data td.n,
+table.data th.n {
+  text-align: right;
+}
+details.more {
+  margin-top: 1.25rem;
+}
+details.more > summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+details.more[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

@@ -1,0 +1,608 @@
+[
+ {
+  "geburtsjahrgang": "2024",
+  "gesamt": 486,
+  "mannlich": 250,
+  "weiblich": 236
+ },
+ {
+  "geburtsjahrgang": "2023",
+  "gesamt": 525,
+  "mannlich": 268,
+  "weiblich": 257
+ },
+ {
+  "geburtsjahrgang": "2022",
+  "gesamt": 648,
+  "mannlich": 337,
+  "weiblich": 311
+ },
+ {
+  "geburtsjahrgang": "2021",
+  "gesamt": 687,
+  "mannlich": 353,
+  "weiblich": 334
+ },
+ {
+  "geburtsjahrgang": "2020",
+  "gesamt": 673,
+  "mannlich": 322,
+  "weiblich": 351
+ },
+ {
+  "geburtsjahrgang": "2019",
+  "gesamt": 679,
+  "mannlich": 342,
+  "weiblich": 337
+ },
+ {
+  "geburtsjahrgang": "2018",
+  "gesamt": 714,
+  "mannlich": 378,
+  "weiblich": 336
+ },
+ {
+  "geburtsjahrgang": "2017",
+  "gesamt": 694,
+  "mannlich": 355,
+  "weiblich": 339
+ },
+ {
+  "geburtsjahrgang": "2016",
+  "gesamt": 734,
+  "mannlich": 397,
+  "weiblich": 337
+ },
+ {
+  "geburtsjahrgang": "2015",
+  "gesamt": 738,
+  "mannlich": 364,
+  "weiblich": 374
+ },
+ {
+  "geburtsjahrgang": "2014",
+  "gesamt": 682,
+  "mannlich": 359,
+  "weiblich": 323
+ },
+ {
+  "geburtsjahrgang": "2013",
+  "gesamt": 632,
+  "mannlich": 311,
+  "weiblich": 321
+ },
+ {
+  "geburtsjahrgang": "2012",
+  "gesamt": 683,
+  "mannlich": 320,
+  "weiblich": 363
+ },
+ {
+  "geburtsjahrgang": "2011",
+  "gesamt": 647,
+  "mannlich": 341,
+  "weiblich": 306
+ },
+ {
+  "geburtsjahrgang": "2010",
+  "gesamt": 703,
+  "mannlich": 341,
+  "weiblich": 362
+ },
+ {
+  "geburtsjahrgang": "2009",
+  "gesamt": 620,
+  "mannlich": 323,
+  "weiblich": 297
+ },
+ {
+  "geburtsjahrgang": "2008",
+  "gesamt": 728,
+  "mannlich": 375,
+  "weiblich": 353
+ },
+ {
+  "geburtsjahrgang": "2007",
+  "gesamt": 633,
+  "mannlich": 322,
+  "weiblich": 311
+ },
+ {
+  "geburtsjahrgang": "2006",
+  "gesamt": 668,
+  "mannlich": 358,
+  "weiblich": 310
+ },
+ {
+  "geburtsjahrgang": "2005",
+  "gesamt": 639,
+  "mannlich": 367,
+  "weiblich": 272
+ },
+ {
+  "geburtsjahrgang": "2004",
+  "gesamt": 648,
+  "mannlich": 328,
+  "weiblich": 320
+ },
+ {
+  "geburtsjahrgang": "2003",
+  "gesamt": 646,
+  "mannlich": 359,
+  "weiblich": 287
+ },
+ {
+  "geburtsjahrgang": "2002",
+  "gesamt": 642,
+  "mannlich": 350,
+  "weiblich": 292
+ },
+ {
+  "geburtsjahrgang": "2001",
+  "gesamt": 662,
+  "mannlich": 363,
+  "weiblich": 299
+ },
+ {
+  "geburtsjahrgang": "2000",
+  "gesamt": 703,
+  "mannlich": 394,
+  "weiblich": 309
+ },
+ {
+  "geburtsjahrgang": "1999",
+  "gesamt": 726,
+  "mannlich": 395,
+  "weiblich": 331
+ },
+ {
+  "geburtsjahrgang": "1998",
+  "gesamt": 758,
+  "mannlich": 391,
+  "weiblich": 367
+ },
+ {
+  "geburtsjahrgang": "1997",
+  "gesamt": 755,
+  "mannlich": 389,
+  "weiblich": 366
+ },
+ {
+  "geburtsjahrgang": "1996",
+  "gesamt": 797,
+  "mannlich": 399,
+  "weiblich": 398
+ },
+ {
+  "geburtsjahrgang": "1995",
+  "gesamt": 772,
+  "mannlich": 439,
+  "weiblich": 333
+ },
+ {
+  "geburtsjahrgang": "1994",
+  "gesamt": 763,
+  "mannlich": 402,
+  "weiblich": 361
+ },
+ {
+  "geburtsjahrgang": "1993",
+  "gesamt": 886,
+  "mannlich": 449,
+  "weiblich": 437
+ },
+ {
+  "geburtsjahrgang": "1992",
+  "gesamt": 902,
+  "mannlich": 477,
+  "weiblich": 425
+ },
+ {
+  "geburtsjahrgang": "1991",
+  "gesamt": 867,
+  "mannlich": 466,
+  "weiblich": 401
+ },
+ {
+  "geburtsjahrgang": "1990",
+  "gesamt": 936,
+  "mannlich": 483,
+  "weiblich": 453
+ },
+ {
+  "geburtsjahrgang": "1989",
+  "gesamt": 932,
+  "mannlich": 487,
+  "weiblich": 445
+ },
+ {
+  "geburtsjahrgang": "1988",
+  "gesamt": 898,
+  "mannlich": 463,
+  "weiblich": 435
+ },
+ {
+  "geburtsjahrgang": "1987",
+  "gesamt": 936,
+  "mannlich": 493,
+  "weiblich": 443
+ },
+ {
+  "geburtsjahrgang": "1986",
+  "gesamt": 915,
+  "mannlich": 472,
+  "weiblich": 443
+ },
+ {
+  "geburtsjahrgang": "1985",
+  "gesamt": 861,
+  "mannlich": 425,
+  "weiblich": 436
+ },
+ {
+  "geburtsjahrgang": "1984",
+  "gesamt": 817,
+  "mannlich": 421,
+  "weiblich": 396
+ },
+ {
+  "geburtsjahrgang": "1983",
+  "gesamt": 938,
+  "mannlich": 481,
+  "weiblich": 457
+ },
+ {
+  "geburtsjahrgang": "1982",
+  "gesamt": 967,
+  "mannlich": 478,
+  "weiblich": 489
+ },
+ {
+  "geburtsjahrgang": "1981",
+  "gesamt": 927,
+  "mannlich": 475,
+  "weiblich": 452
+ },
+ {
+  "geburtsjahrgang": "1980",
+  "gesamt": 885,
+  "mannlich": 431,
+  "weiblich": 454
+ },
+ {
+  "geburtsjahrgang": "1979",
+  "gesamt": 867,
+  "mannlich": 425,
+  "weiblich": 442
+ },
+ {
+  "geburtsjahrgang": "1978",
+  "gesamt": 864,
+  "mannlich": 433,
+  "weiblich": 431
+ },
+ {
+  "geburtsjahrgang": "1977",
+  "gesamt": 852,
+  "mannlich": 445,
+  "weiblich": 407
+ },
+ {
+  "geburtsjahrgang": "1976",
+  "gesamt": 827,
+  "mannlich": 425,
+  "weiblich": 402
+ },
+ {
+  "geburtsjahrgang": "1975",
+  "gesamt": 818,
+  "mannlich": 385,
+  "weiblich": 433
+ },
+ {
+  "geburtsjahrgang": "1974",
+  "gesamt": 804,
+  "mannlich": 384,
+  "weiblich": 420
+ },
+ {
+  "geburtsjahrgang": "1973",
+  "gesamt": 827,
+  "mannlich": 404,
+  "weiblich": 423
+ },
+ {
+  "geburtsjahrgang": "1972",
+  "gesamt": 910,
+  "mannlich": 463,
+  "weiblich": 447
+ },
+ {
+  "geburtsjahrgang": "1971",
+  "gesamt": 958,
+  "mannlich": 504,
+  "weiblich": 454
+ },
+ {
+  "geburtsjahrgang": "1970",
+  "gesamt": 1029,
+  "mannlich": 527,
+  "weiblich": 502
+ },
+ {
+  "geburtsjahrgang": "1969",
+  "gesamt": 1107,
+  "mannlich": 552,
+  "weiblich": 555
+ },
+ {
+  "geburtsjahrgang": "1968",
+  "gesamt": 1163,
+  "mannlich": 598,
+  "weiblich": 565
+ },
+ {
+  "geburtsjahrgang": "1967",
+  "gesamt": 1187,
+  "mannlich": 623,
+  "weiblich": 564
+ },
+ {
+  "geburtsjahrgang": "1966",
+  "gesamt": 1183,
+  "mannlich": 573,
+  "weiblich": 610
+ },
+ {
+  "geburtsjahrgang": "1965",
+  "gesamt": 1203,
+  "mannlich": 610,
+  "weiblich": 593
+ },
+ {
+  "geburtsjahrgang": "1964",
+  "gesamt": 1180,
+  "mannlich": 590,
+  "weiblich": 590
+ },
+ {
+  "geburtsjahrgang": "1963",
+  "gesamt": 1134,
+  "mannlich": 588,
+  "weiblich": 546
+ },
+ {
+  "geburtsjahrgang": "1962",
+  "gesamt": 1118,
+  "mannlich": 561,
+  "weiblich": 557
+ },
+ {
+  "geburtsjahrgang": "1961",
+  "gesamt": 1099,
+  "mannlich": 536,
+  "weiblich": 563
+ },
+ {
+  "geburtsjahrgang": "1960",
+  "gesamt": 996,
+  "mannlich": 489,
+  "weiblich": 507
+ },
+ {
+  "geburtsjahrgang": "1959",
+  "gesamt": 940,
+  "mannlich": 434,
+  "weiblich": 506
+ },
+ {
+  "geburtsjahrgang": "1958",
+  "gesamt": 875,
+  "mannlich": 432,
+  "weiblich": 443
+ },
+ {
+  "geburtsjahrgang": "1957",
+  "gesamt": 900,
+  "mannlich": 448,
+  "weiblich": 452
+ },
+ {
+  "geburtsjahrgang": "1956",
+  "gesamt": 863,
+  "mannlich": 413,
+  "weiblich": 450
+ },
+ {
+  "geburtsjahrgang": "1955",
+  "gesamt": 823,
+  "mannlich": 408,
+  "weiblich": 415
+ },
+ {
+  "geburtsjahrgang": "1954",
+  "gesamt": 826,
+  "mannlich": 380,
+  "weiblich": 446
+ },
+ {
+  "geburtsjahrgang": "1953",
+  "gesamt": 726,
+  "mannlich": 331,
+  "weiblich": 395
+ },
+ {
+  "geburtsjahrgang": "1952",
+  "gesamt": 688,
+  "mannlich": 332,
+  "weiblich": 356
+ },
+ {
+  "geburtsjahrgang": "1951",
+  "gesamt": 718,
+  "mannlich": 328,
+  "weiblich": 390
+ },
+ {
+  "geburtsjahrgang": "1950",
+  "gesamt": 640,
+  "mannlich": 284,
+  "weiblich": 356
+ },
+ {
+  "geburtsjahrgang": "1949",
+  "gesamt": 647,
+  "mannlich": 304,
+  "weiblich": 343
+ },
+ {
+  "geburtsjahrgang": "1948",
+  "gesamt": 594,
+  "mannlich": 260,
+  "weiblich": 334
+ },
+ {
+  "geburtsjahrgang": "1947",
+  "gesamt": 533,
+  "mannlich": 238,
+  "weiblich": 295
+ },
+ {
+  "geburtsjahrgang": "1946",
+  "gesamt": 447,
+  "mannlich": 197,
+  "weiblich": 250
+ },
+ {
+  "geburtsjahrgang": "1945",
+  "gesamt": 375,
+  "mannlich": 153,
+  "weiblich": 222
+ },
+ {
+  "geburtsjahrgang": "1944",
+  "gesamt": 444,
+  "mannlich": 173,
+  "weiblich": 271
+ },
+ {
+  "geburtsjahrgang": "1943",
+  "gesamt": 418,
+  "mannlich": 182,
+  "weiblich": 236
+ },
+ {
+  "geburtsjahrgang": "1942",
+  "gesamt": 396,
+  "mannlich": 186,
+  "weiblich": 210
+ },
+ {
+  "geburtsjahrgang": "1941",
+  "gesamt": 486,
+  "mannlich": 202,
+  "weiblich": 284
+ },
+ {
+  "geburtsjahrgang": "1940",
+  "gesamt": 503,
+  "mannlich": 207,
+  "weiblich": 296
+ },
+ {
+  "geburtsjahrgang": "1939",
+  "gesamt": 477,
+  "mannlich": 181,
+  "weiblich": 296
+ },
+ {
+  "geburtsjahrgang": "1938",
+  "gesamt": 402,
+  "mannlich": 161,
+  "weiblich": 241
+ },
+ {
+  "geburtsjahrgang": "1937",
+  "gesamt": 303,
+  "mannlich": 103,
+  "weiblich": 200
+ },
+ {
+  "geburtsjahrgang": "1936",
+  "gesamt": 272,
+  "mannlich": 93,
+  "weiblich": 179
+ },
+ {
+  "geburtsjahrgang": "1935",
+  "gesamt": 275,
+  "mannlich": 106,
+  "weiblich": 169
+ },
+ {
+  "geburtsjahrgang": "1934",
+  "gesamt": 167,
+  "mannlich": 56,
+  "weiblich": 111
+ },
+ {
+  "geburtsjahrgang": "1933",
+  "gesamt": 131,
+  "mannlich": 42,
+  "weiblich": 89
+ },
+ {
+  "geburtsjahrgang": "1932",
+  "gesamt": 79,
+  "mannlich": 27,
+  "weiblich": 52
+ },
+ {
+  "geburtsjahrgang": "1931",
+  "gesamt": 78,
+  "mannlich": 20,
+  "weiblich": 58
+ },
+ {
+  "geburtsjahrgang": "1930",
+  "gesamt": 79,
+  "mannlich": 26,
+  "weiblich": 53
+ },
+ {
+  "geburtsjahrgang": "1929",
+  "gesamt": 47,
+  "mannlich": 12,
+  "weiblich": 35
+ },
+ {
+  "geburtsjahrgang": "1928",
+  "gesamt": 36,
+  "mannlich": 8,
+  "weiblich": 28
+ },
+ {
+  "geburtsjahrgang": "1927",
+  "gesamt": 23,
+  "mannlich": 7,
+  "weiblich": 16
+ },
+ {
+  "geburtsjahrgang": "1926",
+  "gesamt": 17,
+  "mannlich": 6,
+  "weiblich": 11
+ },
+ {
+  "geburtsjahrgang": "1925",
+  "gesamt": 5,
+  "mannlich": 0,
+  "weiblich": 5
+ },
+ {
+  "geburtsjahrgang": "1924 - 1920",
+  "gesamt": 12,
+  "mannlich": 3,
+  "weiblich": 9
+ }
+]

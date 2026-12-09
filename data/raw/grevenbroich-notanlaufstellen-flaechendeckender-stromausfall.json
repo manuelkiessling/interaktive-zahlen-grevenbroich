@@ -1,0 +1,186 @@
+[
+ {
+  "gebaude": "Gerätehaus Wevelinghoven (Einheit 22)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Wevelinghoven",
+  "anschrift": "Grünstraße 55",
+  "postleitzah": "41516",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.634663770607031,
+   "lat": 51.11222831375341
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.634663770607031,
+     51.11222831375341
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Gerätehaus Neukirchen (Einheiten 28+29)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Neukirchen",
+  "anschrift": "Wehler Straße 35",
+  "postleitzah": "41516",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.681155131069626,
+   "lat": 51.12635155223853
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.681155131069626,
+     51.12635155223853
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Gerätehaus Gustorf-Gindorf (Einheit 24)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Gustorf-Gindorf",
+  "anschrift": "Langer Weg 2",
+  "postleitzah": "41517",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.571950455200842,
+   "lat": 51.06361978965223
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.571950455200842,
+     51.06361978965223
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Gerätehaus Kapellen (Einheit 25)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Kapellen",
+  "anschrift": "Stadionstraße 17",
+  "postleitzah": "41516",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.624763794360556,
+   "lat": 51.12396745252703
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.624763794360556,
+     51.12396745252703
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Gerätehaus Hemmerden (Einheit 26)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Hemmerden",
+  "anschrift": "Schulstraße 15a",
+  "postleitzah": "41516",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.591836250297983,
+   "lat": 51.12559792971489
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.591836250297983,
+     51.12559792971489
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Gerätehaus Frimmersdorf-Neurath (Einheit 23)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Frimmersdorf-Neurath",
+  "anschrift": "Frankenstraße 157",
+  "postleitzah": "41517",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.584937683931183,
+   "lat": 51.04218247186057
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.584937683931183,
+     51.04218247186057
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Rathaus-Bürgerbüro",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Stadtmitte",
+  "anschrift": "Am Markt 3",
+  "postleitzah": "41515",
+  "typ": "Notfallinfopunkt",
+  "geo_point_2d": {
+   "lon": 6.590271052094908,
+   "lat": 51.089102235086706
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.590271052094908,
+     51.089102235086706
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ },
+ {
+  "gebaude": "Hauptwache (Einheit 21)",
+  "stadt_gemei": "Grevenbroich",
+  "ortsteil": "Grevenbroich",
+  "anschrift": "St.-Florian-Straße 14",
+  "postleitzah": "41515",
+  "typ": "Notanlaufstelle",
+  "geo_point_2d": {
+   "lon": 6.62213227606582,
+   "lat": 51.08893388050099
+  },
+  "geo_shape": {
+   "type": "Feature",
+   "geometry": {
+    "coordinates": [
+     6.62213227606582,
+     51.08893388050099
+    ],
+    "type": "Point"
+   },
+   "properties": {}
+  }
+ }
+]

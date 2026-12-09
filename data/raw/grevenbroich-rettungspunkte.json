@@ -1,0 +1,437 @@
+[
+ {
+  "rettungspunktbezeichnung": "GV-2104",
+  "y_koordinate": "51,0933802",
+  "x_koordinate": "6,5887408",
+  "ortsbeschreibung_des_rettungspunktes": "Grevenbroich - Stadtpark- Nähe Brücke",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5887408,
+   "lat": 51.0933802
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2105",
+  "y_koordinate": "51,094107",
+  "x_koordinate": "6,5966159",
+  "ortsbeschreibung_des_rettungspunktes": "Grevenbroich - Ziegelkamp/Wirtschaftsweg",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5966159,
+   "lat": 51.094107
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2107",
+  "y_koordinate": "51,0970498",
+  "x_koordinate": "6,5924389",
+  "ortsbeschreibung_des_rettungspunktes": "Orken - Erftbrücke - Im Türling",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.5924389,
+   "lat": 51.0970498
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2109",
+  "y_koordinate": "51,0782661",
+  "x_koordinate": "6,5883777",
+  "ortsbeschreibung_des_rettungspunktes": "Grevenbroich - Wildgehege -Unterstand an der Erft",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5883777,
+   "lat": 51.0782661
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2112",
+  "y_koordinate": "51,1064015",
+  "x_koordinate": "6,598208",
+  "ortsbeschreibung_des_rettungspunktes": "Noithausen - Kläranlage",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.598208,
+   "lat": 51.1064015
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2402",
+  "y_koordinate": "51,0886845",
+  "x_koordinate": "6,5395103",
+  "ortsbeschreibung_des_rettungspunktes": "Gustorf - Gustorfer-Höhe - Richtung Rhein-Braun-Gelände Feldwegkreuzung",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5395103,
+   "lat": 51.0886845
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2403",
+  "y_koordinate": "51,0622252",
+  "x_koordinate": "6,5409966",
+  "ortsbeschreibung_des_rettungspunktes": "Gustorf - 2. Kreuzung zum Motorcrossgelände",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5409966,
+   "lat": 51.0622252
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2405",
+  "y_koordinate": "51,0574047",
+  "x_koordinate": "6,5722318",
+  "ortsbeschreibung_des_rettungspunktes": "Gindorf - RFWE - Weg an der Erft",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.5722318,
+   "lat": 51.0574047
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2406",
+  "y_koordinate": "51,0784898",
+  "x_koordinate": "6,5800168",
+  "ortsbeschreibung_des_rettungspunktes": "Gustorf - Bend große Autobahnunterführung",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.5800168,
+   "lat": 51.0784898
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2802",
+  "y_koordinate": "51,108921",
+  "x_koordinate": "6,68503",
+  "ortsbeschreibung_des_rettungspunktes": "Neukircher Heide - Haus Horr",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.68503,
+   "lat": 51.108921
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2102",
+  "y_koordinate": "51,0829673",
+  "x_koordinate": "6,5906851",
+  "ortsbeschreibung_des_rettungspunktes": "Grevenbroich - Kölscher Bahn/Brücke",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5906851,
+   "lat": 51.0829673
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2108",
+  "y_koordinate": "51,0988647",
+  "x_koordinate": "6,6015605",
+  "ortsbeschreibung_des_rettungspunktes": "Orken - Erftlauf",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.6015605,
+   "lat": 51.0988647
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2110",
+  "y_koordinate": "51,0669516",
+  "x_koordinate": "6,5858525",
+  "ortsbeschreibung_des_rettungspunktes": "Neuenhausen - Welchenberg",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.5858525,
+   "lat": 51.0669516
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2113",
+  "y_koordinate": "51,0744808",
+  "x_koordinate": "6,5878134",
+  "ortsbeschreibung_des_rettungspunktes": "Neuenhausen Tunnel L 361 neben Überlaufbecken",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.5878134,
+   "lat": 51.0744808
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2201",
+  "y_koordinate": "51,123371",
+  "x_koordinate": "6,643385",
+  "ortsbeschreibung_des_rettungspunktes": "Wald- Feldwegkreuzung Langwaden - Gilverath",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.643385,
+   "lat": 51.123371
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2203",
+  "y_koordinate": "51,1023159",
+  "x_koordinate": "6,607508",
+  "ortsbeschreibung_des_rettungspunktes": "Wevelinghoven - Kreuzung Brückenstraße/Sportplatzweg",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.607508,
+   "lat": 51.1023159
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2301",
+  "y_koordinate": "51,0452921",
+  "x_koordinate": "6,5948557",
+  "ortsbeschreibung_des_rettungspunktes": "Neurather See - Wegekreuz",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5948557,
+   "lat": 51.0452921
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2302",
+  "y_koordinate": "51,0391064",
+  "x_koordinate": "6,5675235",
+  "ortsbeschreibung_des_rettungspunktes": "Frimmersdorf - L116 - Brücke Erft Richtung Frimmersdorf",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5675235,
+   "lat": 51.0391064
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2401",
+  "y_koordinate": "51,0673946",
+  "x_koordinate": "6,578892",
+  "ortsbeschreibung_des_rettungspunktes": "Gustorf - Waldweg - Nebenarm Erft - Teich",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.578892,
+   "lat": 51.0673946
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2801",
+  "y_koordinate": "51,128815",
+  "x_koordinate": "6,6687192",
+  "ortsbeschreibung_des_rettungspunktes": "Bahndamm Hülchrath - Neukirchen",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.6687192,
+   "lat": 51.128815
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2803",
+  "y_koordinate": "51,1169556",
+  "x_koordinate": "6,6776023",
+  "ortsbeschreibung_des_rettungspunktes": "Neukirchen - Reitweg Teil II",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.6776023,
+   "lat": 51.1169556
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2101",
+  "y_koordinate": "51,0729253",
+  "x_koordinate": "6,5803929",
+  "ortsbeschreibung_des_rettungspunktes": "Waldwegkreuzung Neuenhausen - Gustorf/Friedhof",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-04",
+  "geopunkt": {
+   "lon": 6.5803929,
+   "lat": 51.0729253
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2103",
+  "y_koordinate": "51,0816035",
+  "x_koordinate": "6,5800477",
+  "ortsbeschreibung_des_rettungspunktes": "Grevenbroich - Forsthof/Zugang Wildgehege - Bank",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5800477,
+   "lat": 51.0816035
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2106",
+  "y_koordinate": "51,0995307",
+  "x_koordinate": "6,5919986",
+  "ortsbeschreibung_des_rettungspunktes": "Orken - Waldwegkreuzung",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5919986,
+   "lat": 51.0995307
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2111",
+  "y_koordinate": "51,0639957",
+  "x_koordinate": "6,5842628",
+  "ortsbeschreibung_des_rettungspunktes": "Neuenhausen -  Indianertal/Welchenberg",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.5842628,
+   "lat": 51.0639957
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2202",
+  "y_koordinate": "51,1141593",
+  "x_koordinate": "6,6177604",
+  "ortsbeschreibung_des_rettungspunktes": "Wevelinghoven - Klosterweg Ende",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.6177604,
+   "lat": 51.1141593
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2303",
+  "y_koordinate": "51,0437556",
+  "x_koordinate": "6,587267",
+  "ortsbeschreibung_des_rettungspunktes": "Neurather See - West-Eingang",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.587267,
+   "lat": 51.0437556
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2404",
+  "y_koordinate": "51,0689052",
+  "x_koordinate": "6,574775",
+  "ortsbeschreibung_des_rettungspunktes": "Gustorf - Schießanlage BSV",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-06",
+  "geopunkt": {
+   "lon": 6.574775,
+   "lat": 51.0689052
+  }
+ },
+ {
+  "rettungspunktbezeichnung": "GV-2501",
+  "y_koordinate": "51,11681",
+  "x_koordinate": "6,61443",
+  "ortsbeschreibung_des_rettungspunktes": "Kapellen - Zweifaltern/Brücke",
+  "beschilderung": "ja",
+  "status": "aktiv",
+  "bemerkungen": null,
+  "ersteller": "Stadtbetriebe Grevenbroich AöR",
+  "erstelldatum": "2024-09-05",
+  "geopunkt": {
+   "lon": 6.61443,
+   "lat": 51.11681
+  }
+ }
+]

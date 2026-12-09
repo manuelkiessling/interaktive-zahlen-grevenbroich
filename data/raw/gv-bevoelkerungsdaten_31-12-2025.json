@@ -1,0 +1,233 @@
+[
+ {
+  "kennnummer": 101,
+  "statitischer_bezirk": "GREVENBROICH STADTMITTE",
+  "gesamt": 8430,
+  "mannlich": 4096,
+  "weiblich": 4334
+ },
+ {
+  "kennnummer": 102,
+  "statitischer_bezirk": "SÜDSTADT",
+  "gesamt": 5667,
+  "mannlich": 2822,
+  "weiblich": 2845
+ },
+ {
+  "kennnummer": 103,
+  "statitischer_bezirk": "INDUSTRIEGEBIET-OST",
+  "gesamt": 122,
+  "mannlich": 85,
+  "weiblich": 37
+ },
+ {
+  "kennnummer": 104,
+  "statitischer_bezirk": "BARRENSTEIN",
+  "gesamt": 875,
+  "mannlich": 442,
+  "weiblich": 433
+ },
+ {
+  "kennnummer": 105,
+  "statitischer_bezirk": "ALLRATH",
+  "gesamt": 1852,
+  "mannlich": 929,
+  "weiblich": 923
+ },
+ {
+  "kennnummer": 201,
+  "statitischer_bezirk": "GUSTORF",
+  "gesamt": 4313,
+  "mannlich": 2109,
+  "weiblich": 2204
+ },
+ {
+  "kennnummer": 202,
+  "statitischer_bezirk": "GINDORF",
+  "gesamt": 2209,
+  "mannlich": 1156,
+  "weiblich": 1052
+ },
+ {
+  "kennnummer": 301,
+  "statitischer_bezirk": "FRIMMERSDORF",
+  "gesamt": 2657,
+  "mannlich": 1322,
+  "weiblich": 1335
+ },
+ {
+  "kennnummer": 302,
+  "statitischer_bezirk": "NEURATH",
+  "gesamt": 2349,
+  "mannlich": 1237,
+  "weiblich": 1112
+ },
+ {
+  "kennnummer": 401,
+  "statitischer_bezirk": "KAPELLEN",
+  "gesamt": 6840,
+  "mannlich": 3396,
+  "weiblich": 3444
+ },
+ {
+  "kennnummer": 402,
+  "statitischer_bezirk": "NEUBRÜCK",
+  "gesamt": 96,
+  "mannlich": 39,
+  "weiblich": 57
+ },
+ {
+  "kennnummer": 403,
+  "statitischer_bezirk": "GRUISSEM",
+  "gesamt": 99,
+  "mannlich": 51,
+  "weiblich": 48
+ },
+ {
+  "kennnummer": 404,
+  "statitischer_bezirk": "TÜSCHENBROICH",
+  "gesamt": 437,
+  "mannlich": 214,
+  "weiblich": 223
+ },
+ {
+  "kennnummer": 405,
+  "statitischer_bezirk": "GILVERATH",
+  "gesamt": 74,
+  "mannlich": 37,
+  "weiblich": 37
+ },
+ {
+  "kennnummer": 406,
+  "statitischer_bezirk": "VIERWINDEN",
+  "gesamt": 45,
+  "mannlich": 24,
+  "weiblich": 21
+ },
+ {
+  "kennnummer": 501,
+  "statitischer_bezirk": "HEMMERDEN",
+  "gesamt": 2488,
+  "mannlich": 1232,
+  "weiblich": 1256
+ },
+ {
+  "kennnummer": 502,
+  "statitischer_bezirk": "BUSCH",
+  "gesamt": 111,
+  "mannlich": 59,
+  "weiblich": 52
+ },
+ {
+  "kennnummer": 601,
+  "statitischer_bezirk": "WEVELINGHOVEN",
+  "gesamt": 7300,
+  "mannlich": 3588,
+  "weiblich": 3712
+ },
+ {
+  "kennnummer": 602,
+  "statitischer_bezirk": "LANGWADEN",
+  "gesamt": 788,
+  "mannlich": 420,
+  "weiblich": 368
+ },
+ {
+  "kennnummer": 701,
+  "statitischer_bezirk": "NEUKIRCHEN",
+  "gesamt": 2820,
+  "mannlich": 1361,
+  "weiblich": 1459
+ },
+ {
+  "kennnummer": 702,
+  "statitischer_bezirk": "GUBISRATH",
+  "gesamt": 144,
+  "mannlich": 70,
+  "weiblich": 74
+ },
+ {
+  "kennnummer": 703,
+  "statitischer_bezirk": "NEUKIRCHER HEIDE",
+  "gesamt": 32,
+  "mannlich": 13,
+  "weiblich": 19
+ },
+ {
+  "kennnummer": 704,
+  "statitischer_bezirk": "HÜLCHRATH",
+  "gesamt": 706,
+  "mannlich": 341,
+  "weiblich": 365
+ },
+ {
+  "kennnummer": 705,
+  "statitischer_bezirk": "MÜHLRATH",
+  "gesamt": 156,
+  "mannlich": 81,
+  "weiblich": 75
+ },
+ {
+  "kennnummer": 706,
+  "statitischer_bezirk": "MÜNCHRATH",
+  "gesamt": 373,
+  "mannlich": 175,
+  "weiblich": 198
+ },
+ {
+  "kennnummer": 801,
+  "statitischer_bezirk": "NEUENHAUSEN",
+  "gesamt": 3207,
+  "mannlich": 1581,
+  "weiblich": 1626
+ },
+ {
+  "kennnummer": 901,
+  "statitischer_bezirk": "ELSEN",
+  "gesamt": 5457,
+  "mannlich": 2671,
+  "weiblich": 2786
+ },
+ {
+  "kennnummer": 902,
+  "statitischer_bezirk": "ORKEN",
+  "gesamt": 4300,
+  "mannlich": 2131,
+  "weiblich": 2169
+ },
+ {
+  "kennnummer": 903,
+  "statitischer_bezirk": "NOITHAUSEN",
+  "gesamt": 1731,
+  "mannlich": 860,
+  "weiblich": 871
+ },
+ {
+  "kennnummer": 904,
+  "statitischer_bezirk": "FÜRTH/FÜHRTER BERG",
+  "gesamt": 458,
+  "mannlich": 215,
+  "weiblich": 243
+ },
+ {
+  "kennnummer": 905,
+  "statitischer_bezirk": "NEU-ELFGEN",
+  "gesamt": 1686,
+  "mannlich": 809,
+  "weiblich": 877
+ },
+ {
+  "kennnummer": 906,
+  "statitischer_bezirk": "LAACH",
+  "gesamt": 866,
+  "mannlich": 470,
+  "weiblich": 396
+ },
+ {
+  "kennnummer": null,
+  "statitischer_bezirk": "Stadt Grevenbroich insgesamt",
+  "gesamt": 68688,
+  "mannlich": 34036,
+  "weiblich": 34651
+ }
+]

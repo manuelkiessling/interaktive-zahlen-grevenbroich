@@ -1,0 +1,40 @@
+{
+  "name": "interaktive-zahlen-grevenbroich",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Grevenbroich in Zahlen – interaktiv: offene Daten der Stadt, anschaulich aufbereitet.",
+  "scripts": {
+    "fetch-data": "tsx tools/fetch-data.ts && npm run derive",
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "npm test && vite build && tsx tools/check-dist.ts",
+    "preview": "vite preview",
+    "check": "npm test && svelte-check --tsconfig ./tsconfig.json",
+    "derive": "tsx tools/derive-geometry.ts"
+  },
+  "author": "Manuel Kießling <manuel@kiessling.net>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich.git"
+  },
+  "homepage": "https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich",
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.11",
+    "jsdom": "^29.1.1",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

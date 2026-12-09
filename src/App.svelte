@@ -1,0 +1,114 @@
+<script lang="ts">
+  import Jahrgang from './stories/Jahrgang.svelte';
+  import Geburten from './stories/Geburten.svelte';
+  import Notfall from './stories/Notfall.svelte';
+  import { POPULATION, STAND } from './data';
+  import { int } from './lib/format';
+
+  const stories = [
+    { id: 'jahrgang', q: 'Wie viele Grevenbroicher sind so alt wie Sie?' },
+    { id: 'geburten', q: 'Wie viele Kinder kamen 2025 in Grevenbroich zur Welt?' },
+    { id: 'notfall', q: 'Wo hängt der nächste Defibrillator?' },
+  ];
+</script>
+
+<header class="hero">
+  <div class="inner">
+    <h1>Grevenbroich in Zahlen</h1>
+    <p class="sub">
+      Was die offenen Daten der Stadt über Grevenbroich erzählen: zum Ausprobieren, mit Quelle zu jeder Zahl.
+      Am {STAND} lebten hier <strong>{int(POPULATION)}</strong> Menschen.
+    </p>
+    <nav aria-label="Geschichten">
+      <ol>
+        {#each stories as s}
+          <li><a href="#{s.id}">{s.q}</a></li>
+        {/each}
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <Jahrgang />
+  <Geburten />
+  <Notfall />
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p>
+      Alle Zahlen stammen aus dem
+      <a href="https://opendata.rhein-kreis-neuss.de/">Open-Data-Portal des Rhein-Kreises Neuss</a>, über das die Stadt Grevenbroich
+      ihre Daten veröffentlicht. Die Dateien liegen unverändert im
+      <a href="https://github.com/manuelkiessling/interaktive-zahlen-grevenbroich">Quellcode dieser Seite</a>; die Seite rechnet nur mit ihnen.
+    </p>
+    <p>
+      Diese Seite setzt keine Cookies, speichert nichts und lädt nichts von fremden Servern. Einzige Ausnahme: Wer bei der Notfallkarte die
+      Straßenkarte einblendet, lädt Kartenbilder von OpenStreetMap.
+    </p>
+    <p>Ein privates Projekt von Manuel Kießling, kein Angebot der Stadt Grevenbroich. Quelltext unter MIT-Lizenz.</p>
+  </div>
+</footer>
+
+<style>
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(3rem, 10vw, 7rem) 1.25rem clamp(2.5rem, 7vw, 5rem);
+  }
+  .inner {
+    max-width: var(--wide);
+    margin-inline: auto;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 11vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    max-width: 12ch;
+  }
+  .sub {
+    font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+    max-width: 36rem;
+    margin: 1.4rem 0 2.2rem;
+    color: #d8e3e6;
+  }
+  .sub strong {
+    color: var(--paper);
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  ol a {
+    display: block;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid #4d6168;
+    border-radius: 0.6rem;
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  ol a:hover {
+    border-color: var(--paper);
+    background: #22363c;
+  }
+  .foot {
+    background: var(--band);
+    border-top: 1px solid var(--rule);
+    padding: 3rem 1.25rem 4rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .foot .inner {
+    max-width: var(--measure);
+  }
+</style>
