@@ -4,30 +4,43 @@
  * server in server/, allowed by the page's Content-Security-Policy). Sent are the list numbers of the chosen name
  * and the own position about 8 times a second; nothing is stored, on either side.
  *
- * The others: the same plane in a colour of their own (a fixed palette, not the colours of the data), moved
- * smoothly between the snapshots of the server (shown about 150 ms late), drawn larger with distance so they stay
- * visible (up to 6 times), with a small name tag that fades with
- * distance like the marks of the beams. All other planes together are two draw calls (instanced). No collisions.
+ * The others: the same plane in a colour of their own (a fixed palette, not the colours of the data), drawn larger
+ * with distance so they stay visible (up to 6 times), with a small name tag that fades with
+ * distance like the marks of the beams. All other planes together are three draw calls (instanced). No collisions.
  * When the connection breaks, a quiet note and new tries with growing pauses, only while it is switched on.
+ *
+ * Smooth movement of the others (Track): every position carries the clock of its sender at the moment it was
+ * taken, and the others are shown a little late on that clock ("snapshot interpolation"), so neither the rhythm of
+ * the server nor the ups and downs of the network shake them. Between two positions the plane follows a curve that
+ * knows its direction and speed at both ends (cubic Hermite); when positions stop coming it flies on straight for
+ * a moment (dead reckoning), and when they come again the difference fades out instead of jumping. The clock the
+ * others are played on follows the network only slowly (a few per cent faster or slower at most).
  */
-import { BufferGeometry, Color, Euler, Float32BufferAttribute, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Quaternion, Vector3, type Camera, type Material, type Scene } from 'three';
+import { BufferGeometry, Color, Euler, Object3D, Float32BufferAttribute, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Quaternion, Vector3, type Camera, type Material, type Scene } from 'three';
 import { makePlane } from './plane';
 import { MARK, markAlpha } from './marks';
 import { composeName, type NameChoice } from '../../server/src/names.ts';
-import { LIMITS, encodePose, parsePose, type Pose, type ServerMessage } from '../../server/src/protocol.ts';
+import { LIMITS, encodeMove, parsePose, type Pose, type ServerMessage } from '../../server/src/protocol.ts';
 
 /** colours of the other planes (wings and tail): distinct from each other and from the colours of the data
  *  (palette checked with the dataviz validator) */
 export const PLAYER_COLORS = ['#c2255c', '#1971c2', '#66a80f', '#7048e8', '#e64980', '#1098ad'];
-/** how late the others are shown, so there are always two snapshots to move between (ms) */
-export const DELAY = 150;
+/** how late the others are shown, on their own clock, so there is nearly always a position ahead to move to: two
+ *  sending intervals and room for the server's rhythm and the network (ms) */
+export const DELAY = 250;
+/** how long a plane flies on by itself when no position ahead has come yet (ms) */
+export const EXTRAPOLATE = 500;
+/** how fast a correction fades out (ms, time constant) */
+export const SETTLE = 250;
+/** how much faster or slower the others' clock may run while it follows the network (share) */
+export const SLEW = 0.05;
 /** pauses before new tries after the connection broke (s) */
 export const BACKOFF = [1, 2, 4, 8, 15, 30];
 
 export type MpState = 'off' | 'connecting' | 'on' | 'retry' | 'full';
 export type MpStatus = { state: MpState; name: string | null; others: number };
-type Sample = { t: number; pose: Pose };
-type Remote = { id: number; name: string; color: Color; samples: Sample[]; tag: HTMLElement; seen: number };
+export type Sample = { t: number; pose: Pose };
+type Remote = { id: number; name: string; color: Color; track: Track; tag: HTMLElement; seen: number };
 
 const lerpAngle = (a: number, b: number, k: number) => {
   let d = (b - a) % (Math.PI * 2);
@@ -36,40 +49,131 @@ const lerpAngle = (a: number, b: number, k: number) => {
   return a + d * k;
 };
 
-/** where a remote plane is at time t (server clock): between the two samples around t, else the nearest one */
+const wrap = (d: number) => {
+  d %= Math.PI * 2;
+  return d > Math.PI ? d - Math.PI * 2 : d < -Math.PI ? d + Math.PI * 2 : d;
+};
+
+/** the velocity of a pose (m/s), the same way the own flight moves (flight.ts, forward) */
+export const velocityOf = (p: Pose) => {
+  const c = Math.cos(p[4]);
+  return [Math.sin(p[3]) * c * p[6], Math.sin(p[4]) * p[6], -Math.cos(p[3]) * c * p[6]];
+};
+
+/** between two positions: a cubic Hermite curve with the velocities at both ends, so the plane neither slows down
+ *  nor cuts corners at the positions; a straight line when the velocities do not fit the way between them (the
+ *  floor lifted the plane, a long pause), and no line at all for a jump (a new start) */
+function between(a: Sample, b: Sample, t: number): Pose {
+  const p = a.pose;
+  const q = b.pose;
+  const k = (t - a.t) / Math.max(1, b.t - a.t);
+  const s = (b.t - a.t) / 1000;
+  const way = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
+  const flown = ((p[6] + q[6]) / 2) * s;
+  if (way > flown * 3 + 50) return k < 1 ? p : q;
+  const angles = [lerpAngle(p[3], q[3], k), p[4] + (q[4] - p[4]) * k, p[5] + (q[5] - p[5]) * k, p[6] + (q[6] - p[6]) * k];
+  if (s > 1 || Math.abs(way - flown) > flown * 0.5 + 5) return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k, ...angles] as Pose;
+  const k2 = k * k;
+  const k3 = k2 * k;
+  const h00 = 2 * k3 - 3 * k2 + 1;
+  const h10 = (k3 - 2 * k2 + k) * s;
+  const h01 = -2 * k3 + 3 * k2;
+  const h11 = (k3 - k2) * s;
+  const va = velocityOf(p);
+  const vb = velocityOf(q);
+  return [0, 1, 2].map((i) => h00 * p[i] + h10 * va[i] + h01 * q[i] + h11 * vb[i]).concat(angles) as Pose;
+}
+
+/** where a remote plane is at time t (its sender's clock): on the curve between the two positions around t; after
+ *  the last one straight on for a moment (EXTRAPOLATE), then it stays */
 export function poseAt(samples: readonly Sample[], t: number): Pose | null {
   if (!samples.length) return null;
   if (t <= samples[0].t) return samples[0].pose;
-  for (let i = 1; i < samples.length; i++) {
-    const a = samples[i - 1];
-    const b = samples[i];
-    if (t <= b.t) {
-      const k = (t - a.t) / Math.max(1, b.t - a.t);
-      const p = a.pose;
-      const q = b.pose;
-      return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k, lerpAngle(p[3], q[3], k), p[4] + (q[4] - p[4]) * k, p[5] + (q[5] - p[5]) * k, p[6] + (q[6] - p[6]) * k];
-    }
-  }
-  return samples[samples.length - 1].pose;
+  for (let i = 1; i < samples.length; i++) if (t <= samples[i].t) return between(samples[i - 1], samples[i], t);
+  const last = samples[samples.length - 1].pose;
+  const s = Math.min(t - samples[samples.length - 1].t, EXTRAPOLATE) / 1000;
+  const v = velocityOf(last);
+  return [last[0] + v[0] * s, last[1] + v[1] * s, last[2] + v[2] * s, last[3], last[4], last[5], last[6]];
 }
 
-/** the plane as two geometries in plane space: everything but the coloured parts (with its own colours), and
- *  the coloured parts (wings, tail, spinner) that take the colour of each player */
+/**
+ * One other plane: its positions on its sender's clock, and where to show it now. The offset between that clock
+ * and the own one is the arrival time minus the sender's time; its smallest value of the last seconds is the
+ * fastest way through the network, and the others are played DELAY behind it. The clock they are played on follows
+ * that offset only slowly (SLEW), and a change of the curve (a position ahead arrived after the plane had to fly on
+ * by itself) fades out over SETTLE instead of jumping.
+ */
+export class Track {
+  readonly samples: Sample[] = [];
+  private offsets: number[] = [];
+  private play: number | null = null;
+  private shown: Pose | null = null;
+  private lastT = 0;
+  private lastNow = 0;
+  private changed = false;
+  private err = [0, 0, 0, 0];
+
+  /** a position with its sender's time, arrived at `arrival` (own clock); old or repeated ones are left out */
+  add(t: number, pose: Pose, arrival: number) {
+    const last = this.samples[this.samples.length - 1];
+    if (last && t <= last.t) return;
+    this.samples.push({ t, pose });
+    if (this.samples.length > 16) this.samples.shift();
+    this.offsets.push(arrival - t);
+    if (this.offsets.length > 40) this.offsets.shift();
+    this.changed = true;
+  }
+
+  /** the pose to show at `now` (own clock), or null before the first position */
+  at(now: number): Pose | null {
+    if (!this.offsets.length) return null;
+    const target = Math.min(...this.offsets);
+    const dt = this.play === null ? 0 : Math.max(0, now - this.lastNow);
+    this.play = this.play === null ? target : this.play + Math.max(-SLEW * dt, Math.min(SLEW * dt, target - this.play));
+    const t = now - this.play - DELAY;
+    const raw = poseAt(this.samples, t)!;
+    if (this.shown && this.changed) {
+      // what the curve says now about the moment shown last: the difference is the correction, and it fades
+      const was = poseAt(this.samples, this.lastT)!;
+      this.err = [this.shown[0] - was[0], this.shown[1] - was[1], this.shown[2] - was[2], wrap(this.shown[3] - was[3])];
+    }
+    this.changed = false;
+    const f = Math.exp(-dt / SETTLE);
+    this.err = this.err.map((e) => e * f);
+    const out: Pose = [raw[0] + this.err[0], raw[1] + this.err[1], raw[2] + this.err[2], raw[3] + this.err[3], raw[4], raw[5], raw[6]];
+    this.shown = out;
+    this.lastT = t;
+    this.lastNow = now;
+    return out;
+  }
+}
+
+/** the plane as three geometries: in plane space everything but the coloured parts and the propeller (with its own
+ *  colours), and the coloured parts (wings, tail, spinner) that take the colour of each player; the propeller in
+ *  its own space, with where it sits on the plane (propAt), so it can turn */
 function planeGeometries() {
-  const { plane } = makePlane();
+  const { plane, prop } = makePlane();
   plane.updateMatrixWorld(true);
-  const parts = { base: { pos: [] as number[], nor: [] as number[], col: [] as number[] }, accent: { pos: [] as number[], nor: [] as number[], col: [] as number[] } };
+  const propAt = prop.matrixWorld.clone();
+  const inProp = (o: Object3D) => {
+    for (let x: Object3D | null = o; x; x = x.parent) if (x === prop) return true;
+    return false;
+  };
+  const parts = { base: { pos: [] as number[], nor: [] as number[], col: [] as number[] }, accent: { pos: [] as number[], nor: [] as number[], col: [] as number[] }, prop: { pos: [] as number[], nor: [] as number[], col: [] as number[] } };
+  const local = new Matrix4();
   const c = new Color();
   plane.traverse((o) => {
     if (!(o instanceof Mesh)) return;
     const mat = o.material as MeshLambertMaterial;
     const accent = mat.color.getHexString() === 'e0644a';
+    const spins = inProp(o);
     const g = (o.geometry as BufferGeometry).toNonIndexed();
-    g.applyMatrix4(o.matrixWorld);
+    // the propeller's parts relative to the propeller, everything else in plane space
+    g.applyMatrix4(spins ? local.copy(propAt).invert().multiply(o.matrixWorld) : o.matrixWorld);
     g.computeVertexNormals();
     const p = g.getAttribute('position');
     const n = g.getAttribute('normal');
-    const to = accent ? parts.accent : parts.base;
+    const to = spins ? parts.prop : accent ? parts.accent : parts.base;
     c.copy(mat.color);
     for (let i = 0; i < p.count; i++) {
       to.pos.push(p.getX(i), p.getY(i), p.getZ(i));
@@ -91,17 +195,18 @@ function planeGeometries() {
     g.setAttribute('color', new Float32BufferAttribute(d.col, 3));
     return g;
   };
-  return { base: build(parts.base), accent: build(parts.accent) };
+  return { base: build(parts.base), accent: build(parts.accent), prop: build(parts.prop), propAt };
 }
 
 export type Multiplayer = ReturnType<typeof createMultiplayer>;
 
-export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url: string; onStatus: (s: MpStatus) => void; socket?: (url: string) => WebSocket }) {
+export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url: string; onStatus: (s: MpStatus) => void; socket?: (url: string) => WebSocket; reduced?: () => boolean }) {
   const cap = LIMITS.maxPlayers;
   const geo = planeGeometries();
   const base = new InstancedMesh(geo.base, new MeshLambertMaterial({ vertexColors: true, flatShading: true }), cap);
   const accent = new InstancedMesh(geo.accent, new MeshLambertMaterial({ color: '#ffffff', flatShading: true }), cap);
-  for (const m of [base, accent]) {
+  const props = new InstancedMesh(geo.prop, new MeshLambertMaterial({ vertexColors: true, flatShading: true }), cap);
+  for (const m of [base, accent, props]) {
     m.count = 0;
     // the instances are spread over the whole map: the bounding sphere of the plane alone would cull them
     m.frustumCulled = false;
@@ -118,8 +223,9 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
   let tries = 0;
   let retryTimer = 0;
   let sendTimer = 0;
-  let skew: number | null = null;
   let latest: Pose | null = null;
+  /** when the latest own position was taken (own clock, ms): sent with it */
+  let latestAt = 0;
   const remotes = new Map<number, Remote>();
 
   const status = () => opts.onStatus({ state, name: myName, others: remotes.size });
@@ -139,7 +245,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     tag.append(dot, name);
     tag.hidden = true;
     opts.layer.append(tag);
-    remotes.set(id, { id, name, color: colorOf(id), samples: [], tag, seen: performance.now() });
+    remotes.set(id, { id, name, color: colorOf(id), track: new Track(), tag, seen: performance.now() });
   }
   function removeRemote(id: number) {
     const r = remotes.get(id);
@@ -165,15 +271,12 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
       removeRemote(m.id);
       status();
     } else if (m.t === 's') {
-      // the server clock against the own one, smoothed
-      const s = performance.now() - m.ms;
-      skew = skew === null ? s : skew + (s - skew) * 0.1;
-      for (const [id, ...pose] of m.p) {
+      const now = performance.now();
+      for (const [id, t, ...pose] of m.p) {
         const r = remotes.get(id);
         if (!r) continue;
-        r.samples.push({ t: m.ms, pose: pose as Pose });
-        if (r.samples.length > 12) r.samples.shift();
-        r.seen = performance.now();
+        r.track.add(t, pose as Pose, now);
+        r.seen = now;
       }
     } else if (m.t === 'full') set('full');
   }
@@ -212,10 +315,10 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     choice = c;
     myName = composeName(c);
     tries = 0;
-    base.visible = accent.visible = true;
+    base.visible = accent.visible = props.visible = true;
     // the own position, a few times a second, while connected
     sendTimer = window.setInterval(() => {
-      if (ws && ws.readyState === WebSocket.OPEN && me !== null && latest) ws.send(encodePose(latest));
+      if (ws && ws.readyState === WebSocket.OPEN && me !== null && latest) ws.send(encodeMove(latest, latestAt));
     }, 1000 / LIMITS.sendHz);
     connect();
   }
@@ -228,15 +331,16 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     ws = null;
     sock?.close(1000);
     me = null;
-    skew = null;
     clearRemotes();
-    base.count = accent.count = 0;
-    base.visible = accent.visible = false;
+    base.count = accent.count = props.count = 0;
+    base.visible = accent.visible = props.visible = false;
     myName = null;
     set('off');
   }
 
   const m4 = new Matrix4();
+  const m5 = new Matrix4();
+  const spin = new Matrix4();
   const q = new Quaternion();
   const e = new Euler();
   const pos = new Vector3();
@@ -246,12 +350,12 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     if (!choice) return;
     // what goes out: only when it passes the server's own check (else the server would end the connection)
     latest = parsePose([flight.x, flight.y, flight.z, flight.heading, flight.pitch, flight.bank, flight.speed]);
-    if (skew === null) return;
-    const now = performance.now();
-    const t = now - skew - DELAY;
+    latestAt = performance.now();
+    const now = latestAt;
+    const reduced = opts.reduced?.() ?? false;
     let i = 0;
     for (const r of remotes.values()) {
-      const p = now - r.seen < 3000 ? poseAt(r.samples, t) : null;
+      const p = now - r.seen < 3000 ? r.track.at(now) : null;
       if (!p || i >= cap) {
         r.tag.hidden = true;
         continue;
@@ -263,6 +367,9 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
       m4.compose(pos, q, size.setScalar(Math.min(6, Math.max(1, d / 120))));
       base.setMatrixAt(i, m4);
       accent.setMatrixAt(i, m4);
+      // the propeller turns like the own one (not with reduced motion), each at its own angle
+      spin.makeRotationZ(reduced ? r.id : ((now / 1000) * 40 + r.id) % (Math.PI * 2));
+      props.setMatrixAt(i, m5.copy(m4).multiply(geo.propAt).multiply(spin));
       accent.setColorAt(i, r.color);
       i++;
       // the name tag, above the plane, fading with distance like the marks
@@ -276,8 +383,8 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
         r.tag.style.opacity = a.toFixed(2);
       }
     }
-    base.count = accent.count = i;
-    base.instanceMatrix.needsUpdate = accent.instanceMatrix.needsUpdate = true;
+    base.count = accent.count = props.count = i;
+    base.instanceMatrix.needsUpdate = accent.instanceMatrix.needsUpdate = props.instanceMatrix.needsUpdate = true;
     if (accent.instanceColor) accent.instanceColor.needsUpdate = true;
   }
 

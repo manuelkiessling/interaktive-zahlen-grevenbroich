@@ -450,7 +450,7 @@ describe('Haushalt im Überblick (Installation)', async () => {
 
 describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
   const { Scene } = await import('three');
-  const { createMultiplayer, poseAt, PLAYER_COLORS } = await import('../src/flug/multiplayer');
+  const { createMultiplayer, poseAt, Track, DELAY, PLAYER_COLORS } = await import('../src/flug/multiplayer');
   const { AREA, LIMITS, SERVER_URL, parsePose } = await import('../server/src/protocol.ts');
   const { composeName } = await import('../server/src/names.ts');
   const { CATEGORIES, MONEY } = await import('../src/flug/landmarks');
@@ -522,9 +522,110 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     const mid = poseAt([{ t: 0, pose: [0, 100, 0, 6.2, 0, 0, 30] }, { t: 100, pose: [10, 120, -20, 0.1, 0.2, 0, 40] }], 50)!;
     expect(mid).toEqual([5, 110, -10, expect.any(Number), 0.1, 0, 35]);
     expect(mid[3]).toBeCloseTo(6.2 + (0.1 + Math.PI * 2 - 6.2) / 2, 6);
-    expect(poseAt([{ t: 0, pose: [0, 100, 0, 0, 0, 0, 30] }], 500)).toEqual([0, 100, 0, 0, 0, 0, 30]);
+    // after the last position straight on for half a second (heading 0 is north, −z), then it stays
+    expect(poseAt([{ t: 0, pose: [0, 100, 0, 0, 0, 0, 30] }], 200)).toEqual([0, 100, -6, 0, 0, 0, 30]);
+    expect(poseAt([{ t: 0, pose: [0, 100, 0, 0, 0, 0, 30] }], 5000)).toEqual([0, 100, -15, 0, 0, 0, 30]);
     mp.disable();
     expect(layer.querySelectorAll('.mp-tag')).toHaveLength(0);
+  });
+
+  /**
+   * The whole way of a position, as on the internet: one plane flies a wide curve at 130 km/h with 60 frames a
+   * second, sends its position 8 times a second (the browser's timer a bit irregular), the network takes 20 to
+   * 70 ms each way, the server passes on what is new 10 times a second. The other page draws 60 frames a second;
+   * measured is the speed of the plane from frame to frame. Before, positions carried the server's time: the plane
+   * stood still for a tenth of a second now and then and caught up twice as fast (the jolt reported).
+   */
+  function simulate(draw: (arrivals: { t: number; at: number; server: number; pose: number[] }[], now: number) => number[] | null) {
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const speed = 36;
+    const radius = 600;
+    const truth = (ms: number) => {
+      const a = ((ms / 1000) * speed) / radius;
+      // heading: 0 north (−z), clockwise; on a circle round the origin, flying clockwise
+      return [Math.sin(a) * radius, 200, -Math.cos(a) * radius, (a + Math.PI / 2) % (Math.PI * 2), 0, 0.3, speed];
+    };
+    const r1 = (v: number) => Math.round(v * 10) / 10;
+    const r3 = (v: number) => Math.round(v * 1000) / 1000;
+    // sending: the position of the last frame, with the time of that frame
+    const atServer: { t: number; pose: number[]; at: number }[] = [];
+    for (let send = 0; send < 12000; send += 125 + (rnd() - 0.5) * 16) {
+      const frame = Math.floor(send / (1000 / 60)) * (1000 / 60);
+      const p = truth(frame);
+      atServer.push({ t: Math.round(frame), pose: [r1(p[0]), r1(p[1]), r1(p[2]), r3(p[3]), r3(p[4]), r3(p[5]), r1(p[6])], at: send + 20 + rnd() * 50 });
+    }
+    // the server, 10 times a second: what came in since the last tick, then the way to the other page
+    const arrivals: { t: number; at: number; server: number; pose: number[] }[] = [];
+    let sent = -1;
+    for (let tick = 0; tick < 12500; tick += 100) {
+      const fresh = atServer.filter((m) => m.at <= tick && m.t > sent).sort((a, b) => a.t - b.t).at(-1);
+      if (!fresh) continue;
+      sent = fresh.t;
+      arrivals.push({ t: fresh.t, at: tick + 20 + rnd() * 50, server: tick, pose: fresh.pose });
+    }
+    arrivals.sort((a, b) => a.at - b.at);
+    const speeds: number[] = [];
+    let last: number[] | null = null;
+    for (let now = 2000; now < 12000; now += 1000 / 60) {
+      const p = draw(arrivals.filter((a) => a.at <= now), now);
+      if (p && last) speeds.push(Math.hypot(p[0] - last[0], p[2] - last[2]) / (1000 / 60 / 1000));
+      last = p;
+    }
+    return { speeds, speed };
+  }
+
+  it('die anderen fliegen gleichmäßig, auch bei schwankendem Netz (kein Ruckeln vor und zurück)', () => {
+    // now: positions on the sender's clock, a curve between them, a slow clock
+    const track = new Track();
+    let given = 0;
+    const smooth = simulate((arrived, now) => {
+      for (; given < arrived.length; given++) track.add(arrived[given].t, arrived[given].pose as never, arrived[given].at);
+      return track.at(now);
+    });
+    const worst = Math.max(...smooth.speeds.slice(30).map((v) => Math.abs(v / smooth.speed - 1)));
+    expect(worst).toBeLessThan(0.08);
+
+    // before: positions on the server's clock, straight lines between them
+    let skew: number | null = null;
+    const samples: { t: number; pose: never }[] = [];
+    let seen = 0;
+    const before = simulate((arrived, now) => {
+      for (; seen < arrived.length; seen++) {
+        const a = arrived[seen];
+        skew = skew === null ? a.at - a.server : skew + (a.at - a.server - skew) * 0.1;
+        samples.push({ t: a.server, pose: a.pose as never });
+      }
+      if (skew === null) return null;
+      const t = now - skew - 150;
+      if (t > samples[samples.length - 1].t) return samples[samples.length - 1].pose;
+      for (let i = 1; i < samples.length; i++)
+        if (t <= samples[i].t) {
+          const a = samples[i - 1], b = samples[i], k = (t - a.t) / (b.t - a.t);
+          return [0, 1, 2].map((j) => (a.pose as number[])[j] + ((b.pose as number[])[j] - (a.pose as number[])[j]) * k);
+        }
+      return samples[0].pose;
+    });
+    const jolt = Math.max(...before.speeds.slice(30).map((v) => Math.abs(v / before.speed - 1)));
+    expect(jolt).toBeGreaterThan(0.5);
+    expect(DELAY).toBeLessThanOrEqual(300);
+  });
+
+  it('kommt eine Position zu spät, fliegt das Flugzeug kurz weiter und gleitet dann ohne Sprung zurück', () => {
+    const track = new Track();
+    const pose = (z: number): never => [0, 200, z, 0, 0, 0, 36] as never;
+    // 125 ms apart, arriving 40 ms later; then a gap of 600 ms, then one far off the straight line
+    for (let i = 0; i <= 8; i++) track.add(i * 125, pose(-4.5 * i), i * 125 + 40);
+    const steps: number[] = [];
+    let last = track.at(1000)!;
+    for (let now = 1000; now < 2600; now += 1000 / 60) {
+      if (Math.abs(now - 1700) < 9) track.add(1500, [8, 200, -54, 0, 0, 0, 36] as never, 1700);
+      const p = track.at(now)!;
+      steps.push(Math.hypot(p[0] - last[0], p[2] - last[2]));
+      last = p;
+    }
+    // never more than a usual frame's way plus a little, even when the late position pulls it 8 m sideways
+    expect(Math.max(...steps)).toBeLessThan(36 / 60 + 0.5);
   });
 
   it('das ganze Fluggebiet liegt innerhalb der Grenzen, die der Server prüft', () => {

@@ -38,6 +38,9 @@ const until = async (f: () => boolean, ms = 2000) => {
 };
 const hello = (c: Client, n: unknown = [0, -1, 0]) => c.ws.send(JSON.stringify({ t: 'h', n }));
 const pose = [100, 190, -300, 0.5, 0, 0.1, 35];
+/** the position with the sender's clock, as the browser sends it */
+let clock = 1000;
+const move = () => JSON.stringify([...pose, (clock += 125)]);
 
 describe('Mitfliegen-Server', () => {
   it('begrüßt mit dem selbst zusammengesetzten Namen, zwei sehen sich gegenseitig', async () => {
@@ -54,11 +57,21 @@ describe('Mitfliegen-Server', () => {
     expect(wb.players).toEqual([[a.got[0].id, 'Flinker Kapellener Kranich']]);
     await until(() => a.got.some((m) => m.t === 'j'));
     expect(a.got.find((m) => m.t === 'j')).toEqual({ t: 'j', id: wb.id, name: 'Ruhige Möwe' });
-    a.ws.send(JSON.stringify(pose));
+    a.ws.send(move());
     await until(() => b.got.some((m) => m.t === 's' && m.p.length === 1));
     const snap = b.got.find((m) => m.t === 's' && m.p.length === 1);
     expect(snap.n).toBe(2);
-    expect(snap.p[0]).toEqual([a.got[0].id, ...pose]);
+    expect(snap.p[0]).toEqual([a.got[0].id, clock, ...pose]);
+    // a position goes out once: the next snapshots leave it out until there is a new one, and the same moment
+    // again (a page in the background) is no new one
+    const sent = () => b.got.filter((m) => m.t === 's').length;
+    const before = sent();
+    a.ws.send(JSON.stringify([...pose, clock]));
+    await wait(350);
+    expect(sent()).toBe(before);
+    a.ws.send(move());
+    await until(() => sent() === before + 1);
+    expect(b.got.filter((m) => m.t === 's').at(-1).p[0][1]).toBe(clock);
     expect(s.count()).toBe(2);
     a.ws.close();
     await until(() => b.got.some((m) => m.t === 'l'));
@@ -96,7 +109,7 @@ describe('Mitfliegen-Server', () => {
 
   it('unplausible Positionen trennen die Verbindung', async () => {
     const { port } = await start();
-    for (const bad of [[1e6, 190, 0, 0, 0, 0, 35], [0, 190, 0, 0, 0, 0, 900], [0, -500, 0, 0, 0, 0, 35], [0, 190, 0, 0, 3, 0, 35], [0, 190, 0, 0, 0, 0], [0, 190, 0, 0, 0, 0, '35'], { x: 1 }]) {
+    for (const bad of [[1e6, 190, 0, 0, 0, 0, 35, 1], [0, 190, 0, 0, 0, 0, 900, 1], [0, -500, 0, 0, 0, 0, 35, 1], [0, 190, 0, 0, 3, 0, 35, 1], [0, 190, 0, 0, 0, 0, 1], [0, 190, 0, 0, 0, 0, '35', 1], [...pose], [...pose, -1], [...pose, 1.5], [...pose, 2e12], [...pose, '9'], { x: 1 }]) {
       const c = await connect(port);
       hello(c);
       c.ws.send(JSON.stringify(bad));
@@ -109,7 +122,7 @@ describe('Mitfliegen-Server', () => {
     const { port } = await start();
     const flood = await connect(port);
     hello(flood);
-    for (let i = 0; i < 60; i++) flood.ws.send(JSON.stringify(pose));
+    for (let i = 0; i < 60; i++) flood.ws.send(move());
     expect((await flood.closed).code).toBe(1008);
     const big = await connect(port);
     big.ws.send(JSON.stringify({ t: 'h', n: [0, 0, 0], pad: 'x'.repeat(LIMITS.maxMessage) }));
@@ -118,7 +131,7 @@ describe('Mitfliegen-Server', () => {
     const ok = await connect(port);
     hello(ok);
     for (let i = 0; i < 20; i++) {
-      ok.ws.send(JSON.stringify(pose));
+      ok.ws.send(move());
       await wait(1000 / LIMITS.sendHz);
     }
     expect(ok.ws.readyState).toBe(WebSocket.OPEN);

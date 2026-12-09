@@ -442,7 +442,7 @@ async function start() {
   const inst = createInstallation(INSTALLATION, OVERVIEW_AT, { x: START.x, z: START.z }, Math.min(coarse ? 2 : 4, renderer.capabilities.getMaxAnisotropy()));
   scene.add(inst.group);
   // the others in the sky, when chosen (the choice may come before the town is ready)
-  const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus });
+  const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus, reduced });
   mp = others;
   if (together) others.enable(together);
   const overview = LANDMARKS.find((l) => l.id === 'ueberblick')!;

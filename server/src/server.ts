@@ -9,7 +9,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { composeName } from './names.ts';
-import { LIMITS, parsePose, type Pose, type ServerMessage } from './protocol.ts';
+import { LIMITS, parseMove, type Pose, type ServerMessage } from './protocol.ts';
 
 export const PRODUCTION_ORIGINS = ['https://manuel.kiessling.net', 'https://manuelkiessling.github.io'];
 
@@ -23,14 +23,14 @@ export type Options = {
   limits?: Partial<typeof LIMITS>;
 };
 
-type Player = { ws: WebSocket; id: number; address: string; name: string | null; pose: Pose | null; seen: number; tokens: number; last: number };
+/** pose and clock: the last position and the sender's time of it; fresh: not yet sent out in a snapshot */
+type Player = { ws: WebSocket; id: number; address: string; name: string | null; pose: Pose | null; clock: number; fresh: boolean; seen: number; tokens: number; last: number };
 
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
 export function createFlightServer(opts: Options = {}) {
   const limits = { ...LIMITS, ...opts.limits };
   const origins = new Set(opts.origins ?? PRODUCTION_ORIGINS);
-  const started = Date.now();
   const players = new Map<WebSocket, Player>();
   const perAddress = new Map<string, number>();
   let nextId = 1;
@@ -78,7 +78,7 @@ export function createFlightServer(opts: Options = {}) {
 
   function welcome(ws: WebSocket, address: string) {
     const now = Date.now();
-    const p: Player = { ws, id: 0, address, name: null, pose: null, seen: now, tokens: limits.burst, last: now };
+    const p: Player = { ws, id: 0, address, name: null, pose: null, clock: -1, fresh: false, seen: now, tokens: limits.burst, last: now };
     players.set(ws, p);
     const bye = (why: string) => ws.close(1008, why);
     ws.on('message', (data, isBinary) => {
@@ -110,9 +110,13 @@ export function createFlightServer(opts: Options = {}) {
         broadcast({ t: 'j', id: p.id, name }, ws);
         return;
       }
-      const pose = parsePose(m);
-      if (!pose) return bye('keine gültige Position');
-      p.pose = pose;
+      const move = parseMove(m);
+      if (!move) return bye('keine gültige Position');
+      // the same moment again (a page in the background sends its last position on): nothing new to pass on
+      if (move.t <= p.clock) return;
+      p.pose = move.pose;
+      p.clock = move.t;
+      p.fresh = true;
     });
     ws.on('close', () => {
       players.delete(ws);
@@ -124,14 +128,18 @@ export function createFlightServer(opts: Options = {}) {
     ws.on('error', () => ws.terminate());
   }
 
-  // snapshots for everybody, and away with whoever has been silent too long
+  // snapshots for everybody, with the positions that are new since the last one (each with its sender's clock,
+  // so the pages move the others along that clock and not along this rhythm), and away with whoever has been
+  // silent too long
   const tick = setInterval(() => {
     const now = Date.now();
     for (const p of players.values()) if (now - p.seen > limits.idle * 1000) p.ws.terminate();
     const list = named();
     if (!list.length) return;
-    const flying = list.filter((p) => p.pose).map((p) => [p.id, ...p.pose!] as [number, ...Pose]);
-    broadcast({ t: 's', ms: now - started, n: list.length, p: flying });
+    const fresh = list.filter((p) => p.fresh && p.pose);
+    if (!fresh.length) return;
+    for (const p of fresh) p.fresh = false;
+    broadcast({ t: 's', n: list.length, p: fresh.map((p) => [p.id, p.clock, ...p.pose!] as [number, number, ...Pose]) });
   }, 1000 / limits.snapshotHz);
 
   return {

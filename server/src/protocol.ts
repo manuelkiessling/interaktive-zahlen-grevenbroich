@@ -4,11 +4,14 @@
  *
  * Browser → server
  *   {"t":"h","n":[a,p,n]}           hello, once, first: the three list numbers of the name (names.ts)
- *   [x,y,z,heading,pitch,bank,speed] the own position, about 8 times a second (metres, radians, m/s)
+ *   [x,y,z,heading,pitch,bank,speed,t] the own position, about 8 times a second (metres, radians, m/s), and t,
+ *                                    the browser's own clock (ms) when it was taken: the others move along
+ *                                    that clock, so that neither the server's rhythm nor the network shakes them
  * Server → browser
  *   {"t":"w","id":7,"name":"…","players":[[id,"name"],…]}   welcome, with everybody already there
  *   {"t":"j","id":8,"name":"…"} / {"t":"l","id":8}           somebody joins / leaves
- *   {"t":"s","ms":12345,"n":3,"p":[[id,x,y,z,h,p,b,s],…]}     snapshot, 10 times a second (ms: server clock)
+ *   {"t":"s","n":3,"p":[[id,t,x,y,z,h,p,b,s],…]}             snapshot, 10 times a second, with the positions
+ *                                                              that are new since the last one (t: sender's clock)
  *   {"t":"full"}                                               no room (then the server closes)
  * Anything else, too large, too often or implausible ends the connection (code 1008).
  */
@@ -51,14 +54,26 @@ export function parsePose(v: unknown): Pose | null {
   return [r1(x), r1(y), r1(z), r3(((h % TAU) + TAU) % TAU), r3(p), r3(b), r1(s)];
 }
 
-/** the own position as the browser sends it */
-export const encodePose = (p: Pose) => JSON.stringify([r1(p[0]), r1(p[1]), r1(p[2]), r3(p[3]), r3(p[4]), r3(p[5]), r1(p[6])]);
+/** the latest a sender's clock may say (ms; about 31 years, far beyond any page that stays open) */
+export const MAX_CLOCK = 1e12;
+
+/** a position with the sender's clock from the browser, checked and rounded, or null when it is implausible */
+export function parseMove(v: unknown): { t: number; pose: Pose } | null {
+  if (!Array.isArray(v) || v.length !== 8) return null;
+  const t = v[7];
+  if (typeof t !== 'number' || !Number.isInteger(t) || t < 0 || t > MAX_CLOCK) return null;
+  const pose = parsePose(v.slice(0, 7));
+  return pose && { t, pose };
+}
+
+/** the own position as the browser sends it, with the time it was taken (the browser's own clock, ms) */
+export const encodeMove = (p: Pose, t: number) => JSON.stringify([r1(p[0]), r1(p[1]), r1(p[2]), r3(p[3]), r3(p[4]), r3(p[5]), r1(p[6]), Math.round(t)]);
 
 export type ServerMessage =
   | { t: 'w'; id: number; name: string; players: [number, string][] }
   | { t: 'j'; id: number; name: string }
   | { t: 'l'; id: number }
-  | { t: 's'; ms: number; n: number; p: [number, ...Pose][] }
+  | { t: 's'; n: number; p: [id: number, t: number, ...pose: Pose][] }
   | { t: 'full' };
 
 /** the production address of the server (the only one the page's Content-Security-Policy allows) */
