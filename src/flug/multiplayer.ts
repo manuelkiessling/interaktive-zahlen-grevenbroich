@@ -5,7 +5,7 @@
  * and the own position about 8 times a second; nothing is stored, on either side.
  *
  * The others: the same plane in a colour of their own (a fixed palette, not the colours of the data), drawn larger
- * with distance so they stay visible (up to 6 times), with a small name tag that fades with
+ * with distance so they stay visible (drawScale), with a small name tag that fades with
  * distance like the marks of the beams. All other planes together are three draw calls (instanced). No collisions.
  * When the connection breaks, a quiet note and new tries with growing pauses, only while it is switched on.
  *
@@ -40,6 +40,14 @@ export const BACKOFF = [1, 2, 4, 8, 15, 30];
 export type MpState = 'off' | 'connecting' | 'on' | 'retry' | 'full';
 /** others: people flying along; bots: round flights of the server (they fly while few people do) */
 export type MpStatus = { state: MpState; name: string | null; others: number; bots: number };
+/**
+ * How much larger another plane is drawn at distance d (m), so that far off it is still a plane and not a dot: life
+ * size up to 150 m, then with the square root of the distance, at most 4 times (from 2.4 km). On screen it
+ * therefore still grows all the way as it comes closer, only less than in life (growing in step with the distance
+ * kept it the same size on screen while everything around grew, and it seemed to shrink as it came closer).
+ */
+export const drawScale = (d: number) => Math.min(4, Math.max(1, Math.sqrt(d / 150)));
+
 export type Sample = { t: number; pose: Pose };
 type Remote = { id: number; name: string; bot: boolean; color: Color; track: Track; tag: HTMLElement; seen: number };
 
@@ -369,9 +377,8 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
       }
       pos.set(p[0], p[1], p[2]);
       q.setFromEuler(e.set(p[4], -p[3], -p[5], 'YXZ'));
-      // larger with distance (up to 6 times), so a plane a few hundred metres off is still a plane, not a dot
       const d = camera.position.distanceTo(pos);
-      m4.compose(pos, q, size.setScalar(Math.min(6, Math.max(1, d / 120))));
+      m4.compose(pos, q, size.setScalar(drawScale(d)));
       base.setMatrixAt(i, m4);
       accent.setMatrixAt(i, m4);
       // the propeller turns like the own one (not with reduced motion), each at its own angle

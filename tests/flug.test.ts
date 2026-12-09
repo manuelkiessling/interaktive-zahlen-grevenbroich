@@ -477,7 +477,7 @@ describe('Haushalt im Überblick (Installation)', async () => {
 
 describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
   const { Scene } = await import('three');
-  const { createMultiplayer, poseAt, Track, DELAY, PLAYER_COLORS } = await import('../src/flug/multiplayer');
+  const { createMultiplayer, poseAt, Track, DELAY, PLAYER_COLORS, drawScale } = await import('../src/flug/multiplayer');
   const { AREA, LIMITS, SERVER_URL, parsePose } = await import('../server/src/protocol.ts');
   const { composeName } = await import('../server/src/names.ts');
   const { CATEGORIES, MONEY } = await import('../src/flug/landmarks');
@@ -607,6 +607,18 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     }
     return { speeds, speed };
   }
+
+  it('ein anderes Flugzeug wird auf dem Bildschirm immer größer, je näher es kommt', () => {
+    // on screen: drawn size over distance; it must grow at every step closer, from 5 km to 10 m
+    let before = 0;
+    for (let d = 5000; d >= 10; d -= 10) {
+      const onScreen = drawScale(d) / d;
+      expect(onScreen).toBeGreaterThan(before);
+      before = onScreen;
+    }
+    expect(drawScale(50)).toBe(1);
+    expect(drawScale(1e5)).toBe(4);
+  });
 
   it('die anderen fliegen gleichmäßig, auch bei schwankendem Netz (kein Ruckeln vor und zurück)', () => {
     // now: positions on the sender's clock, a curve between them, a slow clock
