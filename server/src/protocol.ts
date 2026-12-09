@@ -3,7 +3,8 @@
  * dependencies, no TypeScript-only syntax (used as it is by Node and by the browser).
  *
  * Browser → server
- *   {"t":"h","n":[a,p,n]}           hello, once, first: the three list numbers of the name (names.ts)
+ *   {"t":"h","n":[a,p,n]}           hello, once, first: the three list numbers of the name (names.ts);
+ *                                    with "r":1 also the real air traffic (traffic.ts)
  *   [x,y,z,heading,pitch,bank,speed,t] the own position, about 8 times a second (metres, radians, m/s), and t,
  *                                    the browser's own clock (ms) when it was taken: the others move along
  *                                    that clock, so that neither the server's rhythm nor the network shakes them
@@ -13,9 +14,15 @@
  *   {"t":"j","id":8,"name":"…"} / {"t":"l","id":8}           somebody joins / leaves ("bot":true: a round flight)
  *   {"t":"s","n":3,"p":[[id,t,x,y,z,h,p,b,s],…]}             snapshot, 10 times a second, with the positions
  *                                                              that are new since the last one (t: sender's clock)
+ *   {"t":"r","s":0,"a":800,"p":[[id,lat,lon,alt,track,speed,climb,turn,kind,"EWG9AB"],…]}
+ *                                                              real air traffic (only with "r":1), every 15 s and
+ *                                                              at the hello: a = age of the list (ms), s = state
+ *                                                              of the source (traffic.ts)
  *   {"t":"full"}                                               no room (then the server closes)
  * Anything else, too large, too often or implausible ends the connection (code 1008).
  */
+
+import type { Aircraft, TrafficState } from './traffic.ts';
 
 export const LIMITS = {
   /** people flying at the same time */
@@ -75,6 +82,7 @@ export type ServerMessage =
   | { t: 'j'; id: number; name: string; bot?: true }
   | { t: 'l'; id: number }
   | { t: 's'; n: number; p: [id: number, t: number, ...pose: Pose][] }
+  | { t: 'r'; s: TrafficState; a: number; p: Aircraft[] }
   | { t: 'full' };
 
 /** the production address of the server (the only one the page's Content-Security-Policy allows) */

@@ -274,6 +274,9 @@ button {
   z-index: 20;
   text-align: right;
 }
+.osm a[hidden] {
+  display: none;
+}
 .osm a {
   display: inline-block;
   margin-left: 0.25rem;
@@ -1125,6 +1128,13 @@ details.item summary {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
+}
+/* real air traffic: no dot (no person), quieter, the plane symbol of the kind is the text itself */
+.mp-tag.real {
+  font-weight: 500;
+  color: #2c3e46;
+  background: rgba(236, 242, 245, 0.82);
+  padding-left: 0.45rem;
 }
 /* a round flight of the server: lighter, a ring instead of a dot */
 .mp-tag.bot {

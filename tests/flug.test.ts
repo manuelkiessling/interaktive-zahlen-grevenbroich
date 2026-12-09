@@ -701,3 +701,63 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     expect(new Set(PLAYER_COLORS).size).toBe(PLAYER_COLORS.length);
   });
 });
+
+describe('echter Flugverkehr (traffic.ts)', async () => {
+  const { predict, applyList, shownAt } = await import('../src/flug/traffic');
+  type Real = import('../src/flug/traffic').Real;
+  const { drawScale } = await import('../src/flug/multiplayer');
+  const base = { x: 0, y: 1000, z: 0, track: 0, speed: 100, climb: 5, turn: 0 };
+
+  it('fliegt geradeaus nach Kurs und Tempo weiter, steigt mit der Steigrate, höchstens eine Minute lang', () => {
+    const [x, y, z] = predict(base, 10);
+    expect(x).toBeCloseTo(0, 6);
+    expect(z).toBeCloseTo(-1000, 6);
+    expect(y).toBeCloseTo(1050, 6);
+    expect(predict({ ...base, track: Math.PI / 2 }, 10)[0]).toBeCloseTo(1000, 6);
+    expect(predict(base, 600)[2]).toBeCloseTo(-6000, 6);
+    expect(predict({ ...base, climb: -50 }, 60)[1]).toBe(20);
+  });
+
+  it('folgt in der Kurve dem Kreis: nach einer halben Runde gegenüber, im Abstand des Durchmessers', () => {
+    const turn = 0.1;
+    const r = base.speed / turn;
+    // eine halbe Runde dauert π / 0,1 s ≈ 31 s: hier nur eine Viertelrunde (innerhalb der 30 s auf dem Bogen)
+    const [x, , z, h] = predict({ ...base, turn }, Math.PI / 2 / turn);
+    expect(x).toBeCloseTo(r, 3);
+    expect(z).toBeCloseTo(-r, 3);
+    expect(h).toBeCloseTo(Math.PI / 2, 6);
+    // jeder Punkt liegt auf dem Kreis um (r, 0)
+    for (const t of [3, 7, 12]) {
+      const p = predict({ ...base, turn }, t);
+      expect(Math.hypot(p[0] - r, p[2])).toBeCloseTo(r, 3);
+    }
+  });
+
+  it('eine neue Liste verschiebt das Flugzeug nicht sprunghaft, sondern lässt den Unterschied ausklingen', () => {
+    const known = new Map<number, Real>();
+    const [lat, lon] = [51.0892, 6.5899];
+    applyList(known, [[1, lat, lon, 1000, 0, 100, 0, 0, 1, 'EWG1AB']], 0, 0);
+    const before = shownAt(known.get(1)!, 15_000);
+    // die nächste Liste: 300 m weiter östlich als vorhergesagt
+    const east = 300 / (111_320 * Math.cos((lat * Math.PI) / 180));
+    const north = 1500 / 110_574;
+    applyList(known, [[1, lat + north, lon + east, 1000, 0, 100, 0, 0, 1, 'EWG1AB']], 0, 15_000);
+    const r = known.get(1)!;
+    const now = shownAt(r, 15_000);
+    expect(Math.hypot(now[0] - before[0], now[2] - before[2])).toBeLessThan(0.5);
+    // nach einigen Sekunden ist es auf der neuen Bahn
+    const later = shownAt(r, 15_000 + 8000);
+    expect(later[0]).toBeCloseTo(300, -1);
+    // wer nicht mehr in der Liste steht, verschwindet; neue kommen dazu
+    const { added, removed } = applyList(known, [[2, lat, lon, 500, 0, 50, 0, 0, 0, '']], 0, 30_000);
+    expect(removed.map((x) => x.id)).toEqual([1]);
+    expect(added.map((x) => x.id)).toEqual([2]);
+  });
+
+  it('weit entfernte große Flugzeuge bleiben einige Pixel groß, nahe in echter Größe', () => {
+    expect(drawScale(500, 900, 60, 34, 12, 60)).toBe(1);
+    const far = drawScale(20_000, 900, 60, 34, 12, 60);
+    const focal = 450 / Math.tan(Math.PI / 6);
+    expect((34 * far * focal) / 20_000).toBeCloseTo(12, 6);
+  });
+});

@@ -11,6 +11,7 @@ import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, 
 import { createInstallation } from './installation';
 import { createMultiplayer, type MpStatus, type Multiplayer } from './multiplayer';
 import { ALONE_ART, TOGETHER_ART } from './start-art';
+import { createTrafficView } from './traffic';
 import { ADJECTIVES, NOUNS, PLACES, composeName, inflect, randomChoice, type NameChoice } from '../../server/src/names.ts';
 import { SERVER_URL } from '../../server/src/protocol.ts';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
@@ -97,8 +98,14 @@ function onMpStatus(s: MpStatus) {
   const el = $('mp-status');
   const text =
     s.state === 'off' ? '' : s.state === 'connecting' ? 'Verbindung zu den anderen …' : s.state === 'retry' ? 'Verbindung unterbrochen, neuer Versuch …' : s.state === 'full' ? 'Der Himmel ist gerade voll, neuer Versuch in Kürze' : s.others ? `${int(s.others)} ${s.others === 1 ? 'fliegt' : 'fliegen'} mit` : 'Noch fliegt niemand mit';
-  if (el.textContent !== text) el.textContent = text;
-  el.hidden = !text;
+  // the real air traffic, once the first list came: how many aircraft, or why there are none
+  const real =
+    s.state !== 'on' || s.real == null ? '' : s.realState === 1 ? 'echte Flüge für heute ausgeschöpft' : s.realState === 2 && !s.real ? 'echte Flüge gerade nicht erreichbar' : `${int(s.real)} echte ${s.real === 1 ? 'Flug' : 'Flüge'} in der Nähe`;
+  const full = real ? `${text} · ${real}` : text;
+  if (el.textContent !== full) el.textContent = full;
+  el.hidden = !full;
+  // the source of the real flights, named as its licence asks, as long as they are shown
+  $('adsb-credit').hidden = s.state === 'off' || s.real == null;
   for (const f of mpListeners) f(s);
 }
 
@@ -139,7 +146,7 @@ function buildStart() {
   const withOthers = card(
     TOGETHER_ART,
     'Mit anderen fliegen',
-    'Sie sehen, wer gerade auch über Grevenbroich fliegt, jeweils mit Namensschild, und die anderen sehen Sie.',
+    'Sie sehen, wer gerade auch über Grevenbroich fliegt, jeweils mit Namensschild, und die anderen sehen Sie. Dazu kommt der echte Flugverkehr über der Gegend.',
     { 'aria-expanded': 'false', 'aria-controls': 'start-together' },
   );
   const dice = h('button', { type: 'button', class: 'btn' }, 'Anderer Name') as HTMLButtonElement;
@@ -313,7 +320,7 @@ function buildHelp(webgl: boolean) {
     mpText.textContent =
       s.state === 'off'
         ? 'Sie fliegen gerade allein: Niemand sieht Ihr Flugzeug, und die Seite baut keine Verbindung dafür auf.'
-        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Solange weniger als drei Menschen mitfliegen, drehen außerdem fünf Rundflüge der Seite ihre Runden über der Stadt; sie fliegen von selbst und heißen zum Beispiel „Kapellener Rundflug“.`;
+        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Solange weniger als drei Menschen mitfliegen, drehen außerdem fünf Rundflüge der Seite ihre Runden über der Stadt; sie fliegen von selbst und heißen zum Beispiel „Kapellener Rundflug“. Dazu kommt der echte Flugverkehr im Umkreis von etwa 28 km: Linienflüge mit ihrem Rufzeichen, Kleinflugzeuge und Hubschrauber ohne Namen, jeweils mit der Höhe über dem Boden. Die Positionen sind bis zu einigen Sekunden alt; dazwischen rechnet die Seite die Flüge weiter.`;
     mpBtn.textContent = s.state === 'off' ? 'Mit anderen fliegen …' : 'Gemeinsames Fliegen beenden';
   };
   mpListeners.push(mpRefresh);
@@ -369,7 +376,7 @@ function buildHelp(webgl: boolean) {
       h('p', null, 'Der Boden zeigt Luftbilder des Landes Nordrhein-Westfalen (Digitale Orthophotos). Solange sie laden oder wenn keine Verbindung besteht, zeigt er die Flächen aus OpenStreetMap in einfachen Farben.'),
       h('p', null, h('a', { href: OSM_SRC.url }, '© OpenStreetMap-Mitwirkende, Open Database License (ODbL)')),
       h('p', null, h('a', { href: LUFTBILD.license }, 'Luftbild: Geobasis NRW (DOP), Datenlizenz Deutschland – Zero – Version 2.0')),
-      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net. Nur wenn Sie mit anderen fliegen, tauscht sie außerdem Name und Flugdaten mit grevenbroich-flug.manuel.kiessling.net aus.'),
+      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net. Nur wenn Sie mit anderen fliegen, tauscht sie außerdem Name und Flugdaten mit grevenbroich-flug.manuel.kiessling.net aus. Den echten Flugverkehr holt dieser Server bei adsb.lol, einer offenen Sammlung von ADS-B-Daten (Lizenz ODbL); Ihr Browser verbindet sich dafür nicht mit adsb.lol.'),
       !webgl && h('p', { class: 'draft' }, 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Die Liste „Orte“ enthält alle Zahlen.'),
       h('p', null, h('a', { href: '../' }, 'Zur Startseite „Grevenbroich in Zahlen“')),
       h('p', null, h('a', { href: '../impressum/' }, 'Impressum und Datenschutz')),
@@ -473,7 +480,9 @@ async function start() {
   const inst = createInstallation(INSTALLATION, OVERVIEW_AT, { x: START.x, z: START.z }, Math.min(coarse ? 2 : 4, renderer.capabilities.getMaxAnisotropy()));
   scene.add(inst.group);
   // the others in the sky, when chosen (the choice may come before the town is ready)
-  const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus, reduced });
+  // with them the real air traffic, which the server fetches for the pages flying together (traffic.ts)
+  const traffic = createTrafficView({ scene, layer });
+  const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus, reduced, traffic });
   mp = others;
   if (together) others.enable(together);
   const overview = LANDMARKS.find((l) => l.id === 'ueberblick')!;
@@ -737,7 +746,7 @@ async function start() {
   }
   requestAnimationFrame(frame);
   // for the screenshot script and debugging
-  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats };
+  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats, traffic: traffic.where };
 }
 
 start();

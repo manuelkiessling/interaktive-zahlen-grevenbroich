@@ -227,4 +227,42 @@ describe('Mitfliegen-Server', () => {
     expect(await r.json()).toEqual({ ok: true, players: 1, bots: 0 });
     expect((await fetch(`http://127.0.0.1:${port}/`)).status).toBe(404);
   });
+
+  it('echter Flugverkehr: nur für Seiten, die ihn im Hallo wollen, und nur solange eine da ist', async () => {
+    let asked = 0;
+    const fake = (async () => {
+      asked++;
+      return new Response(JSON.stringify({ ac: [{ hex: 'abc', lat: 51.1, lon: 6.6, alt_baro: 9000, gs: 200, track: 10, category: 'A3', flight: 'EWG1AB', r: 'D-AAAA' }] }));
+    }) as typeof fetch;
+    const { s, port } = await start({ traffic: { fetch: fake, interval: 200, budget: 100 } });
+    const plain = await connect(port);
+    hello(plain);
+    await until(() => plain.got.some((m) => m.t === 'w'));
+    await wait(300);
+    expect(asked).toBe(0);
+    const c = await connect(port);
+    c.ws.send(JSON.stringify({ t: 'h', n: [0, -1, 0], r: 1 }));
+    await until(() => c.got.some((m) => m.t === 'r'));
+    const r = c.got.find((m) => m.t === 'r');
+    expect(r.s).toBe(0);
+    expect(r.p).toEqual([[1, 51.1, 6.6, Math.round(9000 * 0.3048 - 55), expect.any(Number), expect.any(Number), 0, 0, 1, 'EWG1AB']]);
+    expect(JSON.stringify(c.got)).not.toContain('D-AAAA');
+    await wait(500);
+    expect(plain.got.some((m) => m.t === 'r')).toBe(false);
+    expect(s.traffic()?.on).toBe(true);
+    c.ws.close();
+    await until(() => s.traffic()?.on === false);
+    const n = asked;
+    await wait(500);
+    expect(asked).toBe(n);
+  });
+
+  it('ein Hallo mit anderem Zusatz als "r":1 trennt die Verbindung', async () => {
+    const { port } = await start({ traffic: { fetch: (async () => new Response('{}')) as typeof fetch } });
+    for (const extra of [{ r: 2 }, { x: 1 }, { r: '1' }]) {
+      const c = await connect(port);
+      c.ws.send(JSON.stringify({ t: 'h', n: [0, -1, 0], ...extra }));
+      expect((await c.closed).code).toBe(1008);
+    }
+  });
 });

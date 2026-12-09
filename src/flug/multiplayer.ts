@@ -21,6 +21,8 @@ import { makePlane } from './plane';
 import { MARK, markAlpha } from './marks';
 import { composeName, type NameChoice } from '../../server/src/names.ts';
 import { LIMITS, encodeMove, parsePose, type Pose, type ServerMessage } from '../../server/src/protocol.ts';
+import type { TrafficState } from '../../server/src/traffic.ts';
+import type { TrafficView } from './traffic';
 
 /** colours of the other planes (wings and tail): distinct from each other and from the colours of the data
  *  (palette checked with the dataviz validator) */
@@ -38,8 +40,9 @@ export const SLEW = 0.05;
 export const BACKOFF = [1, 2, 4, 8, 15, 30];
 
 export type MpState = 'off' | 'connecting' | 'on' | 'retry' | 'full';
-/** others: people flying along; bots: round flights of the server (they fly while few people do) */
-export type MpStatus = { state: MpState; name: string | null; others: number; bots: number };
+/** others: people flying along; bots: round flights of the server (they fly while few people do); real: aircraft
+ *  of the real air traffic (null: not shown) and the state of their source */
+export type MpStatus = { state: MpState; name: string | null; others: number; bots: number; real?: number | null; realState?: TrafficState };
 /** the wing span of the plane (m, plane.ts: 12 m wing, scaled 1.25) and the fewest pixels it may span on screen */
 export const SPAN = 15;
 export const MIN_PX = 16;
@@ -49,10 +52,10 @@ export const MIN_PX = 16;
  * pixels on a screen h pixels high (vertical field of view fov, degrees); from there it keeps that size on screen
  * and does not shrink to a few pixels. At most 8 times (then far beyond the town).
  */
-export function drawScale(d: number, h: number, fov: number) {
+export function drawScale(d: number, h: number, fov: number, span = SPAN, minPx = MIN_PX, max = 8) {
   const focal = h / 2 / Math.tan(((fov / 2) * Math.PI) / 180);
-  const lifeSizeUpTo = (SPAN * focal) / MIN_PX;
-  return Math.min(8, Math.max(1, d / lifeSizeUpTo));
+  const lifeSizeUpTo = (span * focal) / minPx;
+  return Math.min(max, Math.max(1, d / lifeSizeUpTo));
 }
 
 export type Sample = { t: number; pose: Pose };
@@ -167,7 +170,7 @@ export class Track {
 /** the plane as three geometries: in plane space everything but the coloured parts and the propeller (with its own
  *  colours), and the coloured parts (wings, tail, spinner) that take the colour of each player; the propeller in
  *  its own space, with where it sits on the plane (propAt), so it can turn */
-function planeGeometries() {
+export function planeGeometries() {
   const { plane, prop } = makePlane();
   plane.updateMatrixWorld(true);
   const propAt = prop.matrixWorld.clone();
@@ -216,7 +219,7 @@ function planeGeometries() {
 
 export type Multiplayer = ReturnType<typeof createMultiplayer>;
 
-export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url: string; onStatus: (s: MpStatus) => void; socket?: (url: string) => WebSocket; reduced?: () => boolean }) {
+export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url: string; onStatus: (s: MpStatus) => void; socket?: (url: string) => WebSocket; reduced?: () => boolean; traffic?: TrafficView }) {
   const cap = LIMITS.maxPlayers;
   const geo = planeGeometries();
   const base = new InstancedMesh(geo.base, new MeshLambertMaterial({ vertexColors: true, flatShading: true }), cap);
@@ -247,7 +250,8 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
   const counts = () => {
     let bots = 0;
     for (const r of remotes.values()) if (r.bot) bots++;
-    return { others: remotes.size - bots, bots };
+    const t = opts.traffic;
+    return { others: remotes.size - bots, bots, real: t && t.seenAny() ? t.count() : null, realState: t?.state() ?? 0 };
   };
   const status = () => opts.onStatus({ state, name: myName, ...counts() });
   const set = (s: MpState) => {
@@ -277,6 +281,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
   }
   function clearRemotes() {
     for (const id of [...remotes.keys()]) removeRemote(id);
+    opts.traffic?.clear();
   }
 
   function onMessage(m: ServerMessage) {
@@ -300,6 +305,12 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
         r.track.add(t, pose as Pose, now);
         r.seen = now;
       }
+    } else if (m.t === 'r') {
+      if (!opts.traffic) return;
+      const before = opts.traffic.count();
+      const was = opts.traffic.state();
+      opts.traffic.set(m.p, m.a, m.s, performance.now());
+      if (opts.traffic.count() !== before || opts.traffic.state() !== was) status();
     } else if (m.t === 'full') set('full');
   }
 
@@ -309,7 +320,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     set(state === 'full' ? 'full' : tries ? 'retry' : 'connecting');
     const sock = (opts.socket ?? ((u: string) => new WebSocket(u)))(opts.url);
     ws = sock;
-    sock.addEventListener('open', () => sock.send(JSON.stringify({ t: 'h', n: choice })));
+    sock.addEventListener('open', () => sock.send(JSON.stringify(opts.traffic ? { t: 'h', n: choice, r: 1 } : { t: 'h', n: choice })));
     sock.addEventListener('message', (e) => {
       try {
         onMessage(JSON.parse(String(e.data)) as ServerMessage);
@@ -405,6 +416,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
         r.tag.style.opacity = a.toFixed(2);
       }
     }
+    opts.traffic?.update(camera, w, h, now);
     base.count = accent.count = props.count = i;
     base.instanceMatrix.needsUpdate = accent.instanceMatrix.needsUpdate = props.instanceMatrix.needsUpdate = true;
     if (accent.instanceColor) accent.instanceColor.needsUpdate = true;

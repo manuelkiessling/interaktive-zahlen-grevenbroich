@@ -37,6 +37,15 @@ Die Flugseite im Entwicklungsserver (`npm run dev` im Hauptordner) verbindet sic
 
 Solange mindestens ein und weniger als drei Menschen mitfliegen, fliegt der Server fünf eigene Flugzeuge zwischen den Orten der Seite (`src/bots.ts`). Sie sind gekennzeichnet (`bot: true`, Namen wie „Kapellener Rundflug“), werden nicht als Mitfliegende gezählt und verschwinden, sobald drei Menschen da sind. Abschalten mit `BOTS=0`.
 
+## Echter Flugverkehr (Prototyp)
+
+Seiten, die im Hallo `"r":1` mitschicken, bekommen etwa alle 15 Sekunden die Flugzeuge im Umkreis von 15 Seemeilen (rund 28 km) um das Alte Rathaus (`src/traffic.ts`). Der Server holt sie bei [adsb.lol](https://www.adsb.lol/docs/open-data/api), einer offenen Sammlung von ADS-B-Daten (Datenbanklizenz ODbL 1.0, deshalb der Hinweis „Flugdaten: adsb.lol, ODbL“ auf der Seite).
+
+- Ein Abruf dient allen Seiten. Abgerufen wird nur, solange mindestens eine solche Seite verbunden ist, und höchstens 450-mal am Tag (`TRAFFIC_BUDGET`). adsb.lol erlaubt ohne Schlüssel 500 Abrufe am Tag je IP-Adresse, gezählt in einem 24-Stunden-Fenster ab Mitternacht UTC. Ein Schlüssel (`TRAFFIC_KEY`, Header `x-api-key`) hebt das an. Bei 429 hält der Server so lange an, wie die Antwort sagt.
+- Weitergegeben wird weniger, als ankommt: keine Kennzeichen, keine Flugzeugtypen, keine Transponder-Adressen (die Flugzeuge bekommen eigene Nummern). Ein Rufzeichen nur bei Linienflügen (drei Buchstaben und eine Nummer), nicht bei Militär. Flugzeuge, deren Halter nicht gezeigt werden wollen (PIA- und LADD-Kennzeichen), fallen ganz heraus.
+- An adsb.lol geht nichts über die Mitfliegenden. Der Browser verbindet sich nicht mit adsb.lol.
+- Abschalten mit `TRAFFIC=0`. `/health` zeigt die Zahl der Abrufe im aktuellen Fenster.
+
 ## Betrieb auf vs1 (Docker hinter Traefik)
 
 Voraussetzungen: Das Netz `outermost_router` und Traefik v3 mit dem Entrypoint `websecure` laufen, und DNS sowie Zertifikat für `grevenbroich-flug.manuel.kiessling.net` stehen.

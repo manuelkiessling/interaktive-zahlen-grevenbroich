@@ -11,6 +11,7 @@ import { WebSocketServer, type WebSocket } from 'ws';
 import { composeName } from './names.ts';
 import { LIMITS, parseMove, parsePose, type Pose, type ServerMessage } from './protocol.ts';
 import { BOTS, botPose, createBot, stepBot, type Bot } from './bots.ts';
+import { TRAFFIC, createTraffic } from './traffic.ts';
 
 export const PRODUCTION_ORIGINS = ['https://manuel.kiessling.net', 'https://manuelkiessling.github.io'];
 
@@ -26,10 +27,12 @@ export type Options = {
   bots?: Partial<typeof BOTS> | boolean;
   /** random numbers for the round flights (tests) */
   random?: () => number;
+  /** real air traffic for the pages that ask for it (traffic.ts); off unless given; fetch for tests */
+  traffic?: (Partial<typeof TRAFFIC> & { fetch?: typeof fetch }) | false;
 };
 
 /** pose and clock: the last position and the sender's time of it; fresh: not yet sent out in a snapshot */
-type Player = { ws: WebSocket; id: number; address: string; name: string | null; pose: Pose | null; clock: number; fresh: boolean; seen: number; tokens: number; last: number };
+type Player = { ws: WebSocket; id: number; address: string; name: string | null; pose: Pose | null; clock: number; fresh: boolean; seen: number; tokens: number; last: number; traffic: boolean };
 
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
@@ -43,6 +46,18 @@ export function createFlightServer(opts: Options = {}) {
   const rnd = opts.random ?? Math.random;
   let bots: Bot[] = [];
   let lastTick = Date.now();
+  // real air traffic: one source for all pages that asked, polled only while there is one
+  const traffic = opts.traffic
+    ? createTraffic({
+        settings: opts.traffic,
+        fetch: opts.traffic.fetch,
+        onList: (p, at, s) => {
+          const data = JSON.stringify({ t: 'r', s, a: Math.max(0, Date.now() - at), p } satisfies ServerMessage);
+          for (const q of players.values()) if (q.traffic && q.name && q.ws.readyState === q.ws.OPEN) q.ws.send(data);
+        },
+      })
+    : null;
+  const watchTraffic = () => traffic?.want([...players.values()].some((p) => p.traffic && p.name));
 
   const named = () => [...players.values()].filter((p) => p.name);
   const send = (ws: WebSocket, m: ServerMessage) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(m));
@@ -55,7 +70,7 @@ export function createFlightServer(opts: Options = {}) {
     // the health check for the container and the proxy: no names, no addresses, only the number of people
     if (req.method === 'GET' && req.url === '/health') {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, players: named().length, bots: bots.length }));
+      res.end(JSON.stringify({ ok: true, players: named().length, bots: bots.length, ...(traffic ? { traffic: traffic.info() } : {}) }));
       return;
     }
     res.writeHead(404, { 'content-type': 'text/plain' });
@@ -87,7 +102,7 @@ export function createFlightServer(opts: Options = {}) {
 
   function welcome(ws: WebSocket, address: string) {
     const now = Date.now();
-    const p: Player = { ws, id: 0, address, name: null, pose: null, clock: -1, fresh: false, seen: now, tokens: limits.burst, last: now };
+    const p: Player = { ws, id: 0, address, name: null, pose: null, clock: -1, fresh: false, seen: now, tokens: limits.burst, last: now, traffic: false };
     players.set(ws, p);
     const bye = (why: string) => ws.close(1008, why);
     ws.on('message', (data, isBinary) => {
@@ -105,8 +120,10 @@ export function createFlightServer(opts: Options = {}) {
       }
       p.seen = t;
       if (!p.name) {
-        // first the hello with the list numbers of the name, nothing else
-        const ok = m !== null && typeof m === 'object' && !Array.isArray(m) && Object.keys(m).length === 2 && (m as { t?: unknown }).t === 'h';
+        // first the hello with the list numbers of the name, and whether the real air traffic is wanted; nothing else
+        const keys = m !== null && typeof m === 'object' && !Array.isArray(m) ? Object.keys(m) : [];
+        const wantsTraffic = keys.length === 3 && (m as { r?: unknown }).r === 1;
+        const ok = (keys.length === 2 || wantsTraffic) && (m as { t?: unknown }).t === 'h';
         const name = ok ? composeName((m as { n?: unknown }).n) : null;
         if (!name) return bye('kein gültiger Name');
         if (named().length >= limits.maxPlayers) {
@@ -119,6 +136,12 @@ export function createFlightServer(opts: Options = {}) {
         for (const b of bots) others.push([b.id, b.name, 1]);
         send(ws, { t: 'w', id: p.id, name, players: others });
         broadcast({ t: 'j', id: p.id, name }, ws);
+        if (wantsTraffic && traffic) {
+          p.traffic = true;
+          const l = traffic.latest();
+          if (l.at) send(ws, { t: 'r', s: l.state, a: Math.max(0, Date.now() - l.at), p: l.list });
+          watchTraffic();
+        }
         return;
       }
       const move = parseMove(m);
@@ -135,6 +158,7 @@ export function createFlightServer(opts: Options = {}) {
       if (n > 0) perAddress.set(address, n);
       else perAddress.delete(address);
       if (p.name) broadcast({ t: 'l', id: p.id });
+      if (p.traffic) watchTraffic();
     });
     ws.on('error', () => ws.terminate());
   }
@@ -181,6 +205,8 @@ export function createFlightServer(opts: Options = {}) {
 
   return {
     http,
+    /** the real air traffic (tests) */
+    traffic: () => traffic?.info() ?? null,
     /** round flights flying now (tests) */
     bots: () => bots.length,
     listen: (port: number, host?: string) => new Promise<number>((resolve) => http.listen(port, host, () => resolve((http.address() as { port: number }).port))),
@@ -189,6 +215,7 @@ export function createFlightServer(opts: Options = {}) {
     close: () =>
       new Promise<void>((resolve) => {
         clearInterval(tick);
+        traffic?.stop();
         for (const p of players.values()) p.ws.terminate();
         wss.close();
         http.close(() => resolve());
