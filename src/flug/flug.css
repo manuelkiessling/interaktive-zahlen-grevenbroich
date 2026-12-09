@@ -34,6 +34,12 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Safari on the iPhone heeds touch-action only on the element tapped, not on its parents: without this, two quick
+   taps (on + for instance) zoom the page in, and with pinching blocked there is no way back. Every element takes
+   the rule of its parent; the panels below allow scrolling again, and their content takes that over. */
+.flug * {
+  touch-action: inherit;
+}
 #view {
   position: absolute;
   inset: 0;
@@ -492,6 +498,8 @@ button {
   max-height: min(60vh, calc(100vh - 16rem));
   padding: 0.6rem 0.8rem 0.4rem;
   font-size: 0.9rem;
+  /* scrolls by touch (the rest of the flight blocks touch gestures) */
+  touch-action: pan-y;
 }
 .card-body[hidden] {
   display: none;
