@@ -33,10 +33,6 @@ npm run dev        # Port 8787, erlaubt auch http://localhost
 
 Die Flugseite im Entwicklungsserver (`npm run dev` im Hauptordner) verbindet sich mit `ws://localhost:8787`, ein anderes Ziel geht mit `VITE_MP_URL=ws://…`. Der gebaute Flug kennt nur `wss://grevenbroich-flug.manuel.kiessling.net`; die Content-Security-Policy erlaubt genau diese Adresse, und `tools/check-dist.ts` prüft das.
 
-## Rundflüge
-
-Solange mindestens ein und weniger als drei Menschen mitfliegen, fliegt der Server fünf eigene Flugzeuge zwischen den Orten der Seite (`src/bots.ts`). Sie sind gekennzeichnet (`bot: true`, Namen wie „Kapellener Rundflug“), werden nicht als Mitfliegende gezählt und verschwinden, sobald drei Menschen da sind. Abschalten mit `BOTS=0`.
-
 ## Echter Flugverkehr (Prototyp)
 
 Seiten, die im Hallo `"r":1` mitschicken, bekommen etwa einmal pro Minute die Flugzeuge im Umkreis von 15 Seemeilen (rund 28 km) um das Alte Rathaus (`src/traffic.ts`). Der Server holt sie bei [adsb.lol](https://www.adsb.lol/docs/open-data/api), einer offenen Sammlung von ADS-B-Daten (Datenbanklizenz ODbL 1.0, deshalb der Hinweis „Flugdaten: adsb.lol, ODbL“ auf der Seite).

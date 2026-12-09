@@ -1136,13 +1136,3 @@ details.item summary {
   background: rgba(236, 242, 245, 0.82);
   padding-left: 0.45rem;
 }
-/* a round flight of the server: lighter, a ring instead of a dot */
-.mp-tag.bot {
-  font-weight: 500;
-  color: var(--muted, #555);
-  background: rgba(255, 255, 255, 0.65);
-}
-.mp-tag.bot .dot {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 2px currentColor;
-}

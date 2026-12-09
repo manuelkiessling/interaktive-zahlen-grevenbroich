@@ -40,9 +40,8 @@ export const SLEW = 0.05;
 export const BACKOFF = [1, 2, 4, 8, 15, 30];
 
 export type MpState = 'off' | 'connecting' | 'on' | 'retry' | 'full';
-/** others: people flying along; bots: round flights of the server (they fly while few people do); real: aircraft
- *  of the real air traffic (null: not shown) and the state of their source */
-export type MpStatus = { state: MpState; name: string | null; others: number; bots: number; real?: number | null; realState?: TrafficState };
+/** others: people flying along; real: aircraft of the real air traffic (null: not shown) and the state of their source */
+export type MpStatus = { state: MpState; name: string | null; others: number; real?: number | null; realState?: TrafficState };
 /** the wing span of the plane (m, plane.ts: 12 m wing, scaled 1.25) and the fewest pixels it may span on screen */
 export const SPAN = 15;
 export const MIN_PX = 16;
@@ -59,7 +58,7 @@ export function drawScale(d: number, h: number, fov: number, span = SPAN, minPx 
 }
 
 export type Sample = { t: number; pose: Pose };
-type Remote = { id: number; name: string; bot: boolean; color: Color; track: Track; tag: HTMLElement; seen: number };
+type Remote = { id: number; name: string; color: Color; track: Track; tag: HTMLElement; seen: number };
 
 const lerpAngle = (a: number, b: number, k: number) => {
   let d = (b - a) % (Math.PI * 2);
@@ -248,10 +247,8 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
   const remotes = new Map<number, Remote>();
 
   const counts = () => {
-    let bots = 0;
-    for (const r of remotes.values()) if (r.bot) bots++;
     const t = opts.traffic;
-    return { others: remotes.size - bots, bots, real: t && t.seenAny() ? t.count() : null, realState: t?.state() ?? 0 };
+    return { others: remotes.size, real: t && t.seenAny() ? t.count() : null, realState: t?.state() ?? 0 };
   };
   const status = () => opts.onStatus({ state, name: myName, ...counts() });
   const set = (s: MpState) => {
@@ -260,18 +257,17 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
   };
   const colorOf = (id: number) => new Color(PLAYER_COLORS[id % PLAYER_COLORS.length]);
 
-  function addRemote(id: number, name: string, bot = false) {
+  function addRemote(id: number, name: string) {
     if (id === me || remotes.has(id)) return;
     const tag = document.createElement('div');
-    // a round flight of the server: a ring instead of a dot, so it does not pass for a person
-    tag.className = bot ? 'mp-tag bot' : 'mp-tag';
+    tag.className = 'mp-tag';
     const dot = document.createElement('span');
     dot.className = 'dot';
     dot.style.background = PLAYER_COLORS[id % PLAYER_COLORS.length];
     tag.append(dot, name);
     tag.hidden = true;
     opts.layer.append(tag);
-    remotes.set(id, { id, name, bot, color: colorOf(id), track: new Track(), tag, seen: performance.now() });
+    remotes.set(id, { id, name, color: colorOf(id), track: new Track(), tag, seen: performance.now() });
   }
   function removeRemote(id: number) {
     const r = remotes.get(id);
@@ -289,10 +285,10 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
       me = m.id;
       myName = m.name;
       tries = 0;
-      for (const [id, name, bot] of m.players) addRemote(id, name, bot === 1);
+      for (const [id, name] of m.players) addRemote(id, name);
       set('on');
     } else if (m.t === 'j') {
-      addRemote(m.id, m.name, m.bot === true);
+      addRemote(m.id, m.name);
       status();
     } else if (m.t === 'l') {
       removeRemote(m.id);
