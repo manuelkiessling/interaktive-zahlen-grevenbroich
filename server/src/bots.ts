@@ -5,7 +5,7 @@
  *
  * Each flies like a small plane on a sightseeing tour: from one place of the flight page to another a few
  * kilometres off (WAYPOINTS: the beams of the page, thinned out), turning at most about 7° a second and banking
- * for it, between 230 and 320 m high (above the highest chimney and cooling tower of the area), at 110 to 160 km/h,
+ * for it, between 400 and 900 m high (above the highest chimney and cooling tower of the area), at 110 to 160 km/h,
  * now and then a little higher or lower, faster or slower. No dependencies, nothing stored.
  */
 import type { Pose } from './protocol.ts';
@@ -19,8 +19,8 @@ export const BOTS = {
   minSpeed: 30,
   maxSpeed: 45,
   /** metres */
-  minAlt: 230,
-  maxAlt: 320,
+  minAlt: 400,
+  maxAlt: 900,
   /** rad/s, the steepest turn (about 7° a second) */
   turnRate: 0.12,
   /** metres to a place before heading for the next */

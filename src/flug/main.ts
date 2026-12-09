@@ -681,9 +681,11 @@ async function start() {
     const fw = forward(flight);
     // higher up the view tilts down and the haze recedes, so the town stays in sight
     const above = Math.max(0, flight.y - START_ALT);
-    look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + 2 - above * 0.08, flight.z + fw.z * 60);
-    fog.near = 1600 + above * 2.5;
-    fog.far = 8500 + above * 8;
+    // (up to 600 m above the signs: higher up the view keeps that angle, so the own plane stays in the picture, and
+    // the haze stops receding, so it still hides the edge of the model)
+    look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + 2 - Math.min(above, 600) * 0.08, flight.z + fw.z * 60);
+    fog.far = Math.min(15000, 8500 + above * 8);
+    fog.near = Math.min(4500, 1600 + above * 2.5);
     camera.lookAt(look);
     if (!reduced()) camera.rotateZ(-flight.bank * 0.35);
     sky.position.set(camera.position.x, 0, camera.position.z);
