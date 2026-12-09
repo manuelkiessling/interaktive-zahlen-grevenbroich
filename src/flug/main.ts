@@ -1,16 +1,19 @@
 /**
- * "Grevenbroich von oben": a small flight over a 3D model of the town. Light beams mark places with numbers; signs at
- * flight height show them, some as 3D columns. Everything is bundled: no request leaves the page at run time.
+ * "Grevenbroich von oben": a small flight over a 3D model of the town. Light beams mark places with numbers; small
+ * marks at flight height name them, and a docked card shows the place ahead with a plain chart.
+ * Everything is bundled: no request leaves the page at run time.
  */
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './flug.css';
 import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, EUR_SCALE, PEOPLE_SCALE, type Category, type Landmark } from './landmarks';
-import { SPEEDS, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
+import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, type Category, type Landmark } from './landmarks';
+import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
 import { createControls } from './controls';
 import { makePlane } from './plane';
 import { createMarks, ICON } from './marks';
+import { pickFocus } from './focus';
+import { chartSvg, sparkSvg } from './chart2d';
 import { SKY, buildWorld, skyDome } from './world';
 import { decodeCity, fromBase64 } from './city-format';
 import { project, type XZ } from './geo';
@@ -34,7 +37,7 @@ function h(tag: string, attrs: Record<string, string> | null, ...kids: (Node | s
 
 // ------------------------------------------------------------------ panels
 
-const panels = { detail: $('panel-detail'), list: $('panel-list'), help: $('panel-help') };
+const panels = { list: $('panel-list'), help: $('panel-help') };
 let lastFocus: HTMLElement | null = null;
 function openPanel(p: HTMLElement) {
   for (const q of Object.values(panels)) if (q !== p) q.hidden = true;
@@ -47,16 +50,21 @@ function closePanels() {
   for (const p of Object.values(panels)) p.hidden = true;
   if (was) lastFocus?.focus?.();
 }
-const paused = () => Object.values(panels).some((p) => !p.hidden);
+let cardOpen = false;
+const paused = () => cardOpen || Object.values(panels).some((p) => !p.hidden);
 for (const p of Object.values(panels)) p.querySelector('.close')!.addEventListener('click', closePanels);
 
-/** the full content of a place: for the detail sheet and for the list */
-function placeContent(l: Landmark, headingTag = 'h2', withFly = true) {
+/** the full content of a place: for the opened card (without title, the card has it) and for the list */
+function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = true) {
   const cat = CATEGORIES[l.category];
-  const icon = h('span', { class: 'icon', style: `color:${cat.color}` });
-  icon.innerHTML = ICON[l.category];
-  const title = h(headingTag, { id: headingTag === 'h2' ? 'detail-title' : '', tabindex: '-1' }, icon, l.title);
-  const box = h('div', { class: 'place' }, headingTag === 'h2' && h('p', { class: 'kicker' }, cat.label), title);
+  const box = h('div', { class: 'place' });
+  if (headingTag) {
+    const icon = h('span', { class: 'icon', style: `color:${cat.color}` });
+    icon.innerHTML = ICON[l.category];
+    box.append(h(headingTag, null, icon, l.title));
+  } else box.append(h('p', { class: 'kicker' }, cat.label));
+  const ch = l.card ?? (l.chart && l.chart.bars.length > 1 ? l.chart : null);
+  if (ch) box.append(h('figure', { class: 'fig' }, chartSvg(ch, cat.color), h('figcaption', null, ch.caption)));
   for (const line of l.lines) box.append(h('p', null, line));
   if (l.draft) box.append(h('p', { class: 'draft' }, DRAFT_NOTE));
   if (l.detail?.length) {
@@ -69,7 +77,8 @@ function placeContent(l: Landmark, headingTag = 'h2', withFly = true) {
     const unit = l.chart.unit === 'ct' ? 'Betrag' : l.chart.unit;
     const tb = h('tbody', null);
     for (const b of l.chart.bars) tb.append(h('tr', null, h('th', { scope: 'row' }, b.label), h('td', null, b.text)));
-    box.append(h('table', { class: 'data' }, h('caption', null, l.chart.caption), h('thead', null, h('tr', null, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, unit))), tb));
+    // the exact values, folded under the chart
+    box.append(h('details', { class: 'notes-box' }, h('summary', null, 'Werte als Tabelle'), h('table', { class: 'data' }, h('caption', null, l.chart.caption), h('thead', null, h('tr', null, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, unit))), tb)));
   }
   const src = h('ul', { class: 'sources' });
   for (const s of l.sources) src.append(h('li', null, h('a', { href: s.url }, s.label)));
@@ -85,11 +94,8 @@ function placeContent(l: Landmark, headingTag = 'h2', withFly = true) {
   return box;
 }
 
-function showDetail(l: Landmark) {
-  const c = panels.detail.querySelector('.content')!;
-  c.replaceChildren(placeContent(l, 'h2', false));
-  openPanel(panels.detail);
-}
+/** set by start(): opens the docked card with the details of a place */
+let showDetail: (l: Landmark) => void = () => {};
 
 function buildList() {
   const c = panels.list.querySelector('.content')!;
@@ -107,7 +113,7 @@ function buildList() {
     }
     for (const l of items) {
       const d = h('details', { class: 'item' }, h('summary', null, h('span', { class: 'st' }, l.title), h('span', { class: 'ss' }, l.short)));
-      d.append(placeContent(l, 'h4'));
+      d.append(placeContent(l));
       sec.append(d);
     }
     wrap.append(sec);
@@ -136,7 +142,7 @@ function buildHelp(webgl: boolean) {
         h('li', null, 'Pfeiltasten oder W A S D: steigen, kurven, sinken'),
         h('li', null, 'Plus und Minus (oder E und Q): schneller, langsamer'),
         h('li', null, 'N: Kurs auf den nächsten Lichtstrahl (Steuern beendet den Kurs)'),
-        h('li', null, 'I: Angaben zum nächsten Ort, L: Liste aller Orte, C: Blick wechseln, Esc: schließen'),
+        h('li', null, 'I: Zahlen und Quellen zum Ort in der Karte unten links, L: Liste aller Orte, Esc: schließen'),
         h('li', null, 'Maus: mit gedrückter Taste auf der Karte ziehen'),
       ),
       h('h3', null, 'Die Lichtstrahlen'),
@@ -150,7 +156,7 @@ function buildHelp(webgl: boolean) {
           return h('li', null, i, `${CATEGORIES[k].label}: ${shape}`);
         }),
       ),
-      h('p', null, `Säulen wachsen, wenn Sie näher kommen. Ihre Höhe folgt den Zahlen: beim Haushalt ${int(EUR_SCALE * 1e8)} Meter je Million Euro, bei den Einwohnern ${int(PEOPLE_SCALE * 1000)} Meter je tausend Menschen.`),
+      h('p', null, 'Je näher ein Ort ist, desto deutlicher wird seine Marke am Strahl. Den Ort, auf den Sie zufliegen, zeigt die Karte unten links, am Handy die Leiste über dem Steuerknüppel: Name und wichtigste Zahl. Antippen, Anklicken oder die Taste I öffnet Grafik, Erläuterung und Quellen; solange sie offen ist, hält der Flug an.'),
       h('h3', null, 'Das Modell'),
       h(
         'p',
@@ -212,7 +218,8 @@ async function start() {
   renderer.setPixelRatio(ratio);
   const scene = new Scene();
   scene.background = SKY.horizon.clone();
-  scene.fog = new Fog(SKY.horizon.clone(), 1600, 8500);
+  const fog = new Fog(SKY.horizon.clone(), 1600, 8500);
+  scene.fog = fog;
   const camera = new PerspectiveCamera(60, 1, 2, 30000);
 
   scene.add(new HemisphereLight(new Color('#eef5fb'), new Color('#b8ab8a'), 1.6));
@@ -242,6 +249,7 @@ async function start() {
   flyTo = (l: Landmark) => {
     jumpTo(flight, l.x, l.z);
     snapCamera = true;
+    if (cardOpen) setCardOpen(false);
   };
 
   // ---- HUD
@@ -250,8 +258,6 @@ async function start() {
   showSpeed();
   $('slower').addEventListener('click', () => (setGear(flight, flight.gear - 1), showSpeed()));
   $('faster').addEventListener('click', () => (setGear(flight, flight.gear + 1), showSpeed()));
-  let wide = false;
-  $('cam').addEventListener('click', () => (wide = !wide));
 
   const compass = $('compass');
   const ctext = compass.querySelector('.ctext')!;
@@ -275,13 +281,13 @@ async function start() {
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
     const k = e.key.toLowerCase();
-    if (k === 'escape') return closePanels();
+    if (k === 'escape') return cardOpen ? setCardOpen(false) : closePanels();
+    if (k === 'i' && cardOpen) return setCardOpen(false);
     if (paused() && k !== 'l' && k !== 'h') return;
     if (k === 'l') openPanel(panels.list);
     else if (k === 'h' || k === '?') openPanel(panels.help);
-    else if (k === 'c') wide = !wide;
     else if (k === 'n') setCourse();
-    else if (k === 'i' && nearestAny) showDetail(nearestAny);
+    else if (k === 'i' && (cardPlace ?? nearestAny)) showDetail((cardPlace ?? nearestAny)!);
     else if (k === '+' || k === 'e' || k === '=') (setGear(flight, flight.gear + 1), showSpeed());
     else if (k === '-' || k === 'q') (setGear(flight, flight.gear - 1), showSpeed());
   });
@@ -306,6 +312,71 @@ async function start() {
   resize();
 
   let nearestAny: Landmark | null = null;
+
+  // ---- docked card with the place nearby: the details leave the scene. Folded it shows name, core statement and a
+  // tiny chart; opened (tap, click, key I) the chart, the explanation and the sources, and the flight pauses.
+  const card = $('card');
+  const cardBtn = card.querySelector('.card-main') as HTMLButtonElement;
+  const cardBody = $('card-body');
+  let cardPlace: Landmark | null = null;
+  let cardTimer = 0;
+  const fillCard = (l: Landmark) => {
+    const cat = CATEGORIES[l.category];
+    const icon = card.querySelector('.icon') as HTMLElement;
+    icon.innerHTML = ICON[l.category];
+    icon.style.color = cat.color;
+    card.querySelector('.card-title')!.textContent = l.title;
+    card.querySelector('.card-short')!.textContent = l.draft ? `${l.short} · Entwurf` : l.short;
+    const ch = l.card ?? (l.chart && l.chart.bars.length > 1 ? l.chart : null);
+    card.querySelector('.card-spark')!.replaceChildren(...(ch ? [sparkSvg(ch, cat.color)] : []));
+    card.classList.toggle('quiet', !!l.quiet);
+    card.querySelector('.more-t')!.textContent = l.quiet ? 'Namen und Quellen' : 'Zahlen und Quellen';
+    if (cardOpen) cardBody.replaceChildren(placeContent(l, null, Math.hypot(l.x - flight.x, l.z - flight.z) > 1500));
+  };
+  const setCardOpen = (open: boolean) => {
+    if (!cardPlace) open = false;
+    cardOpen = open;
+    card.classList.toggle('open', open);
+    cardBtn.setAttribute('aria-expanded', String(open));
+    cardBody.hidden = !open;
+    if (open) {
+      fillCard(cardPlace!);
+      cardBody.scrollTop = 0;
+    } else cardBody.replaceChildren();
+    card.querySelector('.more-t')!.textContent = open ? 'Zuklappen' : cardPlace?.quiet ? 'Namen und Quellen' : 'Zahlen und Quellen';
+  };
+  const showCard = (l: Landmark | null) => {
+    cardPlace = l;
+    clearTimeout(cardTimer);
+    if (reduced()) {
+      if (l) fillCard(l);
+      card.hidden = !l;
+      return;
+    }
+    // cross-fade: out, swap, in
+    card.classList.add('out');
+    cardTimer = window.setTimeout(() => {
+      if (!cardPlace) {
+        card.hidden = true;
+        return;
+      }
+      fillCard(cardPlace);
+      card.hidden = false;
+      requestAnimationFrame(() => card.classList.remove('out'));
+    }, card.hidden ? 0 : 180);
+  };
+  showDetail = (l: Landmark) => {
+    closePanels();
+    if (l !== cardPlace) {
+      clearTimeout(cardTimer);
+      cardPlace = l;
+      card.classList.remove('out');
+      card.hidden = false;
+      fillCard(l);
+    }
+    setCardOpen(true);
+  };
+  cardBtn.addEventListener('click', () => setCardOpen(!cardOpen));
   let last = performance.now();
   let slow = 0;
   let frames = 0;
@@ -322,21 +393,30 @@ async function start() {
     if (!reduced() && !paused()) prop.rotation.z += dt * 40;
     if (!reduced()) for (const r of world.rotors) r.rotation.z += dt * 0.9;
 
-    // chase camera, behind and above; "Blick" moves it higher and further back
+    // chase camera, behind and a little above
     const back = { x: -Math.sin(flight.heading), z: Math.cos(flight.heading) };
-    const dist = wide ? 260 : 38 * Math.min(1, 1.7 / camera.aspect);
-    const up = wide ? 140 : 11;
+    const dist = 38 * Math.min(1, 1.7 / camera.aspect);
+    const up = 11;
     camPos.set(flight.x + back.x * dist, flight.y + up - flight.pitch * dist * 0.5, flight.z + back.z * dist);
     const k = snapCamera ? 1 : 1 - Math.exp(-dt * 4);
     snapCamera = false;
     camera.position.lerp(camPos, k);
     const fw = forward(flight);
-    look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + (wide ? -40 : 2), flight.z + fw.z * 60);
+    // higher up the view tilts down and the haze recedes, so the town stays in sight
+    const above = Math.max(0, flight.y - START_ALT);
+    look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + 2 - above * 0.08, flight.z + fw.z * 60);
+    fog.near = 1600 + above * 2.5;
+    fog.far = 8500 + above * 8;
     camera.lookAt(look);
     if (!reduced()) camera.rotateZ(-flight.bank * 0.35);
     sky.position.set(camera.position.x, 0, camera.position.z);
 
-    marks.update(camera, flight, { x: flight.x + Math.sin(flight.heading) * 400, z: flight.z - Math.cos(flight.heading) * 400 }, dt, w, hgt, reserveTop);
+    // the docked card: the place of the course, else the nearest one ahead
+    if (!cardOpen) {
+      const want = pickFocus(LANDMARKS, flight, cardPlace, flight.assist === 'course' ? course : null);
+      if (want !== cardPlace) showCard(want);
+    }
+    marks.update(camera, flight, cardPlace, dt, w, hgt, reserveTop);
 
     // compass: the nearest beam not right below
     let best: Landmark | null = null;
@@ -382,7 +462,7 @@ async function start() {
   }
   requestAnimationFrame(frame);
   // for the screenshot script and debugging
-  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), setWide: (v: boolean) => (wide = v) };
+  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!) };
 }
 
 start();

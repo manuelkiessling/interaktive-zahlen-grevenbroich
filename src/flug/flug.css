@@ -62,21 +62,21 @@ button {
   right: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
   padding: calc(env(safe-area-inset-top) + 0.6rem) calc(env(safe-area-inset-right) + 0.7rem) 0.6rem calc(env(safe-area-inset-left) + 0.8rem);
   pointer-events: none;
   z-index: 20;
 }
+/* the page title stays for screen readers and the outline; on screen the view is free */
 .bar h1 {
-  font-family: var(--display);
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   margin: 0;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--glass);
-  box-shadow: 0 1px 6px rgba(23, 38, 43, 0.12);
 }
 .actions {
   display: flex;
@@ -116,7 +116,7 @@ button {
 /* ---- compass */
 .compass {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 3.9rem);
+  top: calc(env(safe-area-inset-top) + 0.6rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
@@ -153,7 +153,7 @@ button {
 }
 .hint {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 7rem);
+  top: calc(env(safe-area-inset-top) + 3.7rem);
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -291,7 +291,7 @@ button {
   display: none;
 }
 
-/* ---- signs over the canvas */
+/* ---- small marks at the beams (symbol, name, one figure) */
 .signs {
   position: absolute;
   inset: 0;
@@ -304,36 +304,35 @@ button {
   left: 0;
   top: 0;
   transform-origin: 50% 100%;
-  pointer-events: auto;
-  display: block;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: min(24rem, 88vw);
+  white-space: nowrap;
   border: 0;
-  padding: 0.4rem 0.65rem 0.45rem 0.45rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 10px rgba(23, 38, 43, 0.18);
-  max-width: 15.5rem;
+  padding: 0.18rem 0.55rem 0.2rem 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 1px 4px rgba(23, 38, 43, 0.14);
+  font-size: 0.8rem;
+  line-height: 1.25;
   cursor: pointer;
-  will-change: transform;
-}
-.sign::after {
-  /* a little stem down to the beam */
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  margin-left: -7px;
-  border: 7px solid transparent;
-  border-bottom: 0;
-  border-top-color: rgba(255, 255, 255, 0.92);
+  will-change: transform, opacity;
 }
 .sign[hidden] {
   display: none;
 }
-.sign-head {
-  display: flex;
-  gap: 0.45rem;
-  align-items: flex-start;
+.sign .st {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sign .sf {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sign .sf[hidden] {
+  display: none;
 }
 .icon {
   display: inline-grid;
@@ -342,73 +341,21 @@ button {
   flex: none;
   vertical-align: -0.2rem;
 }
+.sign .icon {
+  width: 1rem;
+  height: 1rem;
+}
 .icon svg {
   width: 100%;
   height: 100%;
 }
-.tt {
-  display: grid;
-  line-height: 1.2;
-}
-.tt strong {
-  font-family: var(--display);
-  font-size: 0.98rem;
-}
-.tt .short {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-.sign .more {
-  display: none;
-}
-.sign.near .more {
-  display: grid;
-  gap: 0.2rem;
-  margin-top: 0.35rem;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.82rem;
-  line-height: 1.3;
-}
-.sign .draft,
-.place .draft {
-  color: #7a4d00;
-  font-weight: 600;
-}
-.barlabel[hidden] {
-  display: none;
-}
-.sign .tap {
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.sign.small {
-  padding: 0.3rem 0.55rem 0.35rem 0.4rem;
-}
-.sign.small .tt strong {
-  font-size: 0.88rem;
-}
 .sign.quiet {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.6);
   box-shadow: none;
-  padding: 0.25rem 0.5rem 0.3rem 0.35rem;
+  font-size: 0.74rem;
 }
-.sign.quiet::after {
-  border-top-color: rgba(255, 255, 255, 0.8);
-}
-.sign.quiet .tt strong {
-  font-family: var(--text);
-  font-weight: 600;
-  font-size: 0.82rem;
-}
-.sign.quiet.dot {
-  padding: 0.2rem;
-}
-.sign.quiet.dot .tt {
-  display: none;
-}
-.sign.quiet .tt .short {
-  font-size: 0.75rem;
+.sign.quiet .st {
+  font-weight: 500;
 }
 .barlabel {
   position: absolute;
@@ -418,19 +365,200 @@ button {
   display: grid;
   justify-items: center;
   line-height: 1.1;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.72);
   border-radius: 5px;
-  padding: 0.1rem 0.3rem;
+  padding: 0.08rem 0.28rem;
   white-space: nowrap;
   pointer-events: none;
+}
+.barlabel[hidden] {
+  display: none;
 }
 .barlabel b {
   font-variant-numeric: tabular-nums;
 }
 .barlabel span {
   color: var(--muted);
+}
+
+/* ---- docked card: the place nearby, out of the way of the view */
+.card {
+  position: absolute;
+  z-index: 25;
+  left: calc(env(safe-area-inset-left) + 1rem);
+  bottom: calc(env(safe-area-inset-bottom) + 2.2rem + 110px + 0.8rem);
+  width: min(340px, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 2px 10px rgba(23, 38, 43, 0.14);
+  transition: opacity 0.18s ease;
+}
+.card[hidden] {
+  display: none;
+}
+.card.out {
+  opacity: 0;
+}
+.card.quiet {
+  background: rgba(255, 255, 255, 0.7);
+}
+.card.open {
+  background: rgba(255, 255, 255, 0.97);
+}
+.card-main {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem 0.55rem;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.card.open .card-main {
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 12px 12px;
+}
+.card-head {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-width: 0;
+}
+.card-title {
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.card-spark:empty {
+  display: none;
+}
+.spark {
+  display: block;
+  width: 56px;
+  height: 20px;
+}
+.card-short {
+  font-size: 0.86rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-more {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-ink, #155877);
+}
+.card-more kbd {
+  font: inherit;
+  font-size: 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 0.25rem;
+}
+.card-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(60vh, calc(100vh - 16rem));
+  padding: 0.6rem 0.8rem 0.4rem;
+  font-size: 0.9rem;
+}
+.card-body[hidden] {
+  display: none;
+}
+.card-body .place > p {
+  margin: 0 0 0.5rem;
+}
+.card-body .kicker {
+  margin-top: 0;
+}
+.fig {
+  margin: 0 0 0.6rem;
+}
+.fig figcaption {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.chart2d {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart2d .val {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.chart2d .lab {
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+.chart2d .me {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.chart2d .axis {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+/* phones: a slim strip above the controls with name and core statement; a tap opens the details */
+@media (pointer: coarse), (max-width: 759px) {
+  .card {
+    left: calc(env(safe-area-inset-left) + 0.6rem);
+    right: calc(env(safe-area-inset-right) + 0.6rem);
+    width: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 2.2rem + 132px + 0.6rem);
+  }
+  .card-main {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    gap: 0 0.5rem;
+  }
+  .card-head,
+  .card-short {
+    grid-column: 1;
+  }
+  .card-more {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .card-more kbd {
+    display: none;
+  }
+  .card.open {
+    top: calc(env(safe-area-inset-top) + 3.6rem);
+    bottom: calc(env(safe-area-inset-bottom) + 0.6rem);
+  }
+  .card-body {
+    max-height: none;
+    flex: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .card {
+    left: calc(env(safe-area-inset-left) + 116px + 1.6rem);
+    right: auto;
+    width: min(340px, 45vw);
+    bottom: calc(env(safe-area-inset-bottom) + 0.4rem);
+  }
+  .card.open {
+    top: calc(env(safe-area-inset-top) + 3.4rem);
+  }
 }
 
 /* ---- panels */
@@ -625,18 +753,15 @@ ul.legend li {
   margin: 0.25rem 0;
 }
 
-@media (max-width: 420px) {
-  .bar h1 {
-    font-size: 1rem;
+/* narrow screens: the compass takes the left of the top row, the menu stays right */
+@media (max-width: 759px) {
+  .compass {
+    left: calc(env(safe-area-inset-left) + 0.7rem);
+    transform: none;
+    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 10.2rem);
   }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .compass {
-    top: calc(env(safe-area-inset-top) + 0.6rem);
-  }
-  .hint {
-    top: calc(env(safe-area-inset-top) + 3.6rem);
-  }
   .stick {
     bottom: calc(env(safe-area-inset-bottom) + 1.4rem);
     width: 116px;
@@ -650,9 +775,7 @@ ul.legend li {
   }
 }
 
-.sign.near::after {
-  left: var(--stem, 50%);
-}
+
 details.notes-box summary {
   cursor: pointer;
   font-weight: 600;
@@ -684,13 +807,3 @@ details.item summary {
   list-style: none;
 }
 
-/* short screens (phones held sideways): the open sign keeps to its first line */
-@media (max-height: 500px) {
-  .sign.near .more .line:nth-child(n + 2),
-  .sign .tap {
-    display: none;
-  }
-  .sign {
-    max-width: 13.5rem;
-  }
-}

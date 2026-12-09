@@ -36,14 +36,16 @@ export const CATEGORIES: Record<Category, { label: string; color: string }> = {
 
 export type Src = { label: string; url: string };
 export type Bar = { label: string; value: number; text: string };
-export type Chart = { bars: Bar[]; /** metres of column per unit of value */ scale: number; unit: string; caption: string };
+export type Chart = { bars: Bar[]; /** metres of column per unit of value */ scale: number; unit: string; caption: string; /** label of the bar to stress */ highlight?: string };
 export type Landmark = {
   id: string;
   category: Category;
   /** shown from afar */
   title: string;
-  /** one short line under the title, shown from afar too */
+  /** the core statement, one line (docked card, list) */
   short: string;
+  /** one key figure for the small mark at the beam */
+  figure: string;
   /** shown when close and in the details */
   lines: string[];
   /** how the place was found */
@@ -53,6 +55,8 @@ export type Landmark = {
   x: number;
   z: number;
   chart?: Chart;
+  /** the chart in the docked card, when it differs from the columns (the town's districts side by side) */
+  card?: Chart;
   sources: Src[];
   /** smaller beam (many of a kind) */
   small?: boolean;
@@ -132,6 +136,7 @@ const addBudget = (l: Omit<Landmark, 'category' | 'x' | 'z' | 'lat' | 'lon' | 'd
     id: 'gesamtschule3',
     title: 'Gesamtschule III, Wevelinghoven',
     short: `${eur(sum(M.gesamtschule3.out) + sum(M.lehrschwimmbecken.out))} eingeplant`,
+    figure: eur(sum(M.gesamtschule3.out) + sum(M.lehrschwimmbecken.out)),
     lines: [measureLine('Erweiterung der Gesamtschule III', 'gesamtschule3'), measureLine('Lehrschwimmbecken am selben Standort', 'lehrschwimmbecken'), grantLine('lehrschwimmbecken', 'Für das Lehrschwimmbecken')!],
     detail: flagLines(['gesamtschule3']),
     place: `Laut Entwurf entsteht die Erweiterung „am Standort der heutigen Diedrich-Uhlhorn-Realschule“ (S. ${LOC.gesamtschule3.ref.page}); Adresse aus den Schuldaten der Stadt: ${s.strasse}. Das Lehrschwimmbecken („am Standort Wevelinghoven“, S. ${LOC.lehrschwimmbecken.ref.page}) ist das Kleinschwimmbecken ${pool.strasse} aus den Bäderdaten der Stadt.`,
@@ -147,6 +152,7 @@ const addBudget = (l: Omit<Landmark, 'category' | 'x' | 'z' | 'lat' | 'lon' | 'd
     id: 'kkg',
     title: 'Käthe-Kollwitz-Gesamtschule',
     short: `${eur(sum(M.kkgTurnhalle.out) + sum(M.kkgWerkraeume.out))} eingeplant`,
+    figure: eur(sum(M.kkgTurnhalle.out) + sum(M.kkgWerkraeume.out)),
     lines: [measureLine('Sanierung der Turnhalle', 'kkgTurnhalle'), grantLine('kkgTurnhalle', 'Für die Turnhalle')!, measureLine('Neubau der Werkräume', 'kkgWerkraeume')],
     place: `Schuladresse aus den Schuldaten der Stadt: ${s.strasse}.`,
     lat: s.geo.lat,
@@ -160,6 +166,7 @@ const addBudget = (l: Omit<Landmark, 'category' | 'x' | 'z' | 'lat' | 'lon' | 'd
     id: 'erasmus',
     title: 'Erasmus-Gymnasium',
     short: `Neubau: ${eur(sum(M.erasmus.out))}`,
+    figure: eur(sum(M.erasmus.out)),
     lines: [measureLine('Neubau für die Naturwissenschaften', 'erasmus')],
     place: `Laut Entwurf „auf dem Gelände des Erasmusgymnasiums“ (S. ${LOC.erasmus.ref.page}); Adresse aus den Schuldaten der Stadt: ${s.strasse}.`,
     lat: s.geo.lat,
@@ -174,6 +181,7 @@ const addBudget = (l: Omit<Landmark, 'category' | 'x' | 'z' | 'lat' | 'lon' | 'd
     id: 'gsSuedstadt',
     title: 'Grundschule Südstadt',
     short: `Fassade: ${eur(sum(M.gsSuedstadt.out))}`,
+    figure: eur(sum(M.gsSuedstadt.out)),
     lines: [measureLine('Energetische Sanierung der Gebäudehülle', 'gsSuedstadt')],
     place: `Im Entwurf „Grundschule Südstadt“. In den Schuldaten der Stadt trägt nur die Grundschule St. Josef den Zusatz „Grevenbroich-Süd“: ${s.strasse}.`,
     lat: s.geo.lat,
@@ -185,6 +193,7 @@ addBudget({
   id: 'alteFeuerwache',
   title: 'Alte Feuerwache',
   short: `Umbau: ${eur(sum(M.alteFeuerwache.out))}`,
+  figure: eur(sum(M.alteFeuerwache.out)),
   lines: [measureLine('Modernisierung und Umbau', 'alteFeuerwache'), grantLine('alteFeuerwache')!],
   place: `Jugendhilfezentrum Alte Feuerwache, ${youth.adresse_standort} (Daten der Stadt); Gebäude in OpenStreetMap (${places.alteFeuerwache.osm.join(', ')}).`,
   lat: places.alteFeuerwache.lat,
@@ -196,6 +205,7 @@ addBudget({
   id: 'turnhalleNeukirchen',
   title: 'Neue Turnhalle Neukirchen',
   short: `Neubau: ${eur(sum(M.turnhalleNeukirchen.out))}`,
+  figure: eur(sum(M.turnhalleNeukirchen.out)),
   lines: [measureLine('Neubau einer Turnhalle', 'turnhalleNeukirchen')],
   detail: flagLines(['turnhalleNeukirchen']),
   place: `Laut Entwurf „auf dem Gelände des ehemaligen Schwimmbads am Friedel-Netzer-Weg“ (S. ${LOC.turnhalleNeukirchen.ref.page}). Der Strahl steht in der Mitte dieser Straße (OpenStreetMap); das Grundstück selbst ist nicht genauer beschrieben.`,
@@ -207,6 +217,7 @@ addBudget({
   id: 'rechenzentrum',
   title: 'Rechenzentrum „Am Gasthausbusch“',
   short: `2028: Kauf ${eur(sum(M.rzAnkauf.out))}, Verkauf ${eur(sum(M.rzVerkauf.in))}`,
+  figure: `Verkauf ${eur(sum(M.rzVerkauf.in))}`,
   lines: [
     `Für 2028 plant die Stadt ${eur(sum(M.rzAnkauf.out))} ein, um Grundstücke von Landwirten zu kaufen, und ${eur(sum(M.rzVerkauf.in))} Einnahmen aus dem Verkauf von Grundstücken für ein Rechenzentrum.`,
   ],
@@ -233,6 +244,7 @@ for (const [key, pl, title] of [
     id: key,
     title,
     short: `Umgestaltung: ${eur(sum(M[key].out))}`,
+    figure: eur(sum(M[key].out)),
     lines: [measureLine('Umgestaltung des Platzes', key), grantLine(key)!],
     place: `Laut Entwurf die „Fokusräume Kirchplatz „An St. Martin“ in Frimmersdorf und „Peter-Kauertz-Platz“ in Neurath“ (S. ${LOC.kraftwerksdoerfer.ref.page}). Der Strahl steht in der Mitte der gleichnamigen Straße (OpenStreetMap).`,
     lat: pl.lat,
@@ -254,6 +266,7 @@ for (const [key, re, title] of [
     id: key,
     title,
     short: `Ganztag: ${eur(sum(M[key].out))}`,
+    figure: eur(sum(M[key].out)),
     lines: [measureLine('Ausbau für die Ganztagsbetreuung', key), grantLine(key)].filter((x): x is string => !!x),
     place: `Schuladresse aus den Schuldaten der Stadt: ${s.strasse}.`,
     lat: s.geo.lat,
@@ -270,6 +283,7 @@ addBudget({
   id: 'ohneOrt',
   title: 'Ohne genauen Ort',
   short: 'Weitere Vorhaben im Entwurf',
+  figure: `${NO_PLACE.length + SALES.length} Vorhaben`,
   lines: [
     ...NO_PLACE.map((k) => `${M[k].name.replace(/\s*\(.*\)$/, '')}: ${eur(sum(M[k].out))} (${span(M[k].out)})`),
     `Verkauf von Gewerbegrundstücken: ${eur(sum(M.verkaufGewerbe.in))} Einnahmen (${span(M.verkaufGewerbe.in)})`,
@@ -299,6 +313,7 @@ export const STADTTEIL_MARKS: Landmark[] = stadtteile
       category: 'menschen' as const,
       title: s.stadtteil,
       short: `${int(n)} Einwohner`,
+      figure: `${int(n)} Einwohner`,
       lines: [`Am ${STAND} lebten im Stadtteil ${s.stadtteil} ${int(n)} Menschen mit Hauptwohnsitz (Melderegister der Stadt).`],
       place: 'Mitte der Stadtteilfläche (Stadtteil-Grenzen der Stadt).',
       ...at(lat, lon),
@@ -307,6 +322,15 @@ export const STADTTEIL_MARKS: Landmark[] = stadtteile
     } satisfies Landmark;
   })
   .sort((a, b) => b.chart.bars[0].value - a.chart.bars[0].value);
+// in the card each district stands beside the others
+for (const l of STADTTEIL_MARKS)
+  l.card = {
+    bars: STADTTEIL_MARKS.map((o) => o.chart!.bars[0]),
+    scale: PEOPLE_SCALE,
+    unit: 'Menschen',
+    caption: `Einwohner je Stadtteil, ${STAND}`,
+    highlight: l.title,
+  };
 
 export const BIRTHS = geburten.map((g) => ({ year: Number(g.jahr), n: g.anzahl_geburten })).sort((a, b) => a.year - b.year);
 /** the maternity ward closed at the beginning of February 2021 (source in the sign); the years before are full years */
@@ -321,6 +345,7 @@ const births: Landmark = {
   category: 'menschen',
   title: 'Elisabethkrankenhaus',
   short: `bis ${BIRTHS_RANGE.to}: ${int(BIRTHS_RANGE.min)} bis ${int(BIRTHS_RANGE.max)} Geburten im Jahr`,
+  figure: `${BIRTHS.find((b) => b.n === BIRTHS_RANGE.max)!.year}: ${int(BIRTHS_RANGE.max)}, ${lastBirth.year}: ${int(lastBirth.n)} Geburten`,
   lines: [
     `Von ${BIRTHS_RANGE.from} bis ${BIRTHS_RANGE.to} kamen im Stadtgebiet jedes Jahr ${int(BIRTHS_RANGE.min)} bis ${int(BIRTHS_RANGE.max)} Kinder zur Welt. Damals hatte das Krankenhaus noch eine Geburtsstation.`,
     `Anfang Februar ${WARD_CLOSED} wurde sie geschlossen. Seitdem beurkundet das Standesamt nur noch wenige Geburten im Stadtgebiet (${lastBirth.year}: ${int(lastBirth.n)}).`,
@@ -363,6 +388,7 @@ const bike: Landmark = {
   category: 'verkehr',
   title: 'Radzählstelle Erft-Radweg',
   short: `${BIKE_YEARS[BIKE_YEARS.length - 1].year}: ${int(BIKE_YEARS[BIKE_YEARS.length - 1].perDay)} Räder am Tag`,
+  figure: `${int(BIKE_YEARS[BIKE_YEARS.length - 1].perDay)} Räder am Tag`,
   lines: [
     'Schleifen im Radweg zählen jedes Fahrrad, das hier vorbeifährt.',
     `Im Schnitt pro Zähltag: ${BIKE_YEARS.map((b) => `${b.year}: ${int(b.perDay)}`).join(', ')}.`,
@@ -387,6 +413,7 @@ export const STOLPERSTEINE: Landmark[] = [...groups.values()].map((g, i) => ({
   category: 'erinnerung' as const,
   title: g.length === 1 ? 'Stolperstein' : `${g.length} Stolpersteine`,
   short: `${g[0].strasse} ${g[0].nr}, ${g[0].ortsteil}`,
+  figure: '',
   lines: [`${g[0].strasse} ${g[0].nr}, ${g[0].ortsteil}`],
   detail: g.map((s) => s.steinbeschriftung.replace(/\s*\n\s*/g, ' · ')),
   place: 'Koordinaten aus dem Datensatz der Stadt.',

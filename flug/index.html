@@ -25,9 +25,17 @@
       </button>
       <p id="hint" class="hint" role="status" aria-live="polite"></p>
 
+      <aside id="card" class="card" aria-label="Ort in der Nähe" hidden>
+        <button type="button" class="card-main" aria-expanded="false" aria-controls="card-body">
+          <span class="card-head"><span class="icon"></span><span class="card-title"></span><span class="card-spark"></span></span>
+          <span class="card-short"></span>
+          <span class="card-more"><span class="more-t">Zahlen und Quellen</span> <kbd>I</kbd></span>
+        </button>
+        <div id="card-body" class="card-body" hidden></div>
+      </aside>
+
       <div id="stick" class="stick" aria-hidden="true"><div id="knob" class="knob"></div></div>
       <div class="dock">
-        <button type="button" id="cam" class="pill" aria-label="Blick wechseln (Taste C)">Blick</button>
         <div class="speed" role="group" aria-label="Tempo">
           <button type="button" id="slower" aria-label="langsamer">−</button>
           <output id="speed-out" aria-live="off">220 km/h</output>
@@ -38,10 +46,6 @@
 
       <div id="loading" class="loading" role="status">Die Stadt wird gebaut …</div>
 
-      <section id="panel-detail" class="panel sheet" role="dialog" aria-labelledby="detail-title" hidden>
-        <button type="button" class="close" aria-label="Schließen">×</button>
-        <div class="content"></div>
-      </section>
       <section id="panel-list" class="panel full" role="dialog" aria-labelledby="list-title" hidden>
         <button type="button" class="close" aria-label="Schließen">×</button>
         <div class="content"></div>

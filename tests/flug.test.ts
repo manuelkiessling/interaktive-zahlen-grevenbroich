@@ -226,3 +226,44 @@ describe('flight model', () => {
     expect(ahead.z).toBeCloseTo(1000, 6);
   });
 });
+
+describe('flug: marks and docked card', async () => {
+  const { pickFocus, CARD_RANGE, CARD_KEEP } = await import('../src/flug/focus');
+  const { markAlpha, MARK } = await import('../src/flug/marks');
+  const { labelled } = await import('../src/flug/chart2d');
+  const { LANDMARKS } = await import('../src/flug/landmarks');
+  const at = (id: string) => LANDMARKS.find((l) => l.id === id)!;
+  const north = (l: { x: number; z: number }, d: number) => ({ x: l.x, z: l.z + d, heading: 0 });
+
+  it('marks fade with distance and are gone far away', () => {
+    expect(markAlpha(100)).toBeGreaterThan(markAlpha(MARK.full + 500));
+    expect(markAlpha(MARK.full + 500)).toBeGreaterThan(markAlpha(MARK.fade));
+    expect(markAlpha(MARK.gone + 1)).toBe(0);
+    for (let d = 0; d < 4000; d += 50) expect(markAlpha(d + 50)).toBeLessThanOrEqual(markAlpha(d));
+  });
+
+  it('the card shows the place ahead and keeps it against flicker', () => {
+    const gs = at('gesamtschule3');
+    // 800 m south of it, heading north: the place is ahead
+    expect(pickFocus(LANDMARKS, north(gs, 800), null, null)?.id).toBe('gesamtschule3');
+    // far from everything: no card
+    expect(pickFocus(LANDMARKS, { x: 50000, z: 50000, heading: 0 }, null, null)).toBeNull();
+    // a place already in the card stays beyond the range where it would enter
+    const p = north(gs, (CARD_RANGE + CARD_KEEP) / 2);
+    expect(pickFocus([gs], p, null, null)).toBeNull();
+    expect(pickFocus([gs], p, gs, null)).toBe(gs);
+    // the course wins
+    const rz = at('rechenzentrum');
+    expect(pickFocus(LANDMARKS, north(gs, 100), null, rz)).toBe(rz);
+  });
+
+  it('charts label the extremes and the latest value', () => {
+    expect(labelled([5, 9, 1, 4, 6])).toEqual([false, true, true, false, true]);
+    expect(labelled([1, 2, 3])).toEqual([true, true, true]);
+  });
+
+  it('every place has a figure for its mark, budget places with an amount', () => {
+    for (const l of LANDMARKS) if (!l.quiet) expect(l.figure).not.toBe('');
+    for (const l of LANDMARKS.filter((l) => l.category === 'haushalt' && l.id !== 'ohneOrt')) expect(l.figure).toMatch(/€/);
+  });
+});
