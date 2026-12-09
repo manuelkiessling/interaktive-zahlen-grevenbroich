@@ -79,6 +79,49 @@ describe('Mitfliegen-Server', () => {
     await until(() => s.count() === 1);
   });
 
+  it('Rundflüge: fünf, solange weniger als drei Menschen fliegen, als solche gekennzeichnet und nicht mitgezählt', async () => {
+    const { s, port } = await start({ bots: true });
+    const a = await connect(port);
+    hello(a, [0, 0, 0]);
+    await until(() => a.got.filter((m) => m.t === 'j').length === 5);
+    const joins = a.got.filter((m) => m.t === 'j');
+    expect(joins.every((m) => m.bot === true && / Rundflug$/.test(m.name))).toBe(true);
+    await until(() => a.got.some((m) => m.t === 's' && m.p.length === 5));
+    const snap = a.got.find((m) => m.t === 's' && m.p.length === 5);
+    expect(snap.n).toBe(1);
+    for (const [id, t, ...pose] of snap.p) {
+      expect(joins.map((m) => m.id)).toContain(id);
+      expect(Number.isInteger(t)).toBe(true);
+      expect(parsePose(pose)).toEqual(pose);
+    }
+    expect(await (await fetch(`http://127.0.0.1:${port}/health`)).json()).toEqual({ ok: true, players: 1, bots: 5 });
+    // whoever comes later finds them in the welcome, marked
+    const b = await connect(port);
+    hello(b, [1, -1, 1]);
+    await until(() => b.got.some((m) => m.t === 'w'));
+    expect(b.got.find((m) => m.t === 'w').players.filter((p: unknown[]) => p[2] === 1)).toHaveLength(5);
+    // three people: the round flights leave
+    const c = await connect(port);
+    hello(c, [2, -1, 2]);
+    await until(() => s.bots() === 0);
+    await until(() => a.got.filter((m) => m.t === 'l').length === 5);
+    // back to two: they come again; nobody left: gone
+    c.ws.close();
+    await until(() => s.bots() === 5);
+    a.ws.close();
+    b.ws.close();
+    await until(() => s.bots() === 0);
+  });
+
+  it('ohne Schalter keine Rundflüge', async () => {
+    const { s, port } = await start();
+    const a = await connect(port);
+    hello(a);
+    await wait(300);
+    expect(s.bots()).toBe(0);
+    expect(a.got.some((m) => m.t === 'j')).toBe(false);
+  });
+
   it('falsche Herkunft (Origin) wird abgewiesen, localhost nur mit Schalter', async () => {
     const { port } = await start();
     await expect(connect(port, 'https://example.org')).rejects.toThrow('403');
@@ -181,7 +224,7 @@ describe('Mitfliegen-Server', () => {
     await until(() => c.got.some((m) => m.t === 'w'));
     const r = await fetch(`http://127.0.0.1:${port}/health`);
     expect(r.status).toBe(200);
-    expect(await r.json()).toEqual({ ok: true, players: 1 });
+    expect(await r.json()).toEqual({ ok: true, players: 1, bots: 0 });
     expect((await fetch(`http://127.0.0.1:${port}/`)).status).toBe(404);
   });
 });

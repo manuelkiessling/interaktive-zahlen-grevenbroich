@@ -985,3 +985,13 @@ details.item summary {
   height: 0.55rem;
   border-radius: 50%;
 }
+/* a round flight of the server: lighter, a ring instead of a dot */
+.mp-tag.bot {
+  font-weight: 500;
+  color: var(--muted, #555);
+  background: rgba(255, 255, 255, 0.65);
+}
+.mp-tag.bot .dot {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px currentColor;
+}

@@ -73,7 +73,7 @@ function flyTogether(c: NameChoice | null) {
   if (mp) {
     if (c) mp.enable(c);
     else mp.disable();
-  } else for (const f of mpListeners) f({ state: c ? 'connecting' : 'off', name: c && composeName(c), others: 0 });
+  } else for (const f of mpListeners) f({ state: c ? 'connecting' : 'off', name: c && composeName(c), others: 0, bots: 0 });
 }
 function onMpStatus(s: MpStatus) {
   const el = $('mp-status');
@@ -282,11 +282,11 @@ function buildHelp(webgl: boolean) {
     mpText.textContent =
       s.state === 'off'
         ? 'Sie fliegen gerade allein: Niemand sieht Ihr Flugzeug, und die Seite baut keine Verbindung dafür auf.'
-        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild.`;
+        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Solange weniger als drei Menschen mitfliegen, drehen außerdem fünf Rundflüge der Seite ihre Runden über der Stadt; sie fliegen von selbst und heißen zum Beispiel „Kapellener Rundflug“.`;
     mpBtn.textContent = s.state === 'off' ? 'Mit anderen fliegen …' : 'Gemeinsames Fliegen beenden';
   };
   mpListeners.push(mpRefresh);
-  mpRefresh({ state: 'off', name: null, others: 0 });
+  mpRefresh({ state: 'off', name: null, others: 0, bots: 0 });
   mpBtn.addEventListener('click', () => (together ? flyTogether(null) : openStart(true)));
   range.addEventListener('pointerdown', () => peek(true));
   range.addEventListener('pointerup', () => peek(false));

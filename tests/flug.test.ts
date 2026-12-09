@@ -515,7 +515,13 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     s.receive({ t: 'w', id: 5, name: composeName([0, -1, 0]), players: [[2, 'Ruhige Möwe']] });
     s.receive({ t: 'j', id: 9, name: 'Flinker Kranich' });
     expect([...layer.querySelectorAll('.mp-tag')].map((t) => t.textContent)).toEqual(['Ruhige Möwe', 'Flinker Kranich']);
-    expect(status.at(-1)).toMatchObject({ state: 'on', others: 2 });
+    expect(status.at(-1)).toMatchObject({ state: 'on', others: 2, bots: 0 });
+    // round flights of the server: shown, marked, not counted as people
+    s.receive({ t: 'j', id: 11, name: 'Kapellener Rundflug', bot: true });
+    expect(status.at(-1)).toMatchObject({ others: 2, bots: 1 });
+    expect(layer.querySelector('.mp-tag.bot')?.textContent).toBe('Kapellener Rundflug');
+    expect(layer.querySelectorAll('.mp-tag.bot')).toHaveLength(1);
+    s.receive({ t: 'l', id: 11 });
     s.receive({ t: 'l', id: 9 });
     expect(layer.querySelectorAll('.mp-tag')).toHaveLength(1);
     // half way, and the heading the short way round (from 6.2 over 2π to 0.1)
@@ -626,6 +632,12 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     }
     // never more than a usual frame's way plus a little, even when the late position pulls it 8 m sideways
     expect(Math.max(...steps)).toBeLessThan(36 / 60 + 0.5);
+  });
+
+  it('die Rundflüge des Servers fliegen zwischen den Orten der Seite (Wegpunkte im Gleichschritt)', async () => {
+    const { WAYPOINTS, pickWaypoints } = await import('../server/src/bots.ts');
+    const { LANDMARKS } = await import('../src/flug/landmarks');
+    expect(WAYPOINTS).toEqual(pickWaypoints(LANDMARKS));
   });
 
   it('das ganze Fluggebiet liegt innerhalb der Grenzen, die der Server prüft', () => {

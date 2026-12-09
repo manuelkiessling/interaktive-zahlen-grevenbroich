@@ -9,7 +9,8 @@ import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { composeName } from './names.ts';
-import { LIMITS, parseMove, type Pose, type ServerMessage } from './protocol.ts';
+import { LIMITS, parseMove, parsePose, type Pose, type ServerMessage } from './protocol.ts';
+import { BOTS, botPose, createBot, stepBot, type Bot } from './bots.ts';
 
 export const PRODUCTION_ORIGINS = ['https://manuel.kiessling.net', 'https://manuelkiessling.github.io'];
 
@@ -21,6 +22,10 @@ export type Options = {
   /** behind a proxy (Traefik): the address is the last entry of X-Forwarded-For */
   trustProxy?: boolean;
   limits?: Partial<typeof LIMITS>;
+  /** round flights of the server while few people fly (bots.ts); off unless given */
+  bots?: Partial<typeof BOTS> | boolean;
+  /** random numbers for the round flights (tests) */
+  random?: () => number;
 };
 
 /** pose and clock: the last position and the sender's time of it; fresh: not yet sent out in a snapshot */
@@ -34,6 +39,10 @@ export function createFlightServer(opts: Options = {}) {
   const players = new Map<WebSocket, Player>();
   const perAddress = new Map<string, number>();
   let nextId = 1;
+  const botRules = opts.bots ? { ...BOTS, ...(opts.bots === true ? {} : opts.bots) } : null;
+  const rnd = opts.random ?? Math.random;
+  let bots: Bot[] = [];
+  let lastTick = Date.now();
 
   const named = () => [...players.values()].filter((p) => p.name);
   const send = (ws: WebSocket, m: ServerMessage) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(m));
@@ -46,7 +55,7 @@ export function createFlightServer(opts: Options = {}) {
     // the health check for the container and the proxy: no names, no addresses, only the number of people
     if (req.method === 'GET' && req.url === '/health') {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, players: named().length }));
+      res.end(JSON.stringify({ ok: true, players: named().length, bots: bots.length }));
       return;
     }
     res.writeHead(404, { 'content-type': 'text/plain' });
@@ -106,7 +115,9 @@ export function createFlightServer(opts: Options = {}) {
         }
         p.name = name;
         p.id = nextId++;
-        send(ws, { t: 'w', id: p.id, name, players: named().filter((q) => q !== p).map((q) => [q.id, q.name!]) });
+        const others: [number, string, 1?][] = named().filter((q) => q !== p).map((q) => [q.id, q.name!]);
+        for (const b of bots) others.push([b.id, b.name, 1]);
+        send(ws, { t: 'w', id: p.id, name, players: others });
         broadcast({ t: 'j', id: p.id, name }, ws);
         return;
       }
@@ -135,15 +146,43 @@ export function createFlightServer(opts: Options = {}) {
     const now = Date.now();
     for (const p of players.values()) if (now - p.seen > limits.idle * 1000) p.ws.terminate();
     const list = named();
+    roundFlights(list.length, now);
     if (!list.length) return;
     const fresh = list.filter((p) => p.fresh && p.pose);
-    if (!fresh.length) return;
+    if (!fresh.length && !bots.length) return;
     for (const p of fresh) p.fresh = false;
-    broadcast({ t: 's', n: list.length, p: fresh.map((p) => [p.id, p.clock, ...p.pose!] as [number, number, ...Pose]) });
+    const out = fresh.map((p) => [p.id, p.clock, ...p.pose!] as [number, number, ...Pose]);
+    for (const b of bots) {
+      const pose = parsePose(botPose(b));
+      if (pose) out.push([b.id, now, ...pose]);
+    }
+    broadcast({ t: 's', n: list.length, p: out });
   }, 1000 / limits.snapshotHz);
+
+  /** the round flights: there while at least one and fewer than `below` people fly, moved on every tick */
+  function roundFlights(people: number, now: number) {
+    const dt = Math.min(1, (now - lastTick) / 1000);
+    lastTick = now;
+    const want = !!botRules && people > 0 && people < botRules.below;
+    if (want && !bots.length) {
+      // different places in the names, in a random order
+      const start = Math.floor(rnd() * 9);
+      for (let i = 0; i < botRules!.count; i++) {
+        const b = createBot(nextId++, start + i, rnd);
+        bots.push(b);
+        broadcast({ t: 'j', id: b.id, name: b.name, bot: true });
+      }
+    } else if (!want && bots.length) {
+      for (const b of bots) broadcast({ t: 'l', id: b.id });
+      bots = [];
+    }
+    for (const b of bots) stepBot(b, dt, rnd);
+  }
 
   return {
     http,
+    /** round flights flying now (tests) */
+    bots: () => bots.length,
     listen: (port: number, host?: string) => new Promise<number>((resolve) => http.listen(port, host, () => resolve((http.address() as { port: number }).port))),
     /** people with a name (for /health and tests) */
     count: () => named().length,

@@ -33,6 +33,10 @@ npm run dev        # Port 8787, erlaubt auch http://localhost
 
 Die Flugseite im Entwicklungsserver (`npm run dev` im Hauptordner) verbindet sich mit `ws://localhost:8787`, ein anderes Ziel geht mit `VITE_MP_URL=ws://…`. Der gebaute Flug kennt nur `wss://grevenbroich-flug.manuel.kiessling.net`; die Content-Security-Policy erlaubt genau diese Adresse, und `tools/check-dist.ts` prüft das.
 
+## Rundflüge
+
+Solange mindestens ein und weniger als drei Menschen mitfliegen, fliegt der Server fünf eigene Flugzeuge zwischen den Orten der Seite (`src/bots.ts`). Sie sind gekennzeichnet (`bot: true`, Namen wie „Kapellener Rundflug“), werden nicht als Mitfliegende gezählt und verschwinden, sobald drei Menschen da sind. Abschalten mit `BOTS=0`.
+
 ## Betrieb auf vs1 (Docker hinter Traefik)
 
 Voraussetzungen: Das Netz `outermost_router` und Traefik v3 mit dem Entrypoint `websecure` laufen, und DNS sowie Zertifikat für `grevenbroich-flug.manuel.kiessling.net` stehen.

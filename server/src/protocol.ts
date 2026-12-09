@@ -8,8 +8,9 @@
  *                                    the browser's own clock (ms) when it was taken: the others move along
  *                                    that clock, so that neither the server's rhythm nor the network shakes them
  * Server → browser
- *   {"t":"w","id":7,"name":"…","players":[[id,"name"],…]}   welcome, with everybody already there
- *   {"t":"j","id":8,"name":"…"} / {"t":"l","id":8}           somebody joins / leaves
+ *   {"t":"w","id":7,"name":"…","players":[[id,"name"],…]}   welcome, with everybody already there ([id,"name",1]:
+ *                                                              a round flight of the server, bots.ts)
+ *   {"t":"j","id":8,"name":"…"} / {"t":"l","id":8}           somebody joins / leaves ("bot":true: a round flight)
  *   {"t":"s","n":3,"p":[[id,t,x,y,z,h,p,b,s],…]}             snapshot, 10 times a second, with the positions
  *                                                              that are new since the last one (t: sender's clock)
  *   {"t":"full"}                                               no room (then the server closes)
@@ -70,8 +71,8 @@ export function parseMove(v: unknown): { t: number; pose: Pose } | null {
 export const encodeMove = (p: Pose, t: number) => JSON.stringify([r1(p[0]), r1(p[1]), r1(p[2]), r3(p[3]), r3(p[4]), r3(p[5]), r1(p[6]), Math.round(t)]);
 
 export type ServerMessage =
-  | { t: 'w'; id: number; name: string; players: [number, string][] }
-  | { t: 'j'; id: number; name: string }
+  | { t: 'w'; id: number; name: string; players: [id: number, name: string, bot?: 1][] }
+  | { t: 'j'; id: number; name: string; bot?: true }
   | { t: 'l'; id: number }
   | { t: 's'; n: number; p: [id: number, t: number, ...pose: Pose][] }
   | { t: 'full' };
