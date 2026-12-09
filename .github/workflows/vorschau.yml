@@ -1,6 +1,7 @@
 # Preview of a branch on the webspace, in a folder of its own that nothing links to and search engines skip
 # (X-Robots-Tag noindex): https://manuel.kiessling.net/grevenbroich-interaktiv/<folder>/
 # Started by hand only: Actions → Vorschau → Run workflow, choose the branch ("Use workflow from") and the folder.
+# With "remove" it deletes that preview folder instead (only folders named vorschau-…).
 # The live site, luftbild/ and other previews stay as they are.
 name: Vorschau
 
@@ -11,6 +12,10 @@ on:
         description: Unterordner für die Vorschau (nur a–z, 0–9, Bindestrich)
         default: vorschau-mitfliegen
         type: string
+      remove:
+        description: Den Vorschau-Ordner löschen statt hochladen
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -28,19 +33,44 @@ jobs:
       - name: Check the folder name
         run: |
           [[ "$FOLDER" =~ ^vorschau-[a-z0-9-]{1,40}$ ]] || { echo "Ordnername muss mit vorschau- beginnen und darf nur a–z, 0–9 und - enthalten"; exit 1; }
+      - name: Remove the preview
+        if: inputs.remove
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -c "
+            set sftp:auto-confirm yes
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            rm -r -f \"$SFTP_FOLDER/$FOLDER\"
+          "
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://manuel.kiessling.net/grevenbroich-interaktiv/$FOLDER/flug/")
+          echo "after removal: $code"
+          [ "$code" = 404 ]
       - uses: actions/checkout@v4
+        if: ${{ !inputs.remove }}
       - uses: actions/setup-node@v4
+        if: ${{ !inputs.remove }}
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: ${{ !inputs.remove }}
       - run: npm run check
+        if: ${{ !inputs.remove }}
       - run: npm run build
+        if: ${{ !inputs.remove }}
       - name: Keep search engines out
+        if: ${{ !inputs.remove }}
         run: |
           printf '\n# preview: not for search engines\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+        if: ${{ !inputs.remove }}
       - name: Upload
+        if: ${{ !inputs.remove }}
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
@@ -56,6 +86,7 @@ jobs:
             mirror --reverse --no-perms dist \"$SFTP_FOLDER/$FOLDER\"
           "
       - name: Check
+        if: ${{ !inputs.remove }}
         run: |
           URL="https://manuel.kiessling.net/grevenbroich-interaktiv/$FOLDER/"
           curl -fsS -o live.html "${URL}flug/" && cmp live.html dist/flug/index.html
