@@ -96,6 +96,8 @@ function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = t
 
 /** set by start(): opens the docked card with the details of a place */
 let showDetail: (l: Landmark) => void = () => {};
+// tapping a mark in the sky: course to that place, and it becomes the place of the docked card
+let selectPlace: (l: Landmark) => void = () => {};
 
 function buildList() {
   const c = panels.list.querySelector('.content')!;
@@ -243,7 +245,7 @@ async function start() {
   scene.add(plane);
 
   const layer = $('signs');
-  const marks = createMarks(LANDMARKS, scene, layer, showDetail, reduced);
+  const marks = createMarks(LANDMARKS, scene, layer, (l) => selectPlace(l), reduced);
   controls = createControls($('stick'), $('knob'), canvas);
 
   flyTo = (l: Landmark) => {
@@ -271,6 +273,12 @@ async function start() {
     flight.assist = 'course';
   };
   compass.addEventListener('click', setCourse);
+  selectPlace = (l: Landmark) => {
+    course = next = l;
+    flight.target = { x: l.x, z: l.z };
+    flight.assist = 'course';
+    if (l !== cardPlace) showCard(l);
+  };
   compass.hidden = false;
   const hint = $('hint');
   let hintText = '';
