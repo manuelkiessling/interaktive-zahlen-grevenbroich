@@ -165,7 +165,6 @@
   .teaser {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
-    margin-top: 2.5rem;
     border-radius: 0.9rem;
     overflow: hidden;
     background: #22363c;

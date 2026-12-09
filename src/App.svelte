@@ -35,6 +35,7 @@
 
 <header class="hero">
   <div class="inner">
+    <FlugTeaser />
     <h1>Grevenbroich in Zahlen</h1>
     <p class="sub">
       Was die offenen Daten der Stadt über Grevenbroich erzählen: zum Ausprobieren, mit Quelle zu jeder Zahl.
@@ -47,7 +48,6 @@
         {/each}
       </ol>
     </nav>
-    <FlugTeaser />
   </div>
 </header>
 
@@ -91,13 +91,14 @@
   .hero {
     background: var(--ink);
     color: var(--paper);
-    padding: clamp(3rem, 10vw, 7rem) 1.25rem clamp(2.5rem, 7vw, 5rem);
+    padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem clamp(2.5rem, 7vw, 5rem);
   }
   .inner {
     max-width: var(--wide);
     margin-inline: auto;
   }
   h1 {
+    margin-top: clamp(2.5rem, 7vw, 4.5rem);
     font-size: clamp(2.8rem, 11vw, 6.5rem);
     font-weight: 800;
     letter-spacing: -0.035em;
