@@ -324,8 +324,9 @@ describe('flug: aerial photograph tiles', async () => {
     expect(LUFTBILD.url(17, 1, 2)).toBe('https://manuel.kiessling.net/grevenbroich-interaktiv/luftbild/17/1/2.jpg');
     const dirs = CSP.split('; ');
     expect(dirs.find((d) => d.startsWith('img-src'))).toContain('https://manuel.kiessling.net');
-    expect(dirs).toContain("connect-src 'none'");
-    expect(dirs.filter((d) => d.includes('manuel.kiessling.net'))).toHaveLength(1);
+    // the only connection allowed: the server for flying together (opt-in), nothing else
+    expect(dirs.filter((d) => d.startsWith('connect-src'))).toEqual(['connect-src wss://grevenbroich-flug.manuel.kiessling.net']);
+    expect(dirs.filter((d) => d.includes('https://manuel.kiessling.net'))).toHaveLength(1);
   });
 });
 
@@ -444,5 +445,106 @@ describe('Haushalt im Überblick (Installation)', async () => {
     expect(splitTwo('Haushalt 2027 im Überblick')).toEqual(['Haushalt 2027', 'im Überblick']);
     expect(splitTwo('Entwurf').length).toBe(1);
     expect(splitTwo(INSTALLATION.note).join(' ')).toBe(INSTALLATION.note);
+  });
+});
+
+describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
+  const { Scene } = await import('three');
+  const { createMultiplayer, poseAt, PLAYER_COLORS } = await import('../src/flug/multiplayer');
+  const { AREA, LIMITS, SERVER_URL, parsePose } = await import('../server/src/protocol.ts');
+  const { composeName } = await import('../server/src/names.ts');
+  const { CATEGORIES, MONEY } = await import('../src/flug/landmarks');
+
+  /** a stand-in for the browser's WebSocket that records what would be sent */
+  class FakeSocket extends EventTarget {
+    static made: FakeSocket[] = [];
+    sent: string[] = [];
+    readyState = 0;
+    constructor(public url: string) {
+      super();
+      FakeSocket.made.push(this);
+    }
+    send(d: string) {
+      this.sent.push(d);
+    }
+    close() {
+      this.readyState = 3;
+    }
+    open() {
+      this.readyState = 1;
+      this.dispatchEvent(new Event('open'));
+    }
+    receive(m: unknown) {
+      const e = new Event('message') as Event & { data: string };
+      e.data = JSON.stringify(m);
+      this.dispatchEvent(e);
+    }
+  }
+  const make = () => {
+    FakeSocket.made = [];
+    const status: unknown[] = [];
+    const layer = document.createElement('div');
+    const mp = createMultiplayer({ scene: new Scene(), layer, url: SERVER_URL, onStatus: (s) => status.push(s), socket: (u) => new FakeSocket(u) as unknown as WebSocket });
+    return { mp, layer, status };
+  };
+
+  it('ohne Wahl keine Verbindung; nach der Wahl genau eine, zum eigenen Server, mit nur drei Listennummern', () => {
+    const { mp } = make();
+    expect(FakeSocket.made).toHaveLength(0);
+    mp.update({ position: { distanceTo: () => 0 } } as never, { x: 0, y: 190, z: 0, heading: 0, pitch: 0, bank: 0, speed: 35 }, 800, 600);
+    expect(FakeSocket.made).toHaveLength(0);
+    mp.enable([3, 0, 18]);
+    expect(FakeSocket.made).toHaveLength(1);
+    const s = FakeSocket.made[0];
+    expect(s.url).toBe('wss://grevenbroich-flug.manuel.kiessling.net');
+    s.open();
+    expect(s.sent).toEqual(['{"t":"h","n":[3,0,18]}']);
+    mp.disable();
+    expect(s.readyState).toBe(3);
+    expect(mp.active()).toBe(false);
+    // a name that is not on the lists is not even tried
+    mp.enable([99, 0, 0] as never);
+    expect(FakeSocket.made).toHaveLength(1);
+  });
+
+  it('die anderen: Namensschild aus der Begrüßung, Bewegung zwischen den Momentaufnahmen', () => {
+    const { mp, layer, status } = make();
+    mp.enable([0, -1, 0]);
+    const s = FakeSocket.made[0];
+    s.open();
+    s.receive({ t: 'w', id: 5, name: composeName([0, -1, 0]), players: [[2, 'Ruhige Möwe']] });
+    s.receive({ t: 'j', id: 9, name: 'Flinker Kranich' });
+    expect([...layer.querySelectorAll('.mp-tag')].map((t) => t.textContent)).toEqual(['Ruhige Möwe', 'Flinker Kranich']);
+    expect(status.at(-1)).toMatchObject({ state: 'on', others: 2 });
+    s.receive({ t: 'l', id: 9 });
+    expect(layer.querySelectorAll('.mp-tag')).toHaveLength(1);
+    // half way, and the heading the short way round (from 6.2 over 2π to 0.1)
+    const mid = poseAt([{ t: 0, pose: [0, 100, 0, 6.2, 0, 0, 30] }, { t: 100, pose: [10, 120, -20, 0.1, 0.2, 0, 40] }], 50)!;
+    expect(mid).toEqual([5, 110, -10, expect.any(Number), 0.1, 0, 35]);
+    expect(mid[3]).toBeCloseTo(6.2 + (0.1 + Math.PI * 2 - 6.2) / 2, 6);
+    expect(poseAt([{ t: 0, pose: [0, 100, 0, 0, 0, 0, 30] }], 500)).toEqual([0, 100, 0, 0, 0, 0, 30]);
+    mp.disable();
+    expect(layer.querySelectorAll('.mp-tag')).toHaveLength(0);
+  });
+
+  it('das ganze Fluggebiet liegt innerhalb der Grenzen, die der Server prüft', () => {
+    const city = decodeCity(fromBase64(city64));
+    let [x0, x1, z0, z1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const b of city.buildings) for (const [x, z] of b.pts) [x0, x1, z0, z1] = [Math.min(x0, x), Math.max(x1, x), Math.min(z0, z), Math.max(z1, z)];
+    // as in main.ts: the plane turns back beyond this circle; 3 km more for the turn
+    const r = Math.max(x1 - x0, z1 - z0) / 2 + 1500 + 3000;
+    const [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2];
+    expect(cx - r).toBeGreaterThan(AREA.minX);
+    expect(cx + r).toBeLessThan(AREA.maxX);
+    expect(cz - r).toBeGreaterThan(AREA.minZ);
+    expect(cz + r).toBeLessThan(AREA.maxZ);
+    expect(parsePose([cx, 1100, cz, 1, 0.5, 0.6, 160])).not.toBeNull();
+    expect(1000 / LIMITS.sendHz).toBeGreaterThan(1000 / LIMITS.rate);
+  });
+
+  it('eigene Farben der Flugzeuge, keine Farbe der Daten', () => {
+    const data = [...Object.values(CATEGORIES).map((c) => c.color), ...Object.values(MONEY)].map((c) => c.toLowerCase());
+    for (const c of PLAYER_COLORS) expect(data).not.toContain(c);
+    expect(new Set(PLAYER_COLORS).size).toBe(PLAYER_COLORS.length);
   });
 });

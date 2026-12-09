@@ -1,0 +1,174 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import WebSocket from 'ws';
+import { createFlightServer, type Options } from '../src/server.ts';
+import { LIMITS, parsePose } from '../src/protocol.ts';
+
+const ORIGIN = 'https://manuel.kiessling.net';
+const servers: ReturnType<typeof createFlightServer>[] = [];
+afterEach(async () => {
+  while (servers.length) await servers.pop()!.close();
+});
+
+async function start(opts: Options = {}) {
+  const s = createFlightServer(opts);
+  servers.push(s);
+  const port = await s.listen(0, '127.0.0.1');
+  return { s, port };
+}
+
+type Client = { ws: WebSocket; got: any[]; closed: Promise<{ code: number; reason: string }> };
+function connect(port: number, origin = ORIGIN, headers: Record<string, string> = {}): Promise<Client> {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(`ws://127.0.0.1:${port}`, { headers: { origin, ...headers } });
+    const got: any[] = [];
+    const closed = new Promise<{ code: number; reason: string }>((r) => ws.on('close', (code, reason) => r({ code, reason: reason.toString() })));
+    ws.on('message', (d) => got.push(JSON.parse(d.toString())));
+    ws.on('open', () => resolve({ ws, got, closed }));
+    ws.on('unexpected-response', (_req, res) => reject(new Error(String(res.statusCode))));
+    ws.on('error', reject);
+  });
+}
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const until = async (f: () => boolean, ms = 2000) => {
+  const t = Date.now();
+  while (!f()) {
+    if (Date.now() - t > ms) throw new Error('timeout');
+    await wait(10);
+  }
+};
+const hello = (c: Client, n: unknown = [0, -1, 0]) => c.ws.send(JSON.stringify({ t: 'h', n }));
+const pose = [100, 190, -300, 0.5, 0, 0.1, 35];
+
+describe('Mitfliegen-Server', () => {
+  it('begrüßt mit dem selbst zusammengesetzten Namen, zwei sehen sich gegenseitig', async () => {
+    const { s, port } = await start();
+    const a = await connect(port);
+    hello(a, [0, 0, 0]);
+    await until(() => a.got.some((m) => m.t === 'w'));
+    expect(a.got.find((m) => m.t === 'w')).toMatchObject({ name: 'Flinker Kapellener Kranich', players: [] });
+    const b = await connect(port, 'https://manuelkiessling.github.io');
+    hello(b, [1, -1, 18]);
+    await until(() => b.got.some((m) => m.t === 'w'));
+    const wb = b.got.find((m) => m.t === 'w');
+    expect(wb.name).toBe('Ruhige Möwe');
+    expect(wb.players).toEqual([[a.got[0].id, 'Flinker Kapellener Kranich']]);
+    await until(() => a.got.some((m) => m.t === 'j'));
+    expect(a.got.find((m) => m.t === 'j')).toEqual({ t: 'j', id: wb.id, name: 'Ruhige Möwe' });
+    a.ws.send(JSON.stringify(pose));
+    await until(() => b.got.some((m) => m.t === 's' && m.p.length === 1));
+    const snap = b.got.find((m) => m.t === 's' && m.p.length === 1);
+    expect(snap.n).toBe(2);
+    expect(snap.p[0]).toEqual([a.got[0].id, ...pose]);
+    expect(s.count()).toBe(2);
+    a.ws.close();
+    await until(() => b.got.some((m) => m.t === 'l'));
+    expect(b.got.find((m) => m.t === 'l')).toEqual({ t: 'l', id: a.got[0].id });
+    await until(() => s.count() === 1);
+  });
+
+  it('falsche Herkunft (Origin) wird abgewiesen, localhost nur mit Schalter', async () => {
+    const { port } = await start();
+    await expect(connect(port, 'https://example.org')).rejects.toThrow('403');
+    await expect(connect(port, 'http://localhost:5173')).rejects.toThrow('403');
+    await expect(connect(port, '')).rejects.toThrow('403');
+    const dev = await start({ allowLocalhost: true });
+    const c = await connect(dev.port, 'http://localhost:5173');
+    expect(c.ws.readyState).toBe(WebSocket.OPEN);
+    await expect(connect(dev.port, 'http://localhost.example.org')).rejects.toThrow('403');
+  });
+
+  it('falsche Namensnummern oder Freitext: Verbindung wird getrennt, niemand erfährt davon', async () => {
+    const { s, port } = await start();
+    const watcher = await connect(port);
+    hello(watcher);
+    for (const bad of [{ t: 'h', n: [99, 0, 0] }, { t: 'h', n: [0, 0] }, { t: 'h', n: ['Flinke', 0, 0] }, { t: 'h', n: [0, 0, 0], name: 'Freitext' }, { t: 'x' }, 'Hallo', [1, 2, 3, 4, 5, 6, 7]]) {
+      const c = await connect(port);
+      c.ws.send(JSON.stringify(bad));
+      expect((await c.closed).code).toBe(1008);
+    }
+    const raw = await connect(port);
+    raw.ws.send('kein json');
+    expect((await raw.closed).code).toBe(1008);
+    await wait(150);
+    expect(watcher.got.some((m) => m.t === 'j')).toBe(false);
+    expect(s.count()).toBe(1);
+  });
+
+  it('unplausible Positionen trennen die Verbindung', async () => {
+    const { port } = await start();
+    for (const bad of [[1e6, 190, 0, 0, 0, 0, 35], [0, 190, 0, 0, 0, 0, 900], [0, -500, 0, 0, 0, 0, 35], [0, 190, 0, 0, 3, 0, 35], [0, 190, 0, 0, 0, 0], [0, 190, 0, 0, 0, 0, '35'], { x: 1 }]) {
+      const c = await connect(port);
+      hello(c);
+      c.ws.send(JSON.stringify(bad));
+      expect((await c.closed).code).toBe(1008);
+    }
+    expect(parsePose([1.234, 2, 3, -0.5, 0, 0, 35.04])).toEqual([1.2, 2, 3, Number((Math.PI * 2 - 0.5).toFixed(3)), 0, 0, 35]);
+  });
+
+  it('zu viele oder zu große Nachrichten trennen die Verbindung', async () => {
+    const { port } = await start();
+    const flood = await connect(port);
+    hello(flood);
+    for (let i = 0; i < 60; i++) flood.ws.send(JSON.stringify(pose));
+    expect((await flood.closed).code).toBe(1008);
+    const big = await connect(port);
+    big.ws.send(JSON.stringify({ t: 'h', n: [0, 0, 0], pad: 'x'.repeat(LIMITS.maxMessage) }));
+    expect((await big.closed).code).toBe(1009);
+    // the normal pace keeps the connection
+    const ok = await connect(port);
+    hello(ok);
+    for (let i = 0; i < 20; i++) {
+      ok.ws.send(JSON.stringify(pose));
+      await wait(1000 / LIMITS.sendHz);
+    }
+    expect(ok.ws.readyState).toBe(WebSocket.OPEN);
+  });
+
+  it('höchstens drei Verbindungen je Adresse; hinter dem Proxy zählt X-Forwarded-For', async () => {
+    const { port } = await start();
+    const c = [await connect(port), await connect(port), await connect(port)];
+    await expect(connect(port)).rejects.toThrow('429');
+    c[0].ws.close();
+    await c[0].closed;
+    await wait(50);
+    expect((await connect(port)).ws.readyState).toBe(WebSocket.OPEN);
+    const proxied = await start({ trustProxy: true });
+    for (let i = 0; i < 3; i++) await connect(proxied.port, ORIGIN, { 'x-forwarded-for': '203.0.113.5' });
+    await expect(connect(proxied.port, ORIGIN, { 'x-forwarded-for': '203.0.113.5' })).rejects.toThrow('429');
+    expect((await connect(proxied.port, ORIGIN, { 'x-forwarded-for': '198.51.100.7' })).ws.readyState).toBe(WebSocket.OPEN);
+  });
+
+  it('der Himmel ist voll: wer zu viel ist, bekommt „full“', async () => {
+    const { port } = await start({ limits: { maxPlayers: 2, maxPerAddress: 10 } });
+    for (let i = 0; i < 2; i++) {
+      const c = await connect(port);
+      hello(c);
+      await until(() => c.got.some((m) => m.t === 'w'));
+    }
+    const late = await connect(port);
+    hello(late);
+    const closed = await late.closed;
+    expect(late.got).toEqual([{ t: 'full' }]);
+    expect(closed.code).toBe(1013);
+  });
+
+  it('wer 10 s nichts sendet, fällt heraus (hier verkürzt)', async () => {
+    const { s, port } = await start({ limits: { idle: 0.3 } });
+    const c = await connect(port);
+    hello(c);
+    await until(() => s.count() === 1);
+    await c.closed;
+    await until(() => s.count() === 0);
+  });
+
+  it('/health: ok und die Zahl der Mitfliegenden, sonst nichts', async () => {
+    const { port } = await start();
+    const c = await connect(port);
+    hello(c);
+    await until(() => c.got.some((m) => m.t === 'w'));
+    const r = await fetch(`http://127.0.0.1:${port}/health`);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ ok: true, players: 1 });
+    expect((await fetch(`http://127.0.0.1:${port}/`)).status).toBe(404);
+  });
+});

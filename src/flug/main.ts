@@ -9,6 +9,9 @@ import './flug.css';
 import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, START, type Category, type Landmark } from './landmarks';
 import { createInstallation } from './installation';
+import { createMultiplayer, type MpStatus, type Multiplayer } from './multiplayer';
+import { ADJECTIVES, NOUNS, PLACES, composeName, inflect, randomChoice, type NameChoice } from '../../server/src/names.ts';
+import { SERVER_URL } from '../../server/src/protocol.ts';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
 import { createControls } from './controls';
 import { makePlane } from './plane';
@@ -39,13 +42,13 @@ function h(tag: string, attrs: Record<string, string> | null, ...kids: (Node | s
 
 // ------------------------------------------------------------------ panels
 
-const panels = { list: $('panel-list'), help: $('panel-help') };
+const panels = { list: $('panel-list'), help: $('panel-help'), start: $('panel-start') };
 let lastFocus: HTMLElement | null = null;
 function openPanel(p: HTMLElement) {
   for (const q of Object.values(panels)) if (q !== p) q.hidden = true;
   if (p.hidden) lastFocus = document.activeElement as HTMLElement;
   p.hidden = false;
-  (p.querySelector('h2') as HTMLElement | null)?.focus();
+  (p.querySelector('[data-focus]') as HTMLElement | null)?.focus() ?? (p.querySelector('h2') as HTMLElement | null)?.focus();
 }
 function closePanels() {
   const was = Object.values(panels).some((p) => !p.hidden);
@@ -54,7 +57,122 @@ function closePanels() {
 }
 let cardOpen = false;
 const paused = () => cardOpen || Object.values(panels).some((p) => !p.hidden);
-for (const p of Object.values(panels)) p.querySelector('.close')!.addEventListener('click', closePanels);
+for (const p of Object.values(panels)) p.querySelector('.close')?.addEventListener('click', closePanels);
+
+// ------------------------------------------------------------------ flying together (opt-in)
+
+/** the server; in the dev server a local one (VITE_MP_URL, default ws://localhost:8787); the built page knows only
+ *  the real address, which its Content-Security-Policy allows as the only connection */
+const MP_URL: string = import.meta.env.DEV ? import.meta.env.VITE_MP_URL || 'ws://localhost:8787' : SERVER_URL;
+let mp: Multiplayer | null = null;
+/** the choice of the start screen, kept only in this variable (asked again at every start) */
+let together: NameChoice | null = null;
+const mpListeners: ((s: MpStatus) => void)[] = [];
+function flyTogether(c: NameChoice | null) {
+  together = c;
+  if (mp) {
+    if (c) mp.enable(c);
+    else mp.disable();
+  } else for (const f of mpListeners) f({ state: c ? 'connecting' : 'off', name: c && composeName(c), others: 0 });
+}
+function onMpStatus(s: MpStatus) {
+  const el = $('mp-status');
+  const text =
+    s.state === 'off' ? '' : s.state === 'connecting' ? 'Verbindung zu den anderen …' : s.state === 'retry' ? 'Verbindung unterbrochen, neuer Versuch …' : s.state === 'full' ? 'Der Himmel ist gerade voll, neuer Versuch in Kürze' : s.others ? `${int(s.others)} ${s.others === 1 ? 'fliegt' : 'fliegen'} mit` : 'Noch fliegt niemand mit';
+  if (el.textContent !== text) el.textContent = text;
+  el.hidden = !text;
+  for (const f of mpListeners) f(s);
+}
+
+/** the start screen: alone or together; for together the name from the lists (dice or choose) */
+function buildStart() {
+  const c = panels.start.querySelector('.content')!;
+  let pick: NameChoice = randomChoice();
+  const out = h('output', { class: 'mp-name', 'aria-live': 'polite' });
+  const sel = (label: string, options: string[], none?: string) => {
+    const s = h('select', null, ...(none ? [h('option', { value: '-1' }, none)] : []), ...options.map((o, i) => h('option', { value: String(i) }, o))) as HTMLSelectElement;
+    return { s, row: h('label', null, label, s) };
+  };
+  // the adjective shown in the form of the chosen noun
+  const adj = sel('Eigenschaft', ADJECTIVES.map((a) => inflect(a, 'f')));
+  const place = sel('Stadtteil', [...PLACES], 'ohne');
+  const noun = sel('Vogel oder Flieger', NOUNS.map((n) => n.word));
+  const show = () => {
+    const g = NOUNS[pick[2]].genus;
+    adj.s.querySelectorAll('option').forEach((o, i) => (o.textContent = inflect(ADJECTIVES[i], g)));
+    adj.s.value = String(pick[0]);
+    place.s.value = String(pick[1]);
+    noun.s.value = String(pick[2]);
+    out.textContent = composeName(pick);
+  };
+  for (const [k, x] of [adj, place, noun].entries())
+    x.s.addEventListener('change', () => {
+      pick = [...pick] as NameChoice;
+      pick[k] = Number(x.s.value);
+      show();
+    });
+  const alone = h('button', { type: 'button', class: 'btn choice', 'data-focus': '' }, 'Alleine fliegen') as HTMLButtonElement;
+  const withOthers = h('button', { type: 'button', class: 'btn choice', 'aria-expanded': 'false', 'aria-controls': 'start-together' }, 'Mit anderen fliegen') as HTMLButtonElement;
+  const dice = h('button', { type: 'button', class: 'btn' }, 'Anderer Name') as HTMLButtonElement;
+  const go = h('button', { type: 'button', class: 'btn primary' }, 'Losfliegen') as HTMLButtonElement;
+  const step2 = h(
+    'div',
+    { id: 'start-together', class: 'together', hidden: '' },
+    h('p', { class: 'small' }, 'Ihr Name am Himmel:'),
+    out,
+    h('div', { class: 'row' }, dice),
+    h('details', null, h('summary', null, 'Selbst zusammenstellen'), h('div', { class: 'pick' }, adj.row, place.row, noun.row)),
+    h('p', { class: 'small' }, 'Übertragen werden nur dieser Name und Ihre Flugdaten (Ort, Höhe, Richtung, Tempo), an die gerade Mitfliegenden. Gespeichert wird nichts. ', h('a', { href: '../impressum/' }, 'Mehr zum Datenschutz')),
+    h('div', { class: 'row' }, go),
+  );
+  c.replaceChildren(
+    h(
+      'div',
+      null,
+      h('h2', { id: 'start-title', tabindex: '-1' }, 'Grevenbroich von oben'),
+      h('p', null, 'Wie möchten Sie fliegen?'),
+      h('div', { class: 'choices' }, alone, withOthers),
+      step2,
+    ),
+  );
+  const open2 = (on: boolean) => {
+    step2.hidden = !on;
+    withOthers.setAttribute('aria-expanded', String(on));
+    withOthers.classList.toggle('on', on);
+    if (on) {
+      show();
+      go.focus();
+    }
+  };
+  alone.addEventListener('click', () => {
+    open2(false);
+    flyTogether(null);
+    closePanels();
+  });
+  withOthers.addEventListener('click', () => open2(step2.hidden));
+  dice.addEventListener('click', () => {
+    pick = randomChoice();
+    show();
+  });
+  go.addEventListener('click', () => {
+    flyTogether(pick);
+    closePanels();
+  });
+  // keep the keyboard inside the dialog while it is open
+  panels.start.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...panels.start.querySelectorAll<HTMLElement>('button, select, summary, a[href]')].filter((x) => x.offsetParent !== null);
+    const i = f.indexOf(document.activeElement as HTMLElement);
+    if (e.shiftKey && i <= 0) (e.preventDefault(), f[f.length - 1].focus());
+    else if (!e.shiftKey && i === f.length - 1) (e.preventDefault(), f[0].focus());
+  });
+  /** open the screen again from the help: straight at the name */
+  return (together2: boolean) => {
+    openPanel(panels.start);
+    open2(together2);
+  };
+}
+let openStart: (together: boolean) => void = () => {};
 
 /** the full content of a place: for the opened card (without title, the card has it) and for the list */
 function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = true) {
@@ -157,6 +275,19 @@ function buildHelp(webgl: boolean) {
     peek(true);
     peek(false);
   });
+  // flying together: state, and switching it on or off afterwards (the start screen asks only once)
+  const mpText = h('p', null);
+  const mpBtn = h('button', { type: 'button', class: 'btn' }) as HTMLButtonElement;
+  const mpRefresh = (s: MpStatus) => {
+    mpText.textContent =
+      s.state === 'off'
+        ? 'Sie fliegen gerade allein: Niemand sieht Ihr Flugzeug, und die Seite baut keine Verbindung dafür auf.'
+        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild.`;
+    mpBtn.textContent = s.state === 'off' ? 'Mit anderen fliegen …' : 'Gemeinsames Fliegen beenden';
+  };
+  mpListeners.push(mpRefresh);
+  mpRefresh({ state: 'off', name: null, others: 0 });
+  mpBtn.addEventListener('click', () => (together ? flyTogether(null) : openStart(true)));
   range.addEventListener('pointerdown', () => peek(true));
   range.addEventListener('pointerup', () => peek(false));
   range.addEventListener('blur', () => peek(false));
@@ -194,6 +325,10 @@ function buildHelp(webgl: boolean) {
         }),
       ),
       h('p', null, 'Je näher ein Ort ist, desto deutlicher wird seine Marke am Strahl. Den Ort, auf den Sie zufliegen, zeigt die Karte unten links, am Handy die Leiste über dem Steuerknüppel: Name und wichtigste Zahl. Antippen, Anklicken oder die Taste I öffnet Grafik, Erläuterung und Quellen; solange sie offen ist, hält der Flug an.'),
+      h('h3', null, 'Gemeinsam fliegen'),
+      mpText,
+      mpBtn,
+      h('p', { class: 'small' }, 'Dabei gehen nur der Name aus der Liste und Ihre Flugdaten an die gerade Mitfliegenden; gespeichert wird nichts. ', h('a', { href: '../impressum/' }, 'Mehr zum Datenschutz')),
       h('h3', null, 'Das Modell'),
       h(
         'p',
@@ -203,7 +338,7 @@ function buildHelp(webgl: boolean) {
       h('p', null, 'Der Boden zeigt Luftbilder des Landes Nordrhein-Westfalen (Digitale Orthophotos). Solange sie laden oder wenn keine Verbindung besteht, zeigt er die Flächen aus OpenStreetMap in einfachen Farben.'),
       h('p', null, h('a', { href: OSM_SRC.url }, '© OpenStreetMap-Mitwirkende, Open Database License (ODbL)')),
       h('p', null, h('a', { href: LUFTBILD.license }, 'Luftbild: Geobasis NRW (DOP), Datenlizenz Deutschland – Zero – Version 2.0')),
-      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net.'),
+      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net. Nur wenn Sie mit anderen fliegen, tauscht sie außerdem Name und Flugdaten mit grevenbroich-flug.manuel.kiessling.net aus.'),
       !webgl && h('p', { class: 'draft' }, 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Die Liste „Orte“ enthält alle Zahlen.'),
       h('p', null, h('a', { href: '../' }, 'Zur Startseite „Grevenbroich in Zahlen“')),
       h('p', null, h('a', { href: '../impressum/' }, 'Impressum und Datenschutz')),
@@ -249,6 +384,11 @@ async function start() {
   buildList();
   const ok = webglAvailable();
   buildHelp(ok);
+  // asked at every start, before the town is ready: alone or with others
+  if (ok) {
+    openStart = buildStart();
+    openStart(false);
+  }
   if (!ok) {
     $('loading').textContent = 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Unter „Orte“ stehen alle Zahlen.';
     return;
@@ -301,6 +441,10 @@ async function start() {
   await Promise.all(['650 40px "Bricolage Grotesque Variable"', '500 40px "Instrument Sans Variable"'].map((f) => document.fonts.load(f).catch(() => null)));
   const inst = createInstallation(INSTALLATION, OVERVIEW_AT, { x: START.x, z: START.z }, Math.min(coarse ? 2 : 4, renderer.capabilities.getMaxAnisotropy()));
   scene.add(inst.group);
+  // the others in the sky, when chosen (the choice may come before the town is ready)
+  const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus });
+  mp = others;
+  if (together) others.enable(together);
   const overview = LANDMARKS.find((l) => l.id === 'ueberblick')!;
   overview.focus = inst.view;
   /** how far in front of a place to stand to have its whole width in view (between min and max) */
@@ -510,6 +654,7 @@ async function start() {
       if (want !== cardPlace) showCard(want);
     }
     inst.update(camera, w, hgt);
+    others.update(camera, flight, w, hgt);
     marks.update(camera, flight, cardPlace, dt, w, hgt, reserveTop, inst.covers);
 
     // compass: the nearest beam not right below

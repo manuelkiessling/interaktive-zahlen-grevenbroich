@@ -1,0 +1,33 @@
+# Mitfliegen-Server hinter Traefik v3 (Netz outermost_router) unter grevenbroich-flug.manuel.kiessling.net.
+# Kein Zugriffslog (es enthielte IP-Adressen), kein Volume: der Server hält alles nur im Arbeitsspeicher.
+services:
+  grevenbroich-flug:
+    build: .
+    image: grevenbroich-flug-server:latest
+    container_name: grevenbroich-flug
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      # hinter Traefik: die Adresse für die Grenze „3 Verbindungen je Adresse“ kommt aus X-Forwarded-For
+      TRUST_PROXY: "1"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    networks: [outermost_router]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }
+    labels:
+      - traefik.enable=true
+      - outermost_router.enable=true
+      - traefik.docker.network=outermost_router
+      - traefik.http.routers.grevenbroich-flug.rule=Host(`grevenbroich-flug.manuel.kiessling.net`)
+      - traefik.http.routers.grevenbroich-flug.entrypoints=websecure
+      - traefik.http.routers.grevenbroich-flug.tls=true
+      - traefik.http.routers.grevenbroich-flug.observability.accessLogs=false
+      - traefik.http.services.grevenbroich-flug.loadbalancer.server.port=8080
+
+networks:
+  outermost_router:
+    external: true

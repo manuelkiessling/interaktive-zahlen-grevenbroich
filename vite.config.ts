@@ -1,12 +1,15 @@
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { SERVER_URL } from './server/src/protocol.ts';
 
 /**
  * The site is strictly read-only and self-contained: no cookies, no storage, no requests to anyone but the own
- * server, no embedded third-party content. Two exceptions, both images only: the street map loads its tiles from
+ * server, no embedded third-party content. Two exceptions for images: the street map loads its tiles from
  * openstreetmap.org (asked for by the reader and named on the button), and the flight "Grevenbroich von oben" loads
- * the tiles of its aerial photograph from manuel.kiessling.net (named on the page). The browser enforces this through a Content-Security-Policy in every
+ * the tiles of its aerial photograph from manuel.kiessling.net (named on the page). One exception for a connection:
+ * flying together with others in "Grevenbroich von oben", only after the reader chose it on the start screen, to the
+ * own server (server/, nothing stored). The browser enforces this through a Content-Security-Policy in every
  * built page; tools/check-dist.ts checks the built files as well. (Not applied in dev: Vite's live reload needs a
  * websocket.)
  */
@@ -19,7 +22,8 @@ export const CSP = [
   // preview on GitHub Pages loads the same tiles; images only, no connect-src.
   "img-src 'self' data: https://tile.openstreetmap.org https://manuel.kiessling.net",
   "font-src 'self' data:",
-  "connect-src 'none'",
+  // flying together (opt-in, start screen of the flight): exactly the own server, nothing else
+  `connect-src ${SERVER_URL}`,
   "frame-src 'none'",
   "worker-src 'none'",
   "object-src 'none'",

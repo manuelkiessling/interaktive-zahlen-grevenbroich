@@ -1,0 +1,26 @@
+{
+  "name": "grevenbroich-flug-server",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Mitfliegen bei „Grevenbroich von oben“: ein kleiner WebSocket-Server, nur im Arbeitsspeicher.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "dev": "ALLOW_LOCALHOST=1 PORT=8787 node --watch src/index.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}

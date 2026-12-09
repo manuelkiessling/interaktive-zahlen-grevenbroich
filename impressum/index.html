@@ -92,8 +92,9 @@
         </li>
         <li>
           <strong>Durch den Browser erzwungen:</strong> Jede Seite enthält eine Sicherheitsrichtlinie (Content-Security-Policy). Sie
-          verbietet Ihrem Browser, für diese Website Verbindungen zu anderen Servern aufzubauen; erlaubt sind nur die genannten Kartenbilder
-          und, in der Vorschau auf GitHub Pages, die Luftbilder von manuel.kiessling.net.
+          verbietet Ihrem Browser, für diese Website Verbindungen zu anderen Servern aufzubauen; erlaubt sind nur die genannten Kartenbilder,
+          in der Vorschau auf GitHub Pages die Luftbilder von manuel.kiessling.net und, wenn Sie es einschalten, die Verbindung für das
+          gemeinsame Fliegen (siehe unten).
         </li>
       </ul>
       <p>Darüber hinaus verarbeitet nur der Webserver beim Abruf technisch notwendige Daten, wie unten beschrieben.</p>
@@ -150,6 +151,26 @@
         Der Flug „Grevenbroich von oben“ zeigt den Boden als Luftbild. Die Bildkacheln lädt Ihr Browser beim Fliegen nach, und zwar von
         manuel.kiessling.net, also von meinem eigenen Server. Dabei fallen dieselben Server-Logdateien an wie oben beschrieben; andere
         erhalten keine Daten. Das gilt auch, wenn Sie den Flug in der Vorschau auf GitHub Pages öffnen.
+      </p>
+
+      <h3>Gemeinsam fliegen</h3>
+      <p>
+        Im Flug „Grevenbroich von oben“ können Sie andere Mitfliegende am Himmel sehen. Das ist ausgeschaltet, bis Sie „Mit anderen
+        fliegen“ wählen und bestätigen. Erst dann baut Ihr Browser eine Verbindung zu grevenbroich-flug.manuel.kiessling.net auf, einem
+        Server, den ich bei der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in Deutschland betreibe.
+      </p>
+      <p>
+        Übertragen werden Ihre IP-Adresse (technisch nötig für die Verbindung), der Name, den Sie aus vorgegebenen Wortlisten gewählt
+        haben, und die Flugdaten Ihres Flugzeugs: Position, Richtung und Tempo. Name und Flugdaten sehen alle, die gerade mitfliegen.
+        Der Server hält diese Angaben nur im Arbeitsspeicher, solange Sie verbunden sind, und schreibt sie nirgends auf. Er führt kein
+        Protokoll über Verbindungen, IP-Adressen, Namen oder Flugdaten; auch der vorgeschaltete Webserver protokolliert für diese Adresse
+        keine Zugriffe. Zum Schutz vor Missbrauch zählt der Server, wie viele Verbindungen gerade von einer IP-Adresse kommen; auch das nur
+        im Arbeitsspeicher. Beenden Sie das gemeinsame Fliegen oder schließen Sie die Seite, ist alles weg.
+      </p>
+      <p>
+        Rechtsgrundlage ist Ihre Einwilligung, die Sie mit dem Einschalten geben (Art. 6 Abs. 1 lit. a DSGVO). Sie können das jederzeit
+        wieder ausschalten. netcup verarbeitet die Daten in meinem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung (Art. 28
+        DSGVO).
       </p>
 
       <h3>Standortsuche</h3>

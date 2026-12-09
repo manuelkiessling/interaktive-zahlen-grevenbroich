@@ -1,0 +1,151 @@
+/**
+ * The server for flying together: one room, everything in memory, nothing written anywhere. It keeps for every
+ * connection the name (built here from list numbers, names.ts) and the last position, and sends all positions
+ * 10 times a second to everybody. Limits (protocol.ts): 50 people, 3 connections per address, small messages at
+ * a modest rate, positions inside the map; whoever breaks them is disconnected. Only pages from the allowed
+ * origins may connect. No logging of addresses, names or positions.
+ */
+import { createServer, type IncomingMessage, type Server } from 'node:http';
+import type { Duplex } from 'node:stream';
+import { WebSocketServer, type WebSocket } from 'ws';
+import { composeName } from './names.ts';
+import { LIMITS, parsePose, type Pose, type ServerMessage } from './protocol.ts';
+
+export const PRODUCTION_ORIGINS = ['https://manuel.kiessling.net', 'https://manuelkiessling.github.io'];
+
+export type Options = {
+  /** origins allowed to connect (exact match) */
+  origins?: readonly string[];
+  /** also http://localhost:<any port> and http://127.0.0.1:<any port>, for development */
+  allowLocalhost?: boolean;
+  /** behind a proxy (Traefik): the address is the last entry of X-Forwarded-For */
+  trustProxy?: boolean;
+  limits?: Partial<typeof LIMITS>;
+};
+
+type Player = { ws: WebSocket; id: number; address: string; name: string | null; pose: Pose | null; seen: number; tokens: number; last: number };
+
+const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
+
+export function createFlightServer(opts: Options = {}) {
+  const limits = { ...LIMITS, ...opts.limits };
+  const origins = new Set(opts.origins ?? PRODUCTION_ORIGINS);
+  const started = Date.now();
+  const players = new Map<WebSocket, Player>();
+  const perAddress = new Map<string, number>();
+  let nextId = 1;
+
+  const named = () => [...players.values()].filter((p) => p.name);
+  const send = (ws: WebSocket, m: ServerMessage) => ws.readyState === ws.OPEN && ws.send(JSON.stringify(m));
+  const broadcast = (m: ServerMessage, except?: WebSocket) => {
+    const data = JSON.stringify(m);
+    for (const p of players.values()) if (p.name && p.ws !== except && p.ws.readyState === p.ws.OPEN) p.ws.send(data);
+  };
+
+  const http: Server = createServer((req, res) => {
+    // the health check for the container and the proxy: no names, no addresses, only the number of people
+    if (req.method === 'GET' && req.url === '/health') {
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ ok: true, players: named().length }));
+      return;
+    }
+    res.writeHead(404, { 'content-type': 'text/plain' });
+    res.end('Nicht gefunden');
+  });
+
+  const wss = new WebSocketServer({ noServer: true, maxPayload: limits.maxMessage, perMessageDeflate: false, clientTracking: false });
+
+  const addressOf = (req: IncomingMessage) => {
+    if (opts.trustProxy) {
+      const xff = req.headers['x-forwarded-for'];
+      const last = (Array.isArray(xff) ? xff.join(',') : (xff ?? '')).split(',').pop()?.trim();
+      if (last) return last;
+    }
+    return req.socket.remoteAddress ?? '?';
+  };
+  const refuse = (socket: Duplex, status: number, text: string) => {
+    socket.end(`HTTP/1.1 ${status} ${text}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
+  };
+
+  http.on('upgrade', (req, socket, head) => {
+    const origin = req.headers.origin ?? '';
+    if (!(origins.has(origin) || (opts.allowLocalhost && LOCAL.test(origin)))) return refuse(socket, 403, 'Forbidden');
+    const address = addressOf(req);
+    if ((perAddress.get(address) ?? 0) >= limits.maxPerAddress) return refuse(socket, 429, 'Too Many Requests');
+    perAddress.set(address, (perAddress.get(address) ?? 0) + 1);
+    wss.handleUpgrade(req, socket, head, (ws) => welcome(ws, address));
+  });
+
+  function welcome(ws: WebSocket, address: string) {
+    const now = Date.now();
+    const p: Player = { ws, id: 0, address, name: null, pose: null, seen: now, tokens: limits.burst, last: now };
+    players.set(ws, p);
+    const bye = (why: string) => ws.close(1008, why);
+    ws.on('message', (data, isBinary) => {
+      const t = Date.now();
+      // a token bucket: rate per second on average, burst on top
+      p.tokens = Math.min(limits.burst, p.tokens + ((t - p.last) / 1000) * limits.rate);
+      p.last = t;
+      if (--p.tokens < 0) return bye('zu viele Nachrichten');
+      if (isBinary) return bye('unbekannte Nachricht');
+      let m: unknown;
+      try {
+        m = JSON.parse(data.toString());
+      } catch {
+        return bye('unbekannte Nachricht');
+      }
+      p.seen = t;
+      if (!p.name) {
+        // first the hello with the list numbers of the name, nothing else
+        const ok = m !== null && typeof m === 'object' && !Array.isArray(m) && Object.keys(m).length === 2 && (m as { t?: unknown }).t === 'h';
+        const name = ok ? composeName((m as { n?: unknown }).n) : null;
+        if (!name) return bye('kein gültiger Name');
+        if (named().length >= limits.maxPlayers) {
+          send(ws, { t: 'full' });
+          return ws.close(1013, 'voll');
+        }
+        p.name = name;
+        p.id = nextId++;
+        send(ws, { t: 'w', id: p.id, name, players: named().filter((q) => q !== p).map((q) => [q.id, q.name!]) });
+        broadcast({ t: 'j', id: p.id, name }, ws);
+        return;
+      }
+      const pose = parsePose(m);
+      if (!pose) return bye('keine gültige Position');
+      p.pose = pose;
+    });
+    ws.on('close', () => {
+      players.delete(ws);
+      const n = (perAddress.get(address) ?? 1) - 1;
+      if (n > 0) perAddress.set(address, n);
+      else perAddress.delete(address);
+      if (p.name) broadcast({ t: 'l', id: p.id });
+    });
+    ws.on('error', () => ws.terminate());
+  }
+
+  // snapshots for everybody, and away with whoever has been silent too long
+  const tick = setInterval(() => {
+    const now = Date.now();
+    for (const p of players.values()) if (now - p.seen > limits.idle * 1000) p.ws.terminate();
+    const list = named();
+    if (!list.length) return;
+    const flying = list.filter((p) => p.pose).map((p) => [p.id, ...p.pose!] as [number, ...Pose]);
+    broadcast({ t: 's', ms: now - started, n: list.length, p: flying });
+  }, 1000 / limits.snapshotHz);
+
+  return {
+    http,
+    listen: (port: number, host?: string) => new Promise<number>((resolve) => http.listen(port, host, () => resolve((http.address() as { port: number }).port))),
+    /** people with a name (for /health and tests) */
+    count: () => named().length,
+    close: () =>
+      new Promise<void>((resolve) => {
+        clearInterval(tick);
+        for (const p of players.values()) p.ws.terminate();
+        wss.close();
+        http.close(() => resolve());
+        http.closeAllConnections();
+      }),
+  };
+}

@@ -38,6 +38,7 @@
 
       <div id="stick" class="stick" aria-hidden="true"><div id="knob" class="knob"></div></div>
       <div class="dock">
+        <p id="mp-status" class="mp-status" role="status" aria-live="polite" hidden></p>
         <div class="speed" role="group" aria-label="Tempo">
           <button type="button" id="slower" aria-label="langsamer">−</button>
           <output id="speed-out" aria-live="off">220 km/h</output>
@@ -50,6 +51,10 @@
 
       <section id="panel-list" class="panel full" role="dialog" aria-labelledby="list-title" hidden>
         <button type="button" class="close" aria-label="Schließen">×</button>
+        <div class="content"></div>
+      </section>
+      <!-- asked once at every start (nothing is stored): alone, or together with others -->
+      <section id="panel-start" class="panel start" role="dialog" aria-modal="true" aria-labelledby="start-title" hidden>
         <div class="content"></div>
       </section>
       <section id="panel-help" class="panel full" role="dialog" aria-labelledby="help-title" hidden>
