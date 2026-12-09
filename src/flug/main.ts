@@ -25,6 +25,22 @@ import osmMeta from '../../data/flug/osm-meta.json';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+// zoomed in anyway (a double tap in a browser that ignores touch-action): back to 100 %, as the flight cannot be
+// zoomed out by pinching. A viewport with maximum-scale=1 for a moment makes mobile browsers drop their zoom.
+const viewportMeta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+let unzooming = false;
+window.visualViewport?.addEventListener('resize', () => {
+  const vv = window.visualViewport!;
+  if (unzooming || !viewportMeta || vv.scale <= 1.01) return;
+  unzooming = true;
+  const base = viewportMeta.content;
+  viewportMeta.content = `${base}, maximum-scale=1`;
+  setTimeout(() => {
+    viewportMeta.content = base;
+    unzooming = false;
+  }, 400);
+});
 const reduced = () => reducedQuery.matches;
 const int = (n: number) => new Intl.NumberFormat('de-DE').format(n);
 const km = (m: number) => (m < 950 ? `${Math.round(m / 10) * 10} m` : `${new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 }).format(m / 1000)} km`);
