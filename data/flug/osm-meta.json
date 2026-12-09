@@ -1,0 +1,9 @@
+{
+  "source": "OpenStreetMap (Overpass API)",
+  "license": "ODbL 1.0, © OpenStreetMap-Mitwirkende",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:600][maxsize:1073741824];\narea[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Grevenbroich\"]->.gv;\n(\n  way[\"building\"](area.gv);\n  relation[\"building\"](area.gv);\n  way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|track|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](area.gv);\n  way[\"railway\"~\"^(rail|light_rail|narrow_gauge|disused|abandoned)$\"](area.gv);\n  way[\"waterway\"~\"^(river|canal|stream|ditch|drain)$\"](area.gv);\n  way[\"natural\"~\"^(water|wood|scrub|grassland|heath|wetland)$\"](area.gv);\n  relation[\"natural\"~\"^(water|wood|scrub|grassland|heath|wetland)$\"](area.gv);\n  way[\"landuse\"](area.gv);\n  relation[\"landuse\"](area.gv);\n  way[\"leisure\"~\"^(park|pitch|garden|golf_course|playground|stadium|track)$\"](area.gv);\n  way[\"amenity\"~\"^(parking|grave_yard)$\"](area.gv);\n  node[\"man_made\"~\"^(chimney|cooling_tower|tower|mast|water_tower)$\"](area.gv);\n  way[\"man_made\"~\"^(chimney|cooling_tower|tower|water_tower)$\"](area.gv);\n  node[\"power\"=\"generator\"][\"generator:source\"=\"wind\"](area.gv);\n  way[\"power\"=\"line\"](area.gv);\n  node[\"power\"=\"tower\"](area.gv);\n  nwr[\"amenity\"~\"^(school|kindergarten|townhall|hospital|fire_station|community_centre|arts_centre|library)$\"](area.gv);\n  nwr[\"leisure\"~\"^(sports_centre|sports_hall|swimming_pool)$\"](area.gv);\n  nwr[\"name\"~\"Gasthausbusch|Feuerwache|Elisabeth|Schwimmbad|Hallenbad|Gesamtschule|Festplatz|Flutgraben\",i](area.gv);\n);\nout geom qt;\nrelation[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Grevenbroich\"];\nout geom;",
+  "osmBase": "2026-12-09T11:43:06Z",
+  "fetched": "2026-12-09",
+  "elements": 59267
+}

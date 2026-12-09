@@ -1,0 +1,228 @@
+/**
+ * "Grevenbroich von oben": the city model, the budget snapshot, the numbers on the signs (checked against the files
+ * they come from, computed here a second time and independently) and the flight model.
+ */
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { decodeCity, encodeCity, fromBase64, QUANTUM, S } from '../src/flug/city-format';
+import { inRingXZ, project, ringArea, simplify, simplifyRing, unproject, type XZ } from '../src/flug/geo';
+import { LANDMARKS, BIRTHS_RANGE, BIKE_YEARS, eur, EUR_SCALE, STADTTEIL_MARKS, STOLPERSTEINE, NO_PLACE, WARD_CLOSED } from '../src/flug/landmarks';
+import { CEILING, MIN_AGL, SPEEDS, jumpTo, newFlight, setGear, step } from '../src/flug/flight';
+import city64 from '../src/flug/generated/city';
+import stats from '../src/flug/generated/city-stats.json';
+import places from '../src/flug/generated/places.json';
+import haushalt from '../data/flug/haushalt-massnahmen.json';
+import geburten from '../data/raw/grevenbroich-geburten.json';
+import bezirke from '../data/raw/gv-bevoelkerungsdaten_31-12-2025.json';
+import rad from '../data/raw/radzaehlstelle-grevenbroich-tage.json';
+import steine from '../data/raw/grevenbroich-stolpersteine-gv-18012023.json';
+import schulen from '../data/raw/grevenbroich-schulen.json';
+import stadtteile from '../src/generated/stadtteile.json';
+
+const SISTER = '../haushalt-grevenbroich';
+const town: XZ[][] = stadtteile.map((s) => (s.geometry.coordinates[0] as number[][]).map(([lon, lat]) => project(lat, lon)));
+const inTown = (x: number, z: number) => town.some((r) => inRingXZ(x, z, r));
+const sum = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
+
+describe('geometry helpers', () => {
+  it('projects and back to the same point', () => {
+    const p = { lat: 51.1, lon: 6.62 };
+    const [x, z] = project(p.lat, p.lon);
+    const q = unproject(x, z);
+    expect(q.lat).toBeCloseTo(p.lat, 9);
+    expect(q.lon).toBeCloseTo(p.lon, 9);
+    // north is -z, east is +x
+    expect(z).toBeLessThan(0);
+    expect(x).toBeGreaterThan(0);
+  });
+  it('simplifies without losing the ends and keeps the shape of a ring', () => {
+    const line: XZ[] = [[0, 0], [1, 0.01], [2, 0], [3, 5], [4, 0]];
+    const s = simplify(line, 0.1);
+    expect(s[0]).toEqual([0, 0]);
+    expect(s[s.length - 1]).toEqual([4, 0]);
+    expect(s).not.toContainEqual([1, 0.01]);
+    const sq: XZ[] = [[0, 0], [5, 0], [10, 0], [10, -10], [0, -10]];
+    expect(Math.abs(ringArea(simplifyRing(sq, 0.5)))).toBeCloseTo(100, 6);
+  });
+});
+
+describe('city model', () => {
+  it('round-trips through the binary format', () => {
+    const c = {
+      buildings: [{ pts: [[0, 0], [10, 0], [10, -8]] as XZ[], height: 7.5, kind: 1, estimated: true }],
+      lines: [{ pts: [[-100, 50], [300.5, -20]] as XZ[], kind: 3, width: 6.5 }],
+      areas: [{ rings: [[[0, 0], [100, 0], [100, -100], [0, -100]], [[10, -10], [10, -20], [20, -20]]] as XZ[][], kind: 8 }],
+      structures: [{ kind: S.cooling, x: 1234.5, z: -987.6, height: 172, radius: 40 }],
+    };
+    expect(decodeCity(encodeCity(c))).toEqual(c);
+  });
+  const city = decodeCity(fromBase64(city64));
+  it('matches its statistics file', () => {
+    expect(city.buildings.length).toBe(stats.buildings);
+    expect(city.buildings.filter((b) => b.estimated).length).toBe(stats.buildingsEstimatedHeight);
+    expect(city.lines.length).toBe(stats.lines);
+    expect(city.areas.length).toBe(stats.areas);
+    expect(city.structures.filter((s) => s.kind === S.cooling).length).toBe(stats.structures.cooling);
+  });
+  it('stays around the town, with sane heights and counter-clockwise footprints', () => {
+    for (const b of city.buildings) {
+      expect(b.height).toBeGreaterThan(1);
+      expect(b.height).toBeLessThan(250);
+      expect(ringArea(b.pts)).toBeGreaterThan(0);
+      for (const [x, z] of b.pts) {
+        expect(Math.abs(x)).toBeLessThan(15000);
+        expect(Math.abs(z)).toBeLessThan(15000);
+        expect(Math.abs(x / QUANTUM - Math.round(x / QUANTUM))).toBeLessThan(1e-9);
+      }
+    }
+  });
+  it('has most of the buildings inside the Stadtteile', () => {
+    const inside = city.buildings.filter((b) => inTown(b.pts[0][0], b.pts[0][1])).length;
+    expect(inside / city.buildings.length).toBeGreaterThan(0.97);
+  });
+  it('has the tall structures of the power stations', () => {
+    expect(city.structures.some((s) => s.kind === S.chimney && s.height >= 190)).toBe(true);
+    expect(city.structures.some((s) => s.kind === S.cooling && s.height >= 170)).toBe(true);
+  });
+});
+
+describe('budget snapshot (data/flug/haushalt-massnahmen.json)', () => {
+  it('is a draft and keeps amounts in cents', () => {
+    expect(haushalt.draft).toBe(true);
+    expect(haushalt.budgetYear).toBe(2027);
+    for (const m of haushalt.measures) for (const v of [...Object.values(m.out), ...Object.values(m.in)]) expect(Number.isInteger(v)).toBe(true);
+  });
+  it.runIf(existsSync(`${SISTER}/src/generated/site.json`))('matches site.json of haushalt-grevenbroich', () => {
+    const site = JSON.parse(readFileSync(`${SISTER}/src/generated/site.json`, 'utf8')) as { measures: { name: string; out: object; in: object; ref: object }[] };
+    for (const m of haushalt.measures) {
+      const s = site.measures.filter((x) => x.name === m.name);
+      expect(s).toHaveLength(1);
+      expect(s[0].out).toEqual(m.out);
+      expect(s[0].in).toEqual(m.in);
+      expect(s[0].ref).toEqual(m.ref);
+    }
+  });
+  it.runIf(existsSync(`${SISTER}/data/raw/2027/Entwurf_Haushalt_2027.pages.txt`))('quotes the places word for word, on the page given', () => {
+    const pages = readFileSync(`${SISTER}/data/raw/2027/Entwurf_Haushalt_2027.pages.txt`, 'utf8').split('\f');
+    const norm = (s: string) => s.replace(/-\n(?=[a-zäöüß])/g, '').replace(/-\n(?=[A-ZÄÖÜ])/g, '-').replace(/\s+/g, ' ');
+    for (const l of haushalt.locations) expect(norm(pages[l.ref.page - 1])).toContain(norm(l.quote));
+  });
+});
+
+describe('signs', () => {
+  const byId = Object.fromEntries(LANDMARKS.map((l) => [l.id, l]));
+  const M = Object.fromEntries(haushalt.measures.map((m) => [m.key, m]));
+
+  it('every place lies in the town and names its sources', () => {
+    for (const l of LANDMARKS) {
+      expect(inTown(l.x, l.z), l.id).toBe(true);
+      expect(l.sources.length, l.id).toBeGreaterThan(0);
+      for (const s of l.sources) expect(s.url, l.id).toMatch(/^https:\/\//);
+      expect(l.place.length, l.id).toBeGreaterThan(10);
+    }
+  });
+  it('marks every budget sign as a draft and links the page of the draft', () => {
+    for (const l of LANDMARKS.filter((l) => l.category === 'haushalt')) {
+      expect(l.draft).toBe(true);
+      expect(l.sources.some((s) => /Entwurf_Haushalt_2027\.pdf#page=\d+$/.test(s.url))).toBe(true);
+    }
+  });
+  it('formats euros rounded to 0.1 million', () => {
+    expect(eur(1420000000)).toBe('14,2 Mio. €');
+    expect(eur(107000000)).toBe('1,1 Mio. €');
+    expect(eur(5000000)).toBe('50.000 €');
+  });
+  it('shows the budget amounts of the snapshot', () => {
+    expect(byId.gesamtschule3.lines[0]).toContain(eur(sum(M.gesamtschule3.out)));
+    expect(byId.gesamtschule3.lines[1]).toContain(eur(sum(M.lehrschwimmbecken.out)));
+    expect(byId.gesamtschule3.chart!.bars.map((b) => b.value)).toEqual(Object.values(M.gesamtschule3.out).filter((v) => v > 0));
+    expect(byId.rechenzentrum.chart!.bars.map((b) => b.value)).toEqual([sum(M.rzAnkauf.out), sum(M.rzVerkauf.in)]);
+    expect(byId.alteFeuerwache.lines.join(' ')).toContain(eur(sum(M.alteFeuerwache.in)));
+    for (const k of NO_PLACE) expect(byId.ohneOrt.lines.join(' ')).toContain(eur(sum(M[k].out)));
+    // 10 m per million euros
+    expect(EUR_SCALE * 1e8).toBe(10);
+  });
+  it('anchors schools at the address of the town’s school list', () => {
+    const geo = (re: RegExp) => schulen.find((s) => re.test(s.schulbezeichnung_1))!.geo;
+    expect(byId.gesamtschule3).toMatchObject({ lat: geo(/Diedrich-Uhlhorn/).lat, lon: geo(/Diedrich-Uhlhorn/).lon });
+    expect(byId.kkg).toMatchObject({ lat: geo(/Käthe-Kollwitz/).lat });
+    expect(byId.erasmus).toMatchObject({ lat: geo(/Erasmus/).lat });
+  });
+  it('anchors other places at named OSM objects', () => {
+    expect(byId.alteFeuerwache).toMatchObject({ lat: places.alteFeuerwache.lat, lon: places.alteFeuerwache.lon });
+    expect(byId.rechenzentrum).toMatchObject({ lat: places.gasthausbusch.lat });
+    expect(byId.geburten).toMatchObject({ lat: places.krankenhaus.lat });
+    expect(places.gasthausbusch.label).toContain('Am Gasthausbusch');
+  });
+  it('shows the births of the Standesamt', () => {
+    const rows = geburten.map((g) => ({ y: Number(g.jahr), n: g.anzahl_geburten }));
+    const before = rows.filter((r) => r.y < WARD_CLOSED).map((r) => r.n);
+    expect(BIRTHS_RANGE.min).toBe(Math.min(...before));
+    expect(BIRTHS_RANGE.max).toBe(Math.max(...before));
+    expect(byId.geburten.chart!.bars).toHaveLength(geburten.length);
+    expect(byId.geburten.chart!.bars.reduce((a, b) => a + b.value, 0)).toBe(rows.reduce((a, r) => a + r.n, 0));
+  });
+  it('shows the population of the nine Stadtteile, adding up to the town', () => {
+    expect(STADTTEIL_MARKS).toHaveLength(9);
+    const total = bezirke.find((b) => b.kennnummer == null)!.gesamt;
+    expect(STADTTEIL_MARKS.reduce((a, l) => a + l.chart!.bars[0].value, 0)).toBe(total);
+  });
+  it('averages the bike counter over days with counts, complete years only', () => {
+    for (const b of BIKE_YEARS) {
+      const days = rad.filter((r) => r.tag.startsWith(String(b.year)) && r.anzahl > 0);
+      expect(days.length).toBeGreaterThanOrEqual(300);
+      expect(b.perDay).toBe(Math.round(days.reduce((a, r) => a + r.anzahl, 0) / days.length));
+    }
+  });
+  it('has one quiet light per address of Stolpersteine, with every inscription', () => {
+    expect(STOLPERSTEINE.reduce((a, l) => a + l.detail!.length, 0)).toBe(steine.length);
+    for (const l of STOLPERSTEINE) {
+      expect(l.quiet).toBe(true);
+      expect(l.chart).toBeUndefined();
+    }
+  });
+});
+
+describe('flight model', () => {
+  const ground = (x: number, z: number) => (Math.hypot(x - 500, z) < 300 ? 190 : 0); // one tall block
+  const bounds = { cx: 0, cz: 0, radius: 8000 };
+  it('never hits the ground or a tall block, never leaves the map for long', () => {
+    const f = newFlight();
+    setGear(f, SPEEDS.length - 1);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    let input = { x: 0, y: -1 };
+    for (let t = 0; t < 20 * 60 * 30; t++) {
+      if (t % 90 === 0) input = { x: rnd(), y: rnd() < 0 ? -1 : rnd() };
+      step(f, input, 1 / 30, ground, bounds);
+      expect(f.y).toBeGreaterThan(MIN_AGL * 0.6);
+      if (ground(f.x, f.z) > 0) expect(f.y).toBeGreaterThan(190);
+      expect(f.y).toBeLessThanOrEqual(CEILING);
+      expect(Math.hypot(f.x, f.z)).toBeLessThan(bounds.radius + 3000);
+    }
+  });
+  it('flies a set course to a place and gives control back on steering', () => {
+    const f = newFlight(0, 0, Math.PI);
+    f.target = { x: 4000, z: -3000 };
+    f.assist = 'course';
+    let reached = false;
+    for (let t = 0; t < 3 * 60 * 30 && !reached; t++) {
+      step(f, { x: 0, y: 0 }, 1 / 30, () => 0, bounds);
+      reached = f.assist === null;
+    }
+    expect(reached).toBe(true);
+    expect(Math.hypot(f.x - 4000, f.z + 3000)).toBeLessThan(600);
+    f.target = { x: 0, z: 0 };
+    f.assist = 'course';
+    step(f, { x: 1, y: 0 }, 1 / 30, () => 0, bounds);
+    expect(f.assist).toBeNull();
+  });
+  it('jumps in front of a place, facing it', () => {
+    const f = newFlight(-3000, 2000);
+    jumpTo(f, 1000, 1000, 750);
+    expect(Math.hypot(f.x - 1000, f.z - 1000)).toBeCloseTo(750, 6);
+    const ahead = { x: f.x + Math.sin(f.heading) * 750, z: f.z - Math.cos(f.heading) * 750 };
+    expect(ahead.x).toBeCloseTo(1000, 6);
+    expect(ahead.z).toBeCloseTo(1000, 6);
+  });
+});

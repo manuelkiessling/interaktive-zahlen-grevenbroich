@@ -1,0 +1,63 @@
+{
+  "rathaus": {
+    "label": "Rathaus (Am Markt)",
+    "lat": 51.089201,
+    "lon": 6.589977,
+    "osm": [
+      "way/261690336"
+    ]
+  },
+  "krankenhaus": {
+    "label": "Elisabethkrankenhaus",
+    "lat": 51.091031,
+    "lon": 6.594155,
+    "osm": [
+      "way/138102202"
+    ]
+  },
+  "alteFeuerwache": {
+    "label": "Alte Feuerwache, Schloßstraße 12",
+    "lat": 51.086636,
+    "lon": 6.585593,
+    "osm": [
+      "way/270188085"
+    ]
+  },
+  "gasthausbusch": {
+    "label": "Straße „Am Gasthausbusch“",
+    "lat": 51.093689,
+    "lon": 6.608011,
+    "osm": [
+      "way/329004831"
+    ]
+  },
+  "friedelNetzerWeg": {
+    "label": "Friedel-Netzer-Weg (Neukirchen)",
+    "lat": 51.117487,
+    "lon": 6.679711,
+    "osm": [
+      "way/24258720",
+      "way/34063044",
+      "way/989329951",
+      "way/1235151757"
+    ]
+  },
+  "peterKauertzPlatz": {
+    "label": "Peter-Kauertz-Platz (Neurath)",
+    "lat": 51.038555,
+    "lon": 6.595404,
+    "osm": [
+      "way/31738462"
+    ]
+  },
+  "anStMartin": {
+    "label": "Kirchplatz „An St. Martin“ (Frimmersdorf)",
+    "lat": 51.043988,
+    "lon": 6.576048,
+    "osm": [
+      "way/26807951",
+      "way/27412116",
+      "way/27513927"
+    ]
+  }
+}

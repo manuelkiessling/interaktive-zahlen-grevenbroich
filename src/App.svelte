@@ -46,6 +46,7 @@
         {/each}
       </ol>
     </nav>
+    <p class="fly"><a href="flug/">Grevenbroich von oben: mit dem Flugzeug über die Stadt und ihre Zahlen fliegen</a></p>
   </div>
 </header>
 
@@ -130,6 +131,23 @@
   }
   ol a:hover {
     color: #a9d6ea;
+  }
+  .fly {
+    margin: 2rem 0 0;
+  }
+  .fly a {
+    display: inline-block;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.5rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+  .fly a:hover {
+    background: #d8e3e6;
   }
   .foot {
     background: var(--band);

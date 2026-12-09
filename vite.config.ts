@@ -106,7 +106,11 @@ export default defineConfig({
   // a static site that works from any folder of any webspace
   base: './',
   plugins: [svelte(), readOnly()],
-  build: { modulePreload: { polyfill: false } },
+  build: {
+    modulePreload: { polyfill: false },
+    // second page: "Grevenbroich von oben", the flight over the town (flug/index.html, code in src/flug)
+    rollupOptions: { input: { main: 'index.html', flug: 'flug/index.html' } },
+  },
   test: { environment: 'jsdom', include: ['tests/**/*.test.ts'] },
   resolve: process.env.VITEST ? { conditions: ['browser'] } : undefined,
 });

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Grevenbroich von oben</title>
+    <meta name="description" content="Ein kleiner Flug über ein 3D-Modell von Grevenbroich. Lichtstrahlen zeigen Orte mit Zahlen aus offenen Daten der Stadt und aus dem Haushaltsentwurf 2027." />
+  </head>
+  <body>
+    <div id="flug" class="flug">
+      <canvas id="view" aria-label="3D-Ansicht von Grevenbroich mit einem kleinen Flugzeug. Alle Orte und Zahlen stehen auch in der Liste „Orte“." role="img"></canvas>
+      <div id="signs" class="signs"></div>
+
+      <header class="bar">
+        <h1>Grevenbroich von oben</h1>
+        <nav class="actions" aria-label="Menü">
+          <button type="button" id="btn-list" class="pill" aria-haspopup="dialog">Orte <kbd>L</kbd></button>
+          <button type="button" id="btn-help" class="pill round" aria-haspopup="dialog" aria-label="Hilfe und Hinweise">?</button>
+        </nav>
+      </header>
+
+      <button type="button" id="compass" class="compass" hidden>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 20 21 12 16 4 21Z" fill="currentColor" /></svg></span>
+        <span class="ctext"></span>
+      </button>
+      <p id="hint" class="hint" role="status" aria-live="polite"></p>
+
+      <div id="stick" class="stick" aria-hidden="true"><div id="knob" class="knob"></div></div>
+      <div class="dock">
+        <button type="button" id="cam" class="pill" aria-label="Blick wechseln (Taste C)">Blick</button>
+        <div class="speed" role="group" aria-label="Tempo">
+          <button type="button" id="slower" aria-label="langsamer">−</button>
+          <output id="speed-out" aria-live="off">220 km/h</output>
+          <button type="button" id="faster" aria-label="schneller">+</button>
+        </div>
+      </div>
+      <p class="osm"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende, ODbL</a></p>
+
+      <div id="loading" class="loading" role="status">Die Stadt wird gebaut …</div>
+
+      <section id="panel-detail" class="panel sheet" role="dialog" aria-labelledby="detail-title" hidden>
+        <button type="button" class="close" aria-label="Schließen">×</button>
+        <div class="content"></div>
+      </section>
+      <section id="panel-list" class="panel full" role="dialog" aria-labelledby="list-title" hidden>
+        <button type="button" class="close" aria-label="Schließen">×</button>
+        <div class="content"></div>
+      </section>
+      <section id="panel-help" class="panel full" role="dialog" aria-labelledby="help-title" hidden>
+        <button type="button" class="close" aria-label="Schließen">×</button>
+        <div class="content"></div>
+      </section>
+    </div>
+    <noscript><p>Diese Seite braucht JavaScript und WebGL.</p></noscript>
+    <script type="module" src="/src/flug/main.ts"></script>
+  </body>
+</html>

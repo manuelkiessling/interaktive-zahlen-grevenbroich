@@ -1,0 +1,15 @@
+{
+  "osmBase": "2026-12-09T11:43:06Z",
+  "buildings": 45419,
+  "buildingsEstimatedHeight": 44812,
+  "lines": 6846,
+  "areas": 2775,
+  "structures": {
+    "chimney": 10,
+    "cooling": 22,
+    "wind": 22,
+    "pylon": 234
+  },
+  "structuresEstimatedHeight": 26,
+  "bytes": 1336100
+}

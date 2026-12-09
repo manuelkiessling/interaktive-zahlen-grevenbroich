@@ -1,0 +1,699 @@
+{
+  "about": "Schnappschuss aus haushalt-grevenbroich/src/generated/site.json (tools/flug/import-haushalt.ts). Beträge in Cent je Jahr, wie dort. Entwurf der Verwaltung, vom Rat noch nicht beschlossen.",
+  "siteJsonSha256": "3b159b4ed5f6edbe57646f5eb692a543013a3664b85711736ff06a815b26d9ba",
+  "budgetYear": 2027,
+  "draft": true,
+  "doc": {
+    "id": "Entwurf_Haushalt_2027",
+    "title": "Haushaltsentwurf 2027 (eingebracht in der Ratssitzung am 03.12.2026)",
+    "url": "https://www.grevenbroich.de/fileadmin/Haushalt/Entwurf_Haushalt_2027.pdf",
+    "landingPage": "https://www.grevenbroich.de/rathaus-buergerservice/finanzen",
+    "publisher": "Stadt Grevenbroich",
+    "retrieved": "2026-12-08"
+  },
+  "measures": [
+    {
+      "key": "gesamtschule3",
+      "name": "Erweiterung Gesamtschule III Wevelinghoven",
+      "produkt": "01122",
+      "out": {
+        "2027": 1420000000,
+        "2028": 293999700,
+        "2029": 24302900,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": [
+        {
+          "id": "gesamtschule-kosten",
+          "title": "Was kostet die dritte Gesamtschule insgesamt?",
+          "explanation": "Die Investitionsliste des Entwurfs enthält die Zahlungen ab 2027 (14,2 Mio. € in 2027, 2,9 Mio. € in 2028, 0,24 Mio. € in 2029). Der Vorbericht nennt dazu die eingeplanten Beträge seit 2023 (2023: 2 Mio. €, mit Nachtrag 4 Mio. €; 2024: 10 Mio. €; 2025: 5,1 Mio. €; 2026: 16,3 Mio. €) und was tatsächlich ausgezahlt wurde: rund 1,1 Mio. € in 2024 und rund 2,8 Mio. € in 2025. Das Lehrschwimmbecken ist seit dem Haushalt 2025 eine eigene Maßnahme. Die Gesamtkosten sind über die Jahre unterschiedlich genannt worden: rund 33 Mio. € in der ersten Planung (Haushalt 2021), 45 Mio. € für 2024–2027 im Haushalt 2024, rund 47,2 Mio. € in einem Pressebericht (Juli 2025) und rund 40 Mio. € in einer Mitteilung der Stadt (April 2026). Die Zahlen beziehen sich teils auf unterschiedliche Zeiträume und Leistungsumfänge; eine aktuelle Aufstellung der Gesamtkosten ist nicht veröffentlicht."
+        }
+      ]
+    },
+    {
+      "key": "lehrschwimmbecken",
+      "name": "Lehrschwimmbecken Wevelinghoven (inkl. kl. Turnhalle - da ein Gebäude)",
+      "produkt": "01122",
+      "out": {
+        "2027": 300000000,
+        "2028": 314000000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 150000000,
+        "2028": 366020000,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "kkgWerkraeume",
+      "name": "Neubau Werkräume Käthe Kollwitz Gesamtschule",
+      "produkt": "01122",
+      "out": {
+        "2027": 180000000,
+        "2028": 20000000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "kkgTurnhalle",
+      "name": "Sanierung Turnhalle Gesamtschule Käthe-Kollwitz",
+      "produkt": "01122",
+      "out": {
+        "2027": 354300000,
+        "2028": 390900000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 218555900,
+        "2028": 195219000,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "erasmus",
+      "name": "Neubau NW-Gebäude Erasmusgymnasium",
+      "produkt": "03014",
+      "out": {
+        "2027": 368900000,
+        "2028": 277508000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 648
+      },
+      "flags": []
+    },
+    {
+      "key": "gsSuedstadt",
+      "name": "Grundschule Südstadt - Energetische Sanierung Gebäudehülle",
+      "produkt": "01122",
+      "out": {
+        "2027": 107000000,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "alteFeuerwache",
+      "name": "Flex-Reserve: Modernisierung Alte Feuerwache",
+      "produkt": "06031",
+      "out": {
+        "2027": 343682000,
+        "2028": 391438000,
+        "2029": 205735000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 326497900,
+        "2028": 371866100,
+        "2029": 195448200,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 648
+      },
+      "flags": []
+    },
+    {
+      "key": "turnhalleNeukirchen",
+      "name": "Neubau Turnhalle Neukirchen (ehem. Schwimmbad)",
+      "produkt": "08021",
+      "out": {
+        "2027": 300000000,
+        "2028": 142430000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 648
+      },
+      "flags": [
+        {
+          "id": "2027-anlage1-turnhalle-neukirchen",
+          "title": "Turnhalle Neukirchen: 230.000 € für 2029 nur in Anlage 1",
+          "explanation": "Anlage 1 nennt zusätzlich 230.000 € für 2029; Investitionsliste (S. 648) und Teilfinanzplan des Produkts 08021 enthalten für 2029 nur 25.000 € (andere Maßnahme) und für diese Maßnahme nichts. Diese Website folgt dem Teilfinanzplan."
+        }
+      ]
+    },
+    {
+      "key": "rzAnkauf",
+      "name": "Erwerb von Grundstücken und Gebäuden Umsetzung Hyperscaler",
+      "produkt": "01121",
+      "out": {
+        "2027": 0,
+        "2028": 2530000000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": [
+        {
+          "id": "2027-anlage1-hyperscaler",
+          "title": "Grundstückskauf Rechenzentrum: 2028 oder 2029?",
+          "explanation": "Anlage 1 fasst zwei Grundstückskäufe 2027 (850.000 € und 500.000 €) zusammen und führt den Erwerb „Umsetzung Hyperscaler“ (25,3 Mio. €) unter 2029. Investitionsliste (S. 647) und Teilfinanzplan des Produkts 01121 führen ihn unter 2028. Diese Website folgt dem Teilfinanzplan."
+        },
+        {
+          "id": "rechenzentrum-2028",
+          "title": "2028 hängt am Grundstücksverkauf für das Rechenzentrum",
+          "explanation": "Das fast ausgeglichene Ergebnis 2028 beruht auf eingeplanten Einnahmen von rund 32,7 Mio. € aus dem Verkauf von Grundstücken „Am Gasthausbusch“ für das geplante Rechenzentrum; gleichzeitig sind 25,3 Mio. € für den Ankauf dieser Grundstücke von Landwirten eingeplant, und was die verkauften Flächen in den Büchern der Stadt wert sind, steht als Ausgabe im Plan. Der Kaufvertrag steht laut Stadt unter Vorbehalten, unter anderem dem Bebauungsplan. Kommt der Verkauf nicht oder später, fällt 2028 deutlich schlechter aus."
+        }
+      ]
+    },
+    {
+      "key": "rzVerkauf",
+      "name": "Verkauf von Grundstücken und Gebäuden Hyperscaler",
+      "produkt": "01121",
+      "out": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 3273350400,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    },
+    {
+      "key": "kwd1",
+      "name": "Kraftwerksdörfer 1 Kirchenplatz St.Martin",
+      "produkt": "13011",
+      "out": {
+        "2027": 97815700,
+        "2028": 97815700,
+        "2029": 10888000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 92924800,
+        "2028": 92924800,
+        "2029": 10343600,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    },
+    {
+      "key": "kwd2",
+      "name": "Kraftwerksdörfer 2 Peter-Kauertz-Platz",
+      "produkt": "13011",
+      "out": {
+        "2027": 124108700,
+        "2028": 124108700,
+        "2029": 13814800,
+        "2030": 0
+      },
+      "in": {
+        "2027": 117903200,
+        "2028": 117903200,
+        "2029": 13124000,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsKapellen",
+      "name": "OGATA GS Kapellen",
+      "produkt": "01122",
+      "out": {
+        "2027": 360000000,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsWevelinghoven",
+      "name": "OGATA GS Wevelinghoven Gebrüder-Grimm- Schule",
+      "produkt": "01122",
+      "out": {
+        "2027": 300000000,
+        "2028": 400000000,
+        "2029": 58000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 103500000,
+        "2028": 140000000,
+        "2029": 9722300,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsGustorf",
+      "name": "OGATA GS Gustorf Erftaue",
+      "produkt": "01122",
+      "out": {
+        "2027": 220000000,
+        "2028": 220000000,
+        "2029": 10000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsNeuenhausen",
+      "name": "OGATA GS Neuenhausen Am Welchenberg",
+      "produkt": "01122",
+      "out": {
+        "2027": 100000000,
+        "2028": 280000000,
+        "2029": 20000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsElsen",
+      "name": "OGATA GS Elsen Erich-Kästner-Schule",
+      "produkt": "01122",
+      "out": {
+        "2027": 50000000,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsNoithausen",
+      "name": "OGATA GS Noithausen Arche Noah",
+      "produkt": "01122",
+      "out": {
+        "2027": 200000000,
+        "2028": 217400000,
+        "2029": 10000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "ogsNeukirchen",
+      "name": "OGATA GS Neukirchen Jakobusschule",
+      "produkt": "01122",
+      "out": {
+        "2027": 50000000,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "feuerwehrKapellen",
+      "name": "Neubau Feuerwehr Kapellen",
+      "produkt": "01122",
+      "out": {
+        "2027": 345000000,
+        "2028": 402280000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "fwNeukirchen",
+      "name": "Fahrzeughalle FW Neukirchen",
+      "produkt": "01122",
+      "out": {
+        "2027": 185000000,
+        "2028": 86000000,
+        "2029": 129000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "festplatz",
+      "name": "Umbau neuer Festplatz ISEK II",
+      "produkt": "12011",
+      "out": {
+        "2027": 32000000,
+        "2028": 300000000,
+        "2029": 168000000,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 649
+      },
+      "flags": []
+    },
+    {
+      "key": "mobil",
+      "name": "Grevenbroich.Mobil (Schöner Ankommen)",
+      "produkt": "12011",
+      "out": {
+        "2027": 508981100,
+        "2028": 508981100,
+        "2029": 85550400,
+        "2030": 0
+      },
+      "in": {
+        "2027": 483532000,
+        "2028": 483532000,
+        "2029": 81272800,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    },
+    {
+      "key": "baubetriebshof",
+      "name": "Erweiterung Baubetriebshof",
+      "produkt": "01122",
+      "out": {
+        "2027": 145000000,
+        "2028": 400000000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "vereinsheim",
+      "name": "Neuerrichtung Vereinsheim Sportanl. Wevelinghoven",
+      "produkt": "01122",
+      "out": {
+        "2027": 200000000,
+        "2028": 85000000,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 647
+      },
+      "flags": []
+    },
+    {
+      "key": "verkaufGewerbe",
+      "name": "Verkauf von Grundstücken Gewerbegebiet und Gebäuden",
+      "produkt": "01121",
+      "out": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 278400000,
+        "2028": 388500000,
+        "2029": 30000000,
+        "2030": 30000000
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    },
+    {
+      "key": "verkaufSonst",
+      "name": "Verkauf von Grundstücken und Gebäuden",
+      "produkt": "01121",
+      "out": {
+        "2027": 0,
+        "2028": 0,
+        "2029": 0,
+        "2030": 0
+      },
+      "in": {
+        "2027": 187400000,
+        "2028": 50000000,
+        "2029": 50000000,
+        "2030": 50000000
+      },
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 650
+      },
+      "flags": []
+    }
+  ],
+  "locations": [
+    {
+      "key": "gesamtschule3",
+      "quote": "Die Erweiterung Sekundarstufe I soll am Standort der heutigen Diedrich-Uhlhorn-Realschule beheimatet sein",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 62
+      }
+    },
+    {
+      "key": "lehrschwimmbecken",
+      "quote": "wird am Standort Wevelinghoven ergänzend ein Lehrschwimmbecken kernsaniert",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 16
+      }
+    },
+    {
+      "key": "turnhalleNeukirchen",
+      "quote": "Geplant ist ein Hallenneubau auf dem Gelände des ehemaligen Schwimmbads am Friedel-Netzer-Weg",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 70
+      }
+    },
+    {
+      "key": "erasmus",
+      "quote": "Es soll ein Neubau auf dem Gelände des Erasmusgymnasiums entstehen.",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 69
+      }
+    },
+    {
+      "key": "rechenzentrum",
+      "quote": "Veräußerung von Grundstücken im Zusammenhang mit der Umsetzung des Rechenzentrums „Am Gasthausbusch“ eingeplant sind (rd. 32,7 Mio. €).",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 44
+      }
+    },
+    {
+      "key": "rzAnkauf",
+      "quote": "Die Auszahlungen im Jahr 2028 sind zur vollständigen Abwicklung der Kaufpreise an die Landwirte aus der Umsetzung „Am Gasthausbusch“ veranschlagt.",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 277
+      }
+    },
+    {
+      "key": "kraftwerksdoerfer",
+      "quote": "Mit dem Antrag sollen die Fokusräume Kirchplatz „An St. Martin“ in Frimmersdorf und „Peter-Kauertz-Platz“ in Neurath weiterentwickelt werden.",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 75
+      }
+    },
+    {
+      "key": "feuerwehrKapellen",
+      "quote": "Für den Löschzug Kapellen soll ein neues Gerätehaus gebaut werden.",
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 66
+      }
+    }
+  ]
+}
