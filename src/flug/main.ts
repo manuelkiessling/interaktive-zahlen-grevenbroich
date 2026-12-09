@@ -10,6 +10,7 @@ import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene
 import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, START, type Category, type Landmark } from './landmarks';
 import { createInstallation } from './installation';
 import { createMultiplayer, type MpStatus, type Multiplayer } from './multiplayer';
+import { ALONE_ART, TOGETHER_ART } from './start-art';
 import { ADJECTIVES, NOUNS, PLACES, composeName, inflect, randomChoice, type NameChoice } from '../../server/src/names.ts';
 import { SERVER_URL } from '../../server/src/protocol.ts';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
@@ -128,16 +129,27 @@ function buildStart() {
       pick[k] = Number(x.s.value);
       show();
     });
-  const alone = h('button', { type: 'button', class: 'btn choice', 'data-focus': '' }, 'Alleine fliegen') as HTMLButtonElement;
-  const withOthers = h('button', { type: 'button', class: 'btn choice', 'aria-expanded': 'false', 'aria-controls': 'start-together' }, 'Mit anderen fliegen') as HTMLButtonElement;
+  // the two choices as cards: a small picture, the name of the mode and what it means
+  const card = (art: string, title: string, text: string, attrs: Record<string, string>) => {
+    const pic = h('span', { class: 'art', 'aria-hidden': 'true' });
+    pic.innerHTML = art;
+    return h('button', { type: 'button', class: 'choice', ...attrs }, pic, h('span', { class: 'title' }, title), h('span', { class: 'text' }, text)) as HTMLButtonElement;
+  };
+  const alone = card(ALONE_ART, 'Alleine fliegen', 'Nur Ihr Flugzeug ist am Himmel. Die Seite baut dafür keine Verbindung auf.', { 'data-focus': '' });
+  const withOthers = card(
+    TOGETHER_ART,
+    'Mit anderen fliegen',
+    'Sie sehen, wer gerade auch über Grevenbroich fliegt, jeweils mit Namensschild, und die anderen sehen Sie. Ist wenig los, drehen ein paar Rundflüge der Seite mit.',
+    { 'aria-expanded': 'false', 'aria-controls': 'start-together' },
+  );
   const dice = h('button', { type: 'button', class: 'btn' }, 'Anderer Name') as HTMLButtonElement;
   const go = h('button', { type: 'button', class: 'btn primary' }, 'Losfliegen') as HTMLButtonElement;
   const step2 = h(
     'div',
     { id: 'start-together', class: 'together', hidden: '' },
     h('p', { class: 'small' }, 'Ihr Name am Himmel:'),
-    out,
-    h('div', { class: 'row' }, dice),
+    h('div', { class: 'name-row' }, out, dice),
+    h('p', { class: 'small' }, 'Die Namen setzt die Seite aus festen Wortlisten zusammen, eigene Eingaben gibt es nicht.'),
     h('details', null, h('summary', null, 'Selbst zusammenstellen'), h('div', { class: 'pick' }, adj.row, place.row, noun.row)),
     h('p', { class: 'small' }, 'Übertragen werden nur dieser Name und Ihre Flugdaten (Ort, Höhe, Richtung, Tempo), an die gerade Mitfliegenden. Gespeichert wird nichts. ', h('a', { href: '../impressum/' }, 'Mehr zum Datenschutz')),
     h('div', { class: 'row' }, go),
@@ -147,9 +159,11 @@ function buildStart() {
       'div',
       null,
       h('h2', { id: 'start-title', tabindex: '-1' }, 'Grevenbroich von oben'),
-      h('p', null, 'Wie möchten Sie fliegen?'),
+      h('p', { class: 'lead' }, 'Ein Flug über die Stadt: Lichtstrahlen markieren Orte, zu denen es Zahlen gibt, jeweils mit Grafik, Erläuterung und Quellen.'),
+      h('p', { class: 'ask' }, 'Wie möchten Sie fliegen?'),
       h('div', { class: 'choices' }, alone, withOthers),
       step2,
+      h('p', { class: 'small later' }, 'Ändern können Sie das später jederzeit unter „?“. Die Seite merkt sich Ihre Wahl nicht.'),
     ),
   );
   const open2 = (on: boolean) => {
