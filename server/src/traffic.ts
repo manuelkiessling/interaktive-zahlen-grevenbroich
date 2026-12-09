@@ -17,7 +17,8 @@ export const TRAFFIC = {
   url: 'https://api.adsb.lol/v2/point/51.0892/6.5899/15',
   interval: 15_000,
   budget: 450,
-  timeout: 8_000,
+  /** adsb.lol answers in 0.3 to 8 s, now and then more: up to just below the interval */
+  timeout: 14_000,
   /** most aircraft passed on (the nearest) */
   max: 60,
   /** a list older than this is dropped when no new one comes (ms) */
@@ -152,7 +153,13 @@ export function createTraffic(opts: { settings?: Partial<typeof TRAFFIC>; fetch?
         pauseUntil = now() + (Number.isFinite(after) && after > 0 ? after * 1000 : 10 * 60_000);
         publish([], now(), 1);
       } else if (!res.ok) throw new Error(String(res.status));
-      else publish(parseAdsb(await res.json(), ids, () => nextId++, s.max), now(), 0);
+      else {
+        const body = (await res.json()) as { now?: unknown };
+        // the moment the answer was made (its own clock, when plausible): a slow answer is older than it arrives
+        const t2 = now();
+        const made = typeof body?.now === 'number' && Math.abs(body.now - t2) < 60_000 ? Math.min(body.now, t2) : t2;
+        publish(parseAdsb(body, ids, () => nextId++, s.max), made, 0);
+      }
     } catch {
       // unreachable or no answer: the last list stays for a while, then the sky is empty
       const t2 = now();

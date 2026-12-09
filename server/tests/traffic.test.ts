@@ -148,6 +148,22 @@ describe('createTraffic', () => {
     t.stop();
   });
 
+  it('dates the list to the moment the answer was made, when that is plausible', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.UTC(2026, 11, 9, 12));
+    const ats: number[] = [];
+    const first = Date.now() - 5000;
+    let made = first;
+    const t = createTraffic({ settings: { budget: 100 }, fetch: (async () => answer({ now: made, ac: [ac({})] })) as typeof fetch, onList: (_l, at) => ats.push(at) });
+    t.want(true);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(ats[0]).toBe(first);
+    made = 0;
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(Date.now() - ats[1]).toBeLessThan(10);
+    t.stop();
+  });
+
   it('pauses as long as the source says after a 429', async () => {
     const { t, calls, got } = setup({ budget: 100 }, () => answer({}, 429, { 'retry-after': '120' }));
     t.want(true);
