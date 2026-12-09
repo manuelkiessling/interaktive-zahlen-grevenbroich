@@ -9,4 +9,10 @@ REMOTE_DIR=/root/grevenbroich-flug
 
 rsync -rlc --delete --exclude node_modules --exclude .DS_Store "$HERE"/ "$SERVER:$REMOTE_DIR/"
 ssh "$SERVER" "cd $REMOTE_DIR && docker compose config -q && docker compose build -q && docker compose up -d && sleep 3 && docker compose ps && docker compose logs --tail 5"
-curl -fsS https://grevenbroich-flug.manuel.kiessling.net/health && echo
+# the edge routes to the container only once its health check has passed (up to 30 s)
+for _ in $(seq 1 20); do
+  curl -fsS https://grevenbroich-flug.manuel.kiessling.net/health 2>/dev/null && echo && exit 0
+  sleep 3
+done
+echo "health check failed" >&2
+exit 1
