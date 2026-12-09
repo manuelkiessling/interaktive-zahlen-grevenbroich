@@ -104,6 +104,8 @@
       // the tile servers ask for the origin of the page; nothing else is sent
       referrerPolicy: 'strict-origin-when-cross-origin',
     }).addTo(map);
+    // whoever asks for the street map wants to see the points now, not after a build-up
+    if (box.dataset.rv === 'wait') box.dataset.rv = 'done';
     areas.setStyle({ fillOpacity: 0.08, weight: 2, color: '#17262b' });
     areas.eachLayer((l) => l.closeTooltip());
     tiles = true;
@@ -120,6 +122,8 @@
       (pos) => {
         locating = false;
         here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        // around one's own position the town outline alone says little: show the streets
+        if (!tiles) loadTiles();
         hereMarker?.remove();
         hereMarker = L.marker([here.lat, here.lon], { icon: icon('here', 'Ihr Standort'), zIndexOffset: 1000 }).addTo(map);
         const n = nearest[0];
@@ -169,7 +173,7 @@
     <p class="note">
       Ihr Standort wird nur in Ihrem Browser verwendet und nirgendwohin geschickt.
       {#if !tiles}
-        Die Straßenkarte kommt von OpenStreetMap: Ihr Browser lädt dann Kartenbilder von openstreetmap.org, der Dienst sieht dabei Ihre
+        Die Straßenkarte, die auch zur Standortsuche erscheint, kommt von OpenStreetMap: Ihr Browser lädt dann Kartenbilder von openstreetmap.org, der Dienst sieht dabei Ihre
         IP-Adresse und diese Seite als Herkunft.
       {:else}
         Kartenbilder: © OpenStreetMap-Mitwirkende, geladen von openstreetmap.org.
