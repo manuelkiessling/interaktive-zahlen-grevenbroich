@@ -359,3 +359,90 @@ describe('flug: flat map under a see-through photograph', async () => {
     for (let o = 0; o < 1; o += 0.05) expect(flatShare(o + 0.05)).toBeLessThanOrEqual(flatShare(o));
   });
 });
+
+describe('Haushalt im Überblick (Installation)', async () => {
+  const { INSTALLATION, OVERVIEW_AT } = await import('../src/flug/landmarks');
+  const { layout, splitTwo } = await import('../src/flug/installation');
+  const { A, L } = await import('../src/flug/city-format');
+  const ov = haushalt.overview;
+
+  it('Schnappschuss: Ergebnis = Einnahmen − Ausgaben, nach Abzug = Ergebnis + Minderaufwand', () => {
+    expect(ov.results.map((r) => r.year)).toEqual([2027, 2028, 2029, 2030]);
+    for (const r of ov.results) {
+      expect(r.result).toBe(r.income - r.expenses);
+      expect(r.resultAfter).toBe(r.result + r.minderaufwand);
+      expect(r.ref.page).toBeGreaterThan(0);
+    }
+    expect(ov.results[0].status).toBe('entwurf');
+    const top = ov.investments.top.map((m) => m.out);
+    expect([...top].sort((a, b) => b - a)).toEqual(top);
+    expect(top.reduce((a, b) => a + b, 0)).toBeLessThan(ov.investments.total);
+  });
+
+  it('die Installation zeigt genau die Zahlen des Schnappschusses', () => {
+    const [g1, g2, g3] = INSTALLATION.groups;
+    const r = ov.results[0];
+    expect(g1.slots.flat().map((c) => [c.look, c.value])).toEqual([
+      ['in', r.income],
+      ['minus', -r.result],
+      ['out', r.expenses],
+    ]);
+    // the glass sits on the income and ends where the expenses end
+    const minus = g1.slots[0][1];
+    expect((minus.base ?? 0) + minus.value).toBe(r.expenses);
+    expect(g2.slots.flat().map((c) => c.value)).toEqual(ov.results.map((x) => -x.result));
+    expect(g3.slots.flat().map((c) => c.value)).toEqual(ov.investments.top.slice(0, g3.slots.length).map((m) => m.out));
+    // one scale per group, written on its sign
+    expect(g1.scale).toMatch(/^1 m Höhe = 2 Mio\. €/);
+    expect(g1.perMetre).toBe(2e8);
+    for (const g of [g2, g3]) {
+      expect(g.scale).toMatch(/^1 m Höhe = 200\.000 €/);
+      expect(g.perMetre).toBe(2e7);
+    }
+    expect(INSTALLATION.note).toMatch(/Entwurf.*nicht beschlossen/);
+    const card = LANDMARKS.find((l) => l.id === 'ueberblick')!;
+    expect(card.category).toBe('haushalt');
+    expect(card.more).toHaveLength(2);
+    expect(card.sources.map((s) => s.label).join(' ')).toMatch(/S\. 147/);
+  });
+
+  it('Säulen stehen getrennt, die Gruppen überlappen sich nicht', () => {
+    const lay = layout(INSTALLATION.groups);
+    for (let i = 1; i < lay.groups.length; i++) expect(lay.groups[i].x0).toBeGreaterThan(lay.groups[i - 1].x1);
+    for (const g of lay.groups) {
+      const solo = g.cols.filter((c) => c.look !== 'minus' || g.cols.length > 3);
+      for (let i = 1; i < solo.length; i++) expect(solo[i].x - solo[i - 1].x).toBeGreaterThanOrEqual(solo[i].w);
+      for (const c of g.cols) expect(c.x - c.w / 2).toBeGreaterThan(g.x0);
+    }
+    expect(lay.groups[0].x0).toBeGreaterThan(lay.board.x);
+  });
+
+  it('der Platz: auf einem Acker, ohne Gebäude, Wege oder Straßen, 1,5 bis 3 km vom Start', () => {
+    const city = decodeCity(fromBase64(city64));
+    const [cx, cz] = project(OVERVIEW_AT.lat, OVERVIEW_AT.lon);
+    const start = LANDMARKS.find((l) => l.id === 'ohneOrt')!;
+    const d = Math.hypot(cx - start.x, cz - start.z);
+    expect(d).toBeGreaterThan(1500);
+    expect(d).toBeLessThan(3000);
+    // the same frame as installation.ts: +z towards the start
+    const th = Math.atan2(start.x - cx, start.z - cz);
+    const { x0, x1, z0, z1 } = layout(INSTALLATION.groups).bounds;
+    const world = (u: number, v: number): XZ => [cx + Math.cos(th) * u + Math.sin(th) * v, cz - Math.sin(th) * u + Math.cos(th) * v];
+    const local = ([x, z]: readonly number[]) => [(x - cx) * Math.cos(th) - (z - cz) * Math.sin(th), (x - cx) * Math.sin(th) + (z - cz) * Math.cos(th)];
+    const field = city.areas.find((a) => a.kind === A.farmland && inRingXZ(...world(x0, z0), a.rings[0]))!;
+    expect(field).toBeTruthy();
+    for (let u = x0; u <= x1; u += 10) for (let v = z0; v <= z1; v += 10) expect(inRingXZ(...world(u, v), field.rings[0])).toBe(true);
+    const near = (p: readonly number[]) => {
+      const [u, v] = local(p);
+      return u > x0 - 15 && u < x1 + 15 && v > z0 - 15 && v < z1 + 15;
+    };
+    expect(city.buildings.filter((b) => b.pts.some(near))).toHaveLength(0);
+    expect(city.lines.filter((l) => l.kind !== L.power && l.pts.some(near))).toHaveLength(0);
+  });
+
+  it('zweizeilige Schilder brechen an einem Leerzeichen um', () => {
+    expect(splitTwo('Haushalt 2027 im Überblick')).toEqual(['Haushalt 2027', 'im Überblick']);
+    expect(splitTwo('Entwurf').length).toBe(1);
+    expect(splitTwo(INSTALLATION.note).join(' ')).toBe(INSTALLATION.note);
+  });
+});

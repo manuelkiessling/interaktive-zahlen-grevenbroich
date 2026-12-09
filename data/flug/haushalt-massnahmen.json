@@ -695,5 +695,159 @@
         "page": 66
       }
     }
-  ]
+  ],
+  "overview": {
+    "results": [
+      {
+        "year": 2027,
+        "income": 25178234200,
+        "expenses": 26696915200,
+        "result": -1518681000,
+        "minderaufwand": 390408500,
+        "resultAfter": -1128272500,
+        "status": "entwurf",
+        "ref": {
+          "doc": "Entwurf_Haushalt_2027",
+          "page": 147
+        },
+        "flags": [
+          {
+            "id": "kreisumlage-erhoehung-angekuendigt",
+            "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+            "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rund 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich eingeplant werden: rund 6,6 Mio. € für 2027, rund 6,6 Mio. € für 2028, rund 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rund 7,1 Mio. € für 2030. Die Ausgaben und Ergebnisse 2027 bis 2030 im Entwurf und damit auf dieser Website enthalten diese Beträge nicht."
+          }
+        ]
+      },
+      {
+        "year": 2028,
+        "income": 29244666400,
+        "expenses": 29391723100,
+        "result": -147056700,
+        "minderaufwand": 441886100,
+        "resultAfter": 294829400,
+        "status": "planung",
+        "ref": {
+          "doc": "Entwurf_Haushalt_2027",
+          "page": 147
+        },
+        "flags": [
+          {
+            "id": "rechenzentrum-2028",
+            "title": "2028 hängt am Grundstücksverkauf für das Rechenzentrum",
+            "explanation": "Das fast ausgeglichene Ergebnis 2028 beruht auf eingeplanten Einnahmen von rund 32,7 Mio. € aus dem Verkauf von Grundstücken „Am Gasthausbusch“ für das geplante Rechenzentrum; gleichzeitig sind 25,3 Mio. € für den Ankauf dieser Grundstücke von Landwirten eingeplant, und was die verkauften Flächen in den Büchern der Stadt wert sind, steht als Ausgabe im Plan. Der Kaufvertrag steht laut Stadt unter Vorbehalten, unter anderem dem Bebauungsplan. Kommt der Verkauf nicht oder später, fällt 2028 deutlich schlechter aus."
+          },
+          {
+            "id": "kreisumlage-erhoehung-angekuendigt",
+            "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+            "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rund 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich eingeplant werden: rund 6,6 Mio. € für 2027, rund 6,6 Mio. € für 2028, rund 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rund 7,1 Mio. € für 2030. Die Ausgaben und Ergebnisse 2027 bis 2030 im Entwurf und damit auf dieser Website enthalten diese Beträge nicht."
+          }
+        ]
+      },
+      {
+        "year": 2029,
+        "income": 25478926900,
+        "expenses": 27283463200,
+        "result": -1804536300,
+        "minderaufwand": 397708300,
+        "resultAfter": -1406828000,
+        "status": "planung",
+        "ref": {
+          "doc": "Entwurf_Haushalt_2027",
+          "page": 147
+        },
+        "flags": [
+          {
+            "id": "kreisumlage-erhoehung-angekuendigt",
+            "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+            "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rund 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich eingeplant werden: rund 6,6 Mio. € für 2027, rund 6,6 Mio. € für 2028, rund 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rund 7,1 Mio. € für 2030. Die Ausgaben und Ergebnisse 2027 bis 2030 im Entwurf und damit auf dieser Website enthalten diese Beträge nicht."
+          }
+        ]
+      },
+      {
+        "year": 2030,
+        "income": 26053869000,
+        "expenses": 27693861000,
+        "result": -1639992000,
+        "minderaufwand": 412842700,
+        "resultAfter": -1227149300,
+        "status": "planung",
+        "ref": {
+          "doc": "Entwurf_Haushalt_2027",
+          "page": 147
+        },
+        "flags": [
+          {
+            "id": "kreisumlage-erhoehung-angekuendigt",
+            "title": "Der Kreis hat eine höhere Kreisumlage angekündigt",
+            "explanation": "Nach Abschluss der Planung hat der Rhein-Kreis Neuss angekündigt, den Hebesatz der Kreisumlage für 2027 von 35,87 % auf 40,87 % anzuheben. Laut Vorbericht stiege die Kreisumlage damit von rund 48,8 Mio. € auf 57 Mio. €; im Entwurf sind 50,5 Mio. € eingeplant. Kommt der Kreis der Bitte der Städte und Gemeinden um eine niedrigere Umlage nicht nach, „müssten“ laut Vorbericht zusätzlich eingeplant werden: rund 6,6 Mio. € für 2027, rund 6,6 Mio. € für 2028, rund 6,8 Mio. € (im Satz ohne Jahreszahl, gemeint ist wohl 2029) und rund 7,1 Mio. € für 2030. Die Ausgaben und Ergebnisse 2027 bis 2030 im Entwurf und damit auf dieser Website enthalten diese Beträge nicht."
+          }
+        ]
+      }
+    ],
+    "investments": {
+      "year": 2027,
+      "total": 8597871000,
+      "ref": {
+        "doc": "Entwurf_Haushalt_2027",
+        "page": 148
+      },
+      "count": 104,
+      "top": [
+        {
+          "name": "Erweiterung Gesamtschule III Wevelinghoven",
+          "out": 1420000000,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 647
+          },
+          "key": "gesamtschule3"
+        },
+        {
+          "name": "Grevenbroich.Mobil (Schöner Ankommen)",
+          "out": 508981100,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 650
+          },
+          "key": "mobil"
+        },
+        {
+          "name": "Neubau NW-Gebäude Erasmusgymnasium",
+          "out": 368900000,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 648
+          },
+          "key": "erasmus"
+        },
+        {
+          "name": "OGATA GS Kapellen",
+          "out": 360000000,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 647
+          },
+          "key": "ogsKapellen"
+        },
+        {
+          "name": "Sanierung Turnhalle Gesamtschule Käthe-Kollwitz",
+          "out": 354300000,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 647
+          },
+          "key": "kkgTurnhalle"
+        },
+        {
+          "name": "Neubau Feuerwehr Kapellen",
+          "out": 345000000,
+          "ref": {
+            "doc": "Entwurf_Haushalt_2027",
+            "page": 647
+          },
+          "key": "feuerwehrKapellen"
+        }
+      ]
+    }
+  }
 }

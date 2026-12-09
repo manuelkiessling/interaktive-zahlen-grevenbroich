@@ -5,6 +5,7 @@
  * The marks are small HTML pills (symbol, name, one figure), placed over the canvas every frame; they get paler with
  * distance and only a few show at a time. The details are in the docked card (main.ts), not in the scene.
  */
+import type { Cover } from './installation';
 import {
   BoxGeometry,
   Color,
@@ -84,7 +85,7 @@ type Mark = {
 };
 
 export type Marks = {
-  update: (camera: Camera, plane: { x: number; y: number; z: number }, focus: Landmark | null, dt: number, w: number, h: number, top: number) => void;
+  update: (camera: Camera, plane: { x: number; y: number; z: number }, focus: Landmark | null, dt: number, w: number, h: number, top: number, covers?: readonly Cover[]) => void;
   marks: Mark[];
 };
 
@@ -194,7 +195,7 @@ export function createMarks(landmarks: Landmark[], scene: Scene, layer: HTMLElem
   const planeV = new Vector3();
 
   let spin = 0;
-  function update(camera: Camera, plane: { x: number; y: number; z: number }, focus: Landmark | null, dt: number, w: number, h: number, top: number) {
+  function update(camera: Camera, plane: { x: number; y: number; z: number }, focus: Landmark | null, dt: number, w: number, h: number, top: number, covers: readonly Cover[] = []) {
     const cam = camera.position;
     spin += dt * 0.6;
     const fadeK = 1 - Math.exp(-dt * 5);
@@ -247,10 +248,12 @@ export function createMarks(landmarks: Landmark[], scene: Scene, layer: HTMLElem
       const bh = m.size.h * scale + 6;
       let y = r.s!.y;
       let ok = false;
-      for (let tries = 0; tries < 3; tries++) {
+      // things in the scene nearer than the beam (signs of the installation) stay readable: the mark moves above them
+      const front = covers.filter((c) => c.d < r.d);
+      for (let tries = 0; tries < 4; tries++) {
         const box = { l: r.s!.x - bw / 2, r: r.s!.x + bw / 2, t: y - bh, b: y };
         if (box.t < top) break;
-        const hit = placed.find((p) => box.l < p.r && box.r > p.l && box.t < p.b && box.b > p.t);
+        const hit = placed.find((p) => box.l < p.r && box.r > p.l && box.t < p.b && box.b > p.t) ?? front.find((p) => box.l < p.r && box.r > p.l && box.t < p.b && box.b > p.t);
         if (!hit) {
           placed.push(box);
           ok = true;

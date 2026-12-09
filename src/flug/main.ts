@@ -7,7 +7,8 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './flug.css';
 import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, type Category, type Landmark } from './landmarks';
+import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, START, type Category, type Landmark } from './landmarks';
+import { createInstallation } from './installation';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
 import { createControls } from './controls';
 import { makePlane } from './plane';
@@ -67,6 +68,7 @@ function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = t
   const ch = l.card ?? (l.chart && l.chart.bars.length > 1 ? l.chart : null);
   if (ch) box.append(h('figure', { class: 'fig' }, chartSvg(ch, cat.color), h('figcaption', null, ch.caption)));
   for (const line of l.lines) box.append(h('p', null, line));
+  for (const m of l.more ?? []) box.append(h('figure', { class: 'fig' }, chartSvg(m, cat.color), h('figcaption', null, m.caption)));
   if (l.draft) box.append(h('p', { class: 'draft' }, DRAFT_NOTE));
   if (l.detail?.length) {
     const d = h('div', { class: l.quiet ? 'inscriptions' : 'notes' });
@@ -74,13 +76,15 @@ function placeContent(l: Landmark, headingTag: string | null = 'h4', withFly = t
     // notes on contradictions and open questions: folded, they are long
     box.append(l.quiet ? d : h('details', { class: 'notes-box' }, h('summary', null, 'Hinweise zu diesen Zahlen'), d));
   }
-  if (l.chart && l.chart.bars.length > 1) {
-    const unit = l.chart.unit === 'ct' ? 'Betrag' : l.chart.unit;
+  // the exact values, folded under the charts
+  const tables = [...(l.chart && l.chart.bars.length > 1 ? [l.chart] : []), ...(l.more ?? [])].map((c) => {
+    const unit = c.unit === 'ct' ? 'Betrag' : c.unit;
     const tb = h('tbody', null);
-    for (const b of l.chart.bars) tb.append(h('tr', null, h('th', { scope: 'row' }, b.label), h('td', null, b.text)));
-    // the exact values, folded under the chart
-    box.append(h('details', { class: 'notes-box' }, h('summary', null, 'Werte als Tabelle'), h('table', { class: 'data' }, h('caption', null, l.chart.caption), h('thead', null, h('tr', null, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, unit))), tb)));
-  }
+    for (const b of c.bars) tb.append(h('tr', null, h('th', { scope: 'row' }, b.label), h('td', null, b.text)));
+    return h('table', { class: 'data' }, h('caption', null, c.caption), h('thead', null, h('tr', null, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, unit))), tb);
+  });
+  if (tables.length) box.append(h('details', { class: 'notes-box' }, h('summary', null, tables.length > 1 ? 'Werte als Tabellen' : 'Werte als Tabelle'), ...tables));
+  if (l.link) box.append(h('p', { class: 'more-link' }, h('a', { href: l.link.url, rel: 'noopener noreferrer' }, `${l.link.label} →`)));
   const src = h('ul', { class: 'sources' });
   for (const s of l.sources) src.append(h('li', null, h('a', { href: s.url }, s.label)));
   box.append(h('p', { class: 'where' }, h('strong', null, 'Ort: '), l.place), h('p', { class: 'src-h' }, 'Quellen'), src);
@@ -226,6 +230,8 @@ $('btn-help').addEventListener('click', () => openPanel(panels.help));
 
 let controls: ReturnType<typeof createControls> | null = null;
 const flight = newFlight(0, 900, 0);
+/** metres between the start and the middle of the budget installation */
+const START_OFF = 2200;
 let flyTo = (l: Landmark) => {
   jumpTo(flight, l.x, l.z);
 };
@@ -291,12 +297,29 @@ async function start() {
 
   const layer = $('signs');
   const marks = createMarks(LANDMARKS, scene, layer, (l) => selectPlace(l), reduced);
+  // the budget at a glance, on a field at the edge of town; its signs need the page fonts on the canvas
+  await Promise.all(['650 40px "Bricolage Grotesque Variable"', '500 40px "Instrument Sans Variable"'].map((f) => document.fonts.load(f).catch(() => null)));
+  const inst = createInstallation(INSTALLATION, OVERVIEW_AT, { x: START.x, z: START.z }, Math.min(coarse ? 2 : 4, renderer.capabilities.getMaxAnisotropy()));
+  scene.add(inst.group);
+  const overview = LANDMARKS.find((l) => l.id === 'ueberblick')!;
+  overview.focus = inst.view;
+  /** how far in front of a place to stand to have its whole width in view (between min and max) */
+  const viewDistance = (f: { half: number }, min: number, max: number) => {
+    const half = Math.atan(Math.tan(((camera.fov / 2) * Math.PI) / 180) * camera.aspect);
+    return Math.min(max, Math.max(min, (f.half * 1.1) / Math.tan(half)));
+  };
+  const heightAt = (x: number, z: number) => Math.max(world.heightAt(x, z), inst.heightAt(x, z));
   controls = createControls($('stick'), $('knob'), canvas);
 
   flyTo = (l: Landmark) => {
-    jumpTo(flight, l.x, l.z);
+    const f = l.focus;
+    // in front of the middle, far enough off to have the whole width in view
+    if (f) jumpTo(flight, f.x, f.z, viewDistance(f, 800, 1250), f.heading);
+    else jumpTo(flight, l.x, l.z);
     snapCamera = true;
     if (cardOpen) setCardOpen(false);
+    // the card and the compass belong to the place now, with the course set to it
+    selectPlace(l);
   };
 
   // ---- HUD
@@ -320,7 +343,7 @@ async function start() {
   compass.addEventListener('click', setCourse);
   selectPlace = (l: Landmark) => {
     course = next = l;
-    flight.target = { x: l.x, z: l.z };
+    flight.target = { x: (l.focus ?? l).x, z: (l.focus ?? l).z };
     flight.assist = 'course';
     if (l !== cardPlace) showCard(l);
   };
@@ -384,6 +407,14 @@ async function start() {
     card.querySelector('.card-spark')!.replaceChildren(...(ch ? [sparkSvg(ch, cat.color)] : []));
     card.classList.toggle('quiet', !!l.quiet);
     card.querySelector('.more-t')!.textContent = l.quiet ? 'Namen und Quellen' : 'Zahlen und Quellen';
+    // a page with more, right in the folded card (same tab: the flight ends there)
+    const link = $('card-link') as HTMLAnchorElement;
+    link.hidden = !l.link;
+    if (l.link) {
+      link.href = l.link.url;
+      link.rel = 'noopener noreferrer';
+      link.textContent = `${l.link.label} →`;
+    }
     if (cardOpen) cardBody.replaceChildren(placeContent(l, null, Math.hypot(l.x - flight.x, l.z - flight.z) > 1500));
   };
   const setCardOpen = (open: boolean) => {
@@ -430,6 +461,15 @@ async function start() {
     setCardOpen(true);
   };
   cardBtn.addEventListener('click', () => setCardOpen(!cardOpen));
+
+  // the flight starts facing the budget installation, 2,2 km off and slow, so there is time to read on the way in;
+  // card and compass show it, with the course set (it ends 450 m before; the soft floor lifts the plane over the
+  // columns like over tall buildings)
+  jumpTo(flight, inst.view.x, inst.view.z, START_OFF, inst.view.heading);
+  setGear(flight, 0);
+  showSpeed();
+  snapCamera = true;
+  selectPlace(overview);
   let last = performance.now();
   let slow = 0;
   let frames = 0;
@@ -439,7 +479,7 @@ async function start() {
   function frame(now: number) {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (!paused()) step(flight, controls!.input(), dt, world.heightAt, bounds);
+    if (!paused()) step(flight, controls!.input(), dt, heightAt, bounds);
 
     plane.position.set(flight.x, flight.y, flight.z);
     plane.rotation.set(flight.pitch, -flight.heading, -flight.bank, 'YXZ');
@@ -469,7 +509,8 @@ async function start() {
       const want = pickFocus(LANDMARKS, flight, cardPlace, flight.assist === 'course' ? course : null);
       if (want !== cardPlace) showCard(want);
     }
-    marks.update(camera, flight, cardPlace, dt, w, hgt, reserveTop);
+    inst.update(camera, w, hgt);
+    marks.update(camera, flight, cardPlace, dt, w, hgt, reserveTop, inst.covers);
 
     // compass: the nearest beam not right below
     let best: Landmark | null = null;

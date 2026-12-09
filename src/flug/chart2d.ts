@@ -24,11 +24,11 @@ export function labelled(values: number[]) {
 /** a full chart; `color` is the colour of the kind of place */
 export function chartSvg(c: Chart, color: string) {
   const values = c.bars.map((b) => b.value);
-  const max = Math.max(...values, 1);
+  const max = Math.max(...c.bars.map((b) => b.value + (b.on?.value ?? 0)), 1);
   const title = `${c.caption}: ${c.bars.map((b) => `${b.label} ${b.text}`).join(', ')}`;
 
   // comparison: horizontal bars, the place itself stressed
-  if (c.highlight) {
+  if (c.highlight || c.horizontal) {
     const row = 17;
     const W = 300;
     const lw = 112;
@@ -36,13 +36,13 @@ export function chartSvg(c: Chart, color: string) {
     const H = c.bars.length * row + 2;
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart2d', role: 'img', 'aria-label': title });
     c.bars.forEach((b, i) => {
-      const me = b.label === c.highlight;
+      const me = c.highlight ? b.label === c.highlight : true;
       const y = i * row + 1;
       const w = Math.max(1, (b.value / max) * (W - lw - vw - 4));
       svg.append(
-        s('text', { x: lw - 6, y: y + row / 2 + 4, 'text-anchor': 'end', class: me ? 'lab me' : 'lab' }, b.label),
-        s('rect', { x: lw, y: y + 2, width: w.toFixed(1), height: row - 5, rx: 1.5, fill: me ? color : 'var(--rule)' }),
-        s('text', { x: lw + w + 5, y: y + row / 2 + 4, class: me ? 'val me' : 'val' }, b.text),
+        s('text', { x: lw - 6, y: y + row / 2 + 4, 'text-anchor': 'end', class: me && c.highlight ? 'lab me' : 'lab' }, b.label),
+        s('rect', { x: lw, y: y + 2, width: w.toFixed(1), height: row - 5, rx: 1.5, fill: me ? (b.color ?? color) : 'var(--rule)' }),
+        s('text', { x: lw + w + 5, y: y + row / 2 + 4, class: me && c.highlight ? 'val me' : 'val' }, b.text),
       );
     });
     return svg;
@@ -63,8 +63,11 @@ export function chartSvg(c: Chart, color: string) {
   c.bars.forEach((b, i) => {
     const cx = step * (i + 0.5);
     const h = Math.max(b.value > 0 ? 1.5 : 0, (b.value / max) * (base - top));
-    svg.append(s('rect', { x: (cx - bw / 2).toFixed(1), y: (base - h).toFixed(1), width: bw.toFixed(1), height: h.toFixed(1), rx: 1.5, fill: color }));
-    if (show[i]) svg.append(s('text', { x: cx.toFixed(1), y: (base - h - 5).toFixed(1), 'text-anchor': 'middle', class: 'val' }, b.text));
+    svg.append(s('rect', { x: (cx - bw / 2).toFixed(1), y: (base - h).toFixed(1), width: bw.toFixed(1), height: h.toFixed(1), rx: 1.5, fill: b.color ?? color }));
+    // a piece on top (the Minus on the income), with a hairline between
+    const oh = b.on ? (b.on.value / max) * (base - top) : 0;
+    if (b.on) svg.append(s('rect', { x: (cx - bw / 2).toFixed(1), y: (base - h - oh).toFixed(1), width: bw.toFixed(1), height: Math.max(0, oh - 0.8).toFixed(1), fill: b.on.color }));
+    if (show[i]) svg.append(s('text', { x: cx.toFixed(1), y: (base - h - oh - 5).toFixed(1), 'text-anchor': 'middle', class: 'val' }, b.text));
     if (i % every === (n - 1) % every) svg.append(s('text', { x: cx.toFixed(1), y: H - 5, 'text-anchor': 'middle', class: 'lab' }, b.label));
   });
   return svg;
@@ -80,7 +83,7 @@ export function sparkSvg(c: Chart, color: string) {
   c.bars.forEach((b, i) => {
     const h = Math.max(1, (b.value / max) * H);
     const me = c.highlight ? b.label === c.highlight : true;
-    svg.append(s('rect', { x: (i * step + step * 0.15).toFixed(1), y: (H - h).toFixed(1), width: (step * 0.7).toFixed(1), height: h.toFixed(1), fill: me ? color : 'var(--rule)' }));
+    svg.append(s('rect', { x: (i * step + step * 0.15).toFixed(1), y: (H - h).toFixed(1), width: (step * 0.7).toFixed(1), height: h.toFixed(1), fill: me ? (b.color ?? color) : 'var(--rule)' }));
   });
   return svg;
 }

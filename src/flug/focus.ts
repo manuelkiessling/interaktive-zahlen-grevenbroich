@@ -13,8 +13,8 @@ type Pos = { x: number; z: number; heading: number };
 
 /** distance, made longer for places to the side or behind (up to 2.6× straight behind) */
 export function score(l: Landmark, p: Pos) {
-  const dx = l.x - p.x;
-  const dz = l.z - p.z;
+  const dx = (l.focus ?? l).x - p.x;
+  const dz = (l.focus ?? l).z - p.z;
   const d = Math.hypot(dx, dz);
   if (d < 1) return 0;
   const cos = (dx * Math.sin(p.heading) - dz * Math.cos(p.heading)) / d;
@@ -26,13 +26,13 @@ export function pickFocus(list: readonly Landmark[], p: Pos, current: Landmark |
   let best: Landmark | null = null;
   let bs = Infinity;
   for (const l of list) {
-    const d = Math.hypot(l.x - p.x, l.z - p.z);
+    const d = Math.hypot((l.focus ?? l).x - p.x, (l.focus ?? l).z - p.z);
     if (d > (l.quiet ? QUIET_RANGE : CARD_RANGE)) continue;
     const s = score(l, p);
     if (s < bs) (bs = s), (best = l);
   }
   if (current) {
-    const d = Math.hypot(current.x - p.x, current.z - p.z);
+    const d = Math.hypot((current.focus ?? current).x - p.x, (current.focus ?? current).z - p.z);
     const keep = d <= (current.quiet ? QUIET_RANGE * 1.3 : CARD_KEEP);
     if (keep && (!best || best === current || score(current, p) <= bs * 1.35)) return current;
   }

@@ -459,6 +459,21 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.card-link {
+  display: block;
+  padding: 0 0.75rem 0.55rem;
+  margin-top: -0.3rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-ink, #155877);
+}
+.card-link[hidden] {
+  display: none;
+}
+.more-link a {
+  font-weight: 600;
+  color: var(--accent-ink, #155877);
+}
 .card-more {
   font-size: 0.78rem;
   font-weight: 600;
@@ -536,7 +551,22 @@ button {
   .card-short {
     grid-column: 1;
   }
-  .card-more {
+  .card-link {
+  display: block;
+  padding: 0 0.75rem 0.55rem;
+  margin-top: -0.3rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-ink, #155877);
+}
+.card-link[hidden] {
+  display: none;
+}
+.more-link a {
+  font-weight: 600;
+  color: var(--accent-ink, #155877);
+}
+.card-more {
     grid-column: 2;
     grid-row: 1 / span 2;
   }

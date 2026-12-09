@@ -99,9 +99,9 @@ export function setGear(f: Flight, gear: number) {
 }
 
 /** puts the plane some way before a place, heading towards it (from where it is now) */
-export function jumpTo(f: Flight, tx: number, tz: number, distance = 750) {
-  let h = headingTo(f.x, f.z, tx, tz);
-  if (Math.hypot(tx - f.x, tz - f.z) < 1) h = 0;
+export function jumpTo(f: Flight, tx: number, tz: number, distance = 750, heading?: number) {
+  let h = heading ?? headingTo(f.x, f.z, tx, tz);
+  if (heading === undefined && Math.hypot(tx - f.x, tz - f.z) < 1) h = 0;
   f.x = tx - Math.sin(h) * distance;
   f.z = tz + Math.cos(h) * distance;
   f.y = START_ALT;

@@ -35,8 +35,8 @@ export const CATEGORIES: Record<Category, { label: string; color: string }> = {
 };
 
 export type Src = { label: string; url: string };
-export type Bar = { label: string; value: number; text: string };
-export type Chart = { bars: Bar[]; /** metres of column per unit of value */ scale: number; unit: string; caption: string; /** label of the bar to stress */ highlight?: string };
+export type Bar = { label: string; value: number; text: string; /** own colour (else the kind of place) */ color?: string; /** a piece stacked on top */ on?: { value: number; color: string } };
+export type Chart = { bars: Bar[]; /** metres of column per unit of value */ scale: number; unit: string; caption: string; /** label of the bar to stress */ highlight?: string; /** bars side by side instead of columns (long names) */ horizontal?: boolean };
 export type Landmark = {
   id: string;
   category: Category;
@@ -57,6 +57,13 @@ export type Landmark = {
   chart?: Chart;
   /** the chart in the docked card, when it differs from the columns (the town's districts side by side) */
   card?: Chart;
+  /** the middle of a place larger than its beam (the installation) and the way to look at it: the card, the course
+   *  and "Hinfliegen" use it (set in main.ts) */
+  focus?: { x: number; z: number; heading: number; half: number };
+  /** a page with more on the place, linked in the card (folded too) and in the list */
+  link?: Src;
+  /** further charts in the opened card */
+  more?: Chart[];
   sources: Src[];
   /** smaller beam (many of a kind) */
   small?: boolean;
@@ -101,8 +108,9 @@ const span = (r: Record<string, number>) => {
 const measureLine = (label: string, key: string) => `${label}: ${eur(sum(M[key].out))} (${span(M[key].out)})`;
 const grantLine = (key: string, what = 'Dafür') => (sum(M[key].in) > 0 ? `${what} sind ${eur(sum(M[key].in))} Zuschüsse als Einnahme eingeplant.` : null);
 /** notes of the budget project on contradictions or uncertainties (shown in the details) */
-const flagLines = (keys: string[]) =>
-  keys.flatMap((k) => M[k].flags.map((f) => `${f.title}${/[?.!:]$/.test(f.title) ? '' : ':'} ${f.explanation.replace('Diese Website folgt', 'Die Zahlen hier folgen')}`));
+const flagText = (f: { title: string; explanation: string }) =>
+  `${f.title}${/[?.!:]$/.test(f.title) ? '' : ':'} ${f.explanation.replace('Diese Website folgt', 'Die Zahlen hier folgen').replace('auf dieser Website', 'hier')}`;
+const flagLines = (keys: string[]) => keys.flatMap((k) => M[k].flags.map(flagText));
 
 /** metres of column per euro-cent: 10 m per million euros */
 export const EUR_SCALE = 10 / 1e8;
@@ -293,6 +301,117 @@ addBudget({
   lat: places.rathaus.lat,
   lon: places.rathaus.lon,
   sources: [...new Set([...NO_PLACE, ...SALES].map((k) => M[k].ref.page))].map(draftSrc),
+});
+
+// ------------------------------------------------------------------ the installation "Haushalt 2027 im Überblick"
+
+/**
+ * The key figures of the whole draft, as columns on a field at the edge of town (installation.ts). The place is not
+ * from the budget: a large field (59 ha) north of the houses of Elsen, about 2,2 km north of the start over the town
+ * hall. This is the light beam at the left end of the row; on the installation's footprint OpenStreetMap has no
+ * buildings, roads or paths (checked in tests/flug.test.ts).
+ */
+export const OVERVIEW_AT = { lat: 51.10902, lon: 6.58206 };
+const OV = haushalt.overview;
+const R27 = OV.results[0];
+/** Minus (or Plus) of a result in words, from its sign */
+export const resultText = (c: number) => (c < 0 ? `Minus ${eur(-c)}` : `Plus ${eur(c)}`);
+for (const r of OV.results) if (r.result >= 0) throw new Error(`${r.year}: kein Minus, die Installation zeigt Fehlbeträge`);
+const shortName = (key: string | null, name: string) => LANDMARK_TITLE[key ?? ''] ?? name.replace(/\s*\(.*\)$/, '');
+const LANDMARK_TITLE: Record<string, string> = Object.fromEntries(haushaltMarks.map((l) => [l.id, l.title]));
+LANDMARK_TITLE.gesamtschule3 = 'Gesamtschule III';
+LANDMARK_TITLE.feuerwehrKapellen = 'Feuerwache Kapellen';
+LANDMARK_TITLE.ogsKapellen = 'Ganztag Grundschule Kapellen';
+
+/**
+ * Money colours of the budget site (haushalt-grevenbroich, src/pages/diagramme/diagramme.css): income green, expenses
+ * orange, the Minus red; ink = the darker tone for text. Investments are no part of the expenses of the year (they
+ * are in the financial plan), so they get a lighter orange of their own and their own sign (palette checked with the
+ * dataviz validator: passes, the light orange only with direct labels, which every column has).
+ */
+/** the site of the budget project: charts, checks, small print */
+export const BUDGET_SITE: Src = { label: 'Den ganzen Haushalt ansehen', url: 'https://manuel.kiessling.net/haushalt-grevenbroich-2027/' };
+export const MONEY = { in: '#0a8a73', inInk: '#087a66', out: '#cc6d00', outInk: '#a85600', gap: '#c8102e', gapInk: '#c8102e', invest: '#e8a33d', investInk: '#a85600' } as const;
+
+export type InstColumn = { look: 'in' | 'out' | 'minus' | 'invest'; value: number; base?: number; name: string; text: string };
+export type InstGroup = { title: string; scale: string; /** cents per metre of height */ perMetre: number; slots: InstColumn[][] };
+export const INVEST_TOP = 4;
+/** what the installation shows; all from the snapshot of the budget project */
+export const INSTALLATION: { title: string; note: string; groups: InstGroup[] } = {
+  title: `Haushalt ${R27.year} im Überblick`,
+  note: 'Entwurf der Verwaltung, vom Rat noch nicht beschlossen',
+  groups: [
+    {
+      title: `Einnahmen und Ausgaben ${R27.year}`,
+      scale: '1 m Höhe = 2 Mio. €',
+      perMetre: 2e8,
+      slots: [
+        [
+          { look: 'in', value: R27.income, name: 'Einnahmen', text: eur(R27.income) },
+          { look: 'minus', value: -R27.result, base: R27.income, name: 'Minus', text: eur(-R27.result) },
+        ],
+        [{ look: 'out', value: R27.expenses, name: 'Ausgaben', text: eur(R27.expenses) }],
+      ],
+    },
+    {
+      title: `Minus je Jahr, ${OV.results[0].year} bis ${OV.results[OV.results.length - 1].year}`,
+      scale: '1 m Höhe = 200.000 €',
+      perMetre: 2e7,
+      slots: OV.results.map((r) => [{ look: 'minus', value: -r.result, name: String(r.year), text: resultText(r.result) }]),
+    },
+    {
+      title: `Größte Investitionen ${OV.investments.year}`,
+      scale: `1 m Höhe = 200.000 € · alle ${OV.investments.count} zusammen: ${eur(OV.investments.total)}`,
+      perMetre: 2e7,
+      slots: OV.investments.top.slice(0, INVEST_TOP).map((m) => [{ look: 'invest', value: m.out, name: shortName(m.key, m.name), text: eur(m.out) }]),
+    },
+  ],
+};
+const resultFlags = [...new Map(OV.results.flatMap((r) => r.flags).map((f) => [f.id, f])).values()];
+addBudget({
+  id: 'ueberblick',
+  title: INSTALLATION.title,
+  short: `${R27.year}: Einnahmen ${eur(R27.income)}, Ausgaben ${eur(R27.expenses)}`,
+  figure: `${resultText(R27.result)} (${R27.year})`,
+  lines: [
+    `Für ${R27.year} plant die Stadt Einnahmen von ${eur(R27.income)} und Ausgaben von ${eur(R27.expenses)}. Es fehlen ${eur(-R27.result)} (Minus).`,
+    `Die Stadt darf einen pauschalen Abzug einplanen: Sie nimmt an, dass im Lauf des Jahres nicht alles ausgegeben wird (globaler Minderaufwand). Danach bleibt ${OV.results.map((r) => `${r.year} ${r.resultAfter < 0 ? 'ein Minus' : 'ein Plus'} von ${eur(Math.abs(r.resultAfter))}`).join(', ')}. Die Säulen zeigen die Zahlen vor diesem Abzug.`,
+    `Für Investitionen (Bauten, Grundstücke, Ausstattung) sind ${OV.investments.year} ${eur(OV.investments.total)} eingeplant, verteilt auf ${OV.investments.count} Vorhaben.`,
+    'Die Säulen auf dem Acker sind ein Modell für die Zahlen; dort steht nichts.',
+  ],
+  detail: resultFlags.map(flagText),
+  place: 'Frei gewählter Platz für die Zahlen der ganzen Stadt: ein großer Acker am nördlichen Stadtrand bei Elsen, geradeaus vom Start aus. Auf der Fläche stehen laut OpenStreetMap keine Gebäude, Straßen oder Wege.',
+  ...OVERVIEW_AT,
+  chart: {
+    bars: [
+      { label: 'Einnahmen', value: R27.income, text: eur(R27.income), color: MONEY.in, on: { value: -R27.result, color: MONEY.gap } },
+      { label: 'Ausgaben', value: R27.expenses, text: eur(R27.expenses), color: MONEY.out },
+    ],
+    scale: 1 / INSTALLATION.groups[0].perMetre,
+    unit: 'ct',
+    caption: `Einnahmen (grün) und Ausgaben (orange) ${R27.year} laut Ergebnisplan; rot: das Minus von ${eur(-R27.result)}`,
+  },
+  more: [
+    {
+      bars: OV.results.map((r) => ({ label: String(r.year), value: -r.result, text: resultText(r.result), color: MONEY.gap })),
+      scale: 1 / INSTALLATION.groups[1].perMetre,
+      unit: 'ct',
+      caption: `Minus je Jahr vor dem pauschalen Abzug (${OV.results.map((r) => `${r.year} ${r.status === 'entwurf' ? 'Entwurf' : 'Planung'}`).join(', ')})`,
+    },
+    {
+      bars: OV.investments.top.slice(0, INVEST_TOP).map((m) => ({ label: shortName(m.key, m.name), value: m.out, text: eur(m.out), color: MONEY.invest })),
+      scale: 1 / INSTALLATION.groups[2].perMetre,
+      unit: 'ct',
+      horizontal: true,
+      caption: `Die ${INVEST_TOP} größten von ${OV.investments.count} Investitionen ${OV.investments.year}, zusammen sind es ${eur(OV.investments.total)}`,
+    },
+  ],
+  link: BUDGET_SITE,
+  sources: [
+    ...[...new Set([R27.ref.page, OV.investments.ref.page, ...OV.investments.top.slice(0, INVEST_TOP).map((m) => m.ref.page)])].map(draftSrc),
+    { label: 'Haushalt 2027 im Überblick: Diagramme, Prüfprotokoll und Erläuterungen zum Entwurf', url: BUDGET_SITE.url },
+    OSM_SRC,
+  ],
 });
 
 // ------------------------------------------------------------------ people
