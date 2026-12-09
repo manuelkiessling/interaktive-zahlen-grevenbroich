@@ -6,11 +6,14 @@
  * connected: at most one every `interval` (a minute), and never more than `budget` in a day (adsb.lol allows 500 a day
  * without a key, counted in a 24-hour window aligned to the Unix epoch). Nothing is stored or logged.
  *
- * What goes out is less than what comes in: no registration, no type, no transponder address (the aircraft get
- * numbers of their own, valid while they stay in the area); a call sign only when it is that of an airline
- * flight (three letters and a number, e.g. EWG9AB), never for aircraft without one (private aircraft use their
- * registration). Aircraft whose owners asked not to be shown (the PIA and LADD flags) are left out entirely.
+ * What goes out is less than what comes in: no registration, no transponder address (the aircraft get numbers of
+ * their own, valid while they stay in the area); a call sign only when it is that of an airline flight (three
+ * letters and a number, e.g. EWG9AB), never for aircraft without one (private aircraft use their registration).
+ * Only airline flights come with details: airline, aircraft type and, where known, the route (flights.ts).
+ * Aircraft whose owners asked not to be shown (the PIA and LADD flags) are left out entirely.
  */
+
+import { createRoutes, infoOf, type FlightInfo } from './flights.ts';
 
 /** settings; key (x-api-key of adsb.lol) raises the daily limit, it comes from the environment */
 export const TRAFFIC = {
@@ -30,9 +33,10 @@ export const TRAFFIC = {
 /**
  * One aircraft as it goes to the pages: position at the moment the list was made (degrees), height above the
  * ground of Grevenbroich (m), track (radians, 0 north, clockwise), ground speed (m/s), climb (m/s), turn rate
- * (radians a second, positive to the right), kind (0 small aircraft, 1 airliner, 2 helicopter), call sign or ''.
+ * (radians a second, positive to the right), kind (0 small aircraft, 1 airliner, 2 helicopter), call sign or '',
+ * and for airline flights their details (null for the others).
  */
-export type Aircraft = [id: number, lat: number, lon: number, alt: number, track: number, speed: number, climb: number, turn: number, kind: 0 | 1 | 2, label: string];
+export type Aircraft = [id: number, lat: number, lon: number, alt: number, track: number, speed: number, climb: number, turn: number, kind: 0 | 1 | 2, label: string, info?: FlightInfo | null];
 
 /** state of the source as the pages see it: 0 fine, 1 the requests of the day are used up, 2 not reachable */
 export type TrafficState = 0 | 1 | 2;
@@ -57,7 +61,7 @@ const round = (v: number, d: number) => Math.round(v * 10 ** d) / 10 ** d;
  * seen_pos), nearest first. ids keeps the numbers of the aircraft between answers; aircraft not in this answer
  * lose theirs.
  */
-export function parseAdsb(json: unknown, ids: Map<string, number>, next: () => number, max = TRAFFIC.max): Aircraft[] {
+export function parseAdsb(json: unknown, ids: Map<string, number>, next: () => number, max = TRAFFIC.max, routes?: (callsign: string) => Parameters<typeof infoOf>[2]): Aircraft[] {
   const list = (json as { ac?: unknown })?.ac;
   if (!Array.isArray(list)) return [];
   const out: { d: number; a: Aircraft; hex: string }[] = [];
@@ -86,13 +90,15 @@ export function parseAdsb(json: unknown, ids: Map<string, number>, next: () => n
     const kind: 0 | 1 | 2 = cat === 'A7' ? 2 : ['A3', 'A4', 'A5', 'A6'].includes(cat) ? 1 : cat ? 0 : alt > 4500 ? 1 : 0;
     const flight = typeof r.flight === 'string' ? r.flight.trim().toUpperCase() : '';
     const label = !(flags & MILITARY) && AIRLINE.test(flight) ? flight : '';
+    const heading = ((track % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    const info = label ? infoOf(label, typeof r.t === 'string' ? r.t.trim().toUpperCase() : '', routes?.(label) ?? null, lat, lon, heading) : null;
     let id = ids.get(hex);
     if (id === undefined) ids.set(hex, (id = next()));
     const d = num(r.dst) ? r.dst : Math.hypot(lat - 51.0892, (lon - 6.5899) * 0.63);
     out.push({
       d,
       hex,
-      a: [id, round(lat, 5), round(lon, 5), Math.max(20, Math.round(alt)), round(((track % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), 3), round(speed, 1), round(climb, 1), round(turn, 4), kind, label],
+      a: [id, round(lat, 5), round(lon, 5), Math.max(20, Math.round(alt)), round(heading, 3), round(speed, 1), round(climb, 1), round(turn, 4), kind, label, info],
     });
   }
   out.sort((a, b) => a.d - b.d);
@@ -108,10 +114,12 @@ const DAY = 86_400_000;
  * The poller: want(true) while pages want the traffic, want(false) when none does. onList gets every new list,
  * with the time it was made, and the state of the source.
  */
-export function createTraffic(opts: { settings?: Partial<typeof TRAFFIC>; fetch?: typeof fetch; now?: () => number; onList: (list: Aircraft[], at: number, state: TrafficState) => void }) {
+export function createTraffic(opts: { settings?: Partial<typeof TRAFFIC>; fetch?: typeof fetch; now?: () => number; routes?: ReturnType<typeof createRoutes> | null; onList: (list: Aircraft[], at: number, state: TrafficState) => void }) {
   const s = { ...TRAFFIC, ...opts.settings };
   const get = opts.fetch ?? fetch;
   const now = opts.now ?? Date.now;
+  // the routes of airline flights (another host, its own small requests; not counted in the budget)
+  const routes = opts.routes === undefined ? createRoutes({ fetch: get, now }) : opts.routes;
   const ids = new Map<string, number>();
   let nextId = 1;
   let on = false;
@@ -155,11 +163,16 @@ export function createTraffic(opts: { settings?: Partial<typeof TRAFFIC>; fetch?
         publish([], now(), 1);
       } else if (!res.ok) throw new Error(String(res.status));
       else {
-        const body = (await res.json()) as { now?: unknown };
+        const body = (await res.json()) as { now?: unknown; ac?: unknown };
+        // routes of airline flights not known yet: a few seconds at most, the rest comes with the next list
+        if (routes && Array.isArray(body?.ac)) {
+          const cs = body.ac.map((a) => (a && typeof a.flight === 'string' ? a.flight.trim().toUpperCase() : '')).filter((f) => AIRLINE.test(f));
+          await routes.prepare(cs, 4000);
+        }
         // the moment the answer was made (its own clock, when plausible): a slow answer is older than it arrives
         const t2 = now();
         const made = typeof body?.now === 'number' && Math.abs(body.now - t2) < 60_000 ? Math.min(body.now, t2) : t2;
-        publish(parseAdsb(body, ids, () => nextId++, s.max), made, 0);
+        publish(parseAdsb(body, ids, () => nextId++, s.max, routes ? routes.route : undefined), made, 0);
       }
     } catch {
       // unreachable or no answer: the last list stays for a while, then the sky is empty

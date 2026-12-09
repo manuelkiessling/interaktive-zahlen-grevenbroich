@@ -8,12 +8,14 @@
  * close and never smaller than a few pixels far off. Airliners at cruising height are often 10 to 30 km away:
  * they are not hidden by the haze over the town, and what lies beyond the camera's range is drawn in the same
  * direction a little closer (angle and size on screen stay the same). Name tags show the call sign of airline
- * flights and the height above ground.
+ * flights at every distance (with the height above ground when near) and open their details when tapped; other
+ * aircraft get a tag only up close.
  */
 import { BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Euler, Float32BufferAttribute, InstancedMesh, Matrix4, MeshLambertMaterial, Quaternion, SphereGeometry, Vector3, type Camera, type Scene } from 'three';
 import { drawScale, planeGeometries } from './multiplayer';
 import { project } from './geo';
 import type { Aircraft, TrafficState } from '../../server/src/traffic.ts';
+import type { FlightInfo } from '../../server/src/flights.ts';
 
 /** time constant of a correction (ms), and the largest difference that still glides (m; beyond: a jump) */
 export const SETTLE_REAL = 3000;
@@ -64,7 +66,7 @@ const wrap = (d: number) => {
 
 type Base = { x: number; y: number; z: number; track: number; speed: number; climb: number; turn: number; t0: number };
 /** one real aircraft: its last report (base), the fading correction and its name tag */
-export type Real = { id: number; kind: 0 | 1 | 2; label: string; base: Base; err: [number, number, number, number]; errAt: number; tag: HTMLElement | null };
+export type Real = { id: number; kind: 0 | 1 | 2; label: string; info: FlightInfo | null; base: Base; err: [number, number, number, number]; errAt: number; tag: HTMLButtonElement | null };
 
 /** where to show an aircraft at `now` (own clock, ms): its curve plus what is left of the correction */
 export function shownAt(r: Real, now: number): [number, number, number, number] {
@@ -79,13 +81,13 @@ export function applyList(known: Map<number, Real>, list: readonly Aircraft[], a
   const t0 = now - age;
   const seen = new Set<number>();
   const added: Real[] = [];
-  for (const [id, lat, lon, alt, track, speed, climb, turn, kind, label] of list) {
+  for (const [id, lat, lon, alt, track, speed, climb, turn, kind, label, info = null] of list) {
     seen.add(id);
     const [x, z] = project(lat, lon);
     const base: Base = { x, y: alt, z, track, speed, climb, turn, t0 };
     const r = known.get(id);
     if (!r) {
-      const n: Real = { id, kind, label, base, err: [0, 0, 0, 0], errAt: now, tag: null };
+      const n: Real = { id, kind, label, info, base, err: [0, 0, 0, 0], errAt: now, tag: null };
       known.set(id, n);
       added.push(n);
       continue;
@@ -98,6 +100,7 @@ export function applyList(known: Map<number, Real>, list: readonly Aircraft[], a
     r.errAt = now;
     r.kind = kind;
     r.label = label;
+    r.info = info;
   }
   const removed: Real[] = [];
   for (const [id, r] of known)
@@ -200,7 +203,7 @@ const int = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 
 export type TrafficView = ReturnType<typeof createTrafficView>;
 
-export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?: number }) {
+export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?: number; onPick?: (id: number) => void }) {
   const cap = opts.cap ?? 60;
   const meshes = [smallPlane(), airliner(), helicopter()].map((g) => {
     // not in the haze over the town: aircraft high up are seen from far away
@@ -214,10 +217,15 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
   let state: TrafficState = 0;
   let seenAny = false;
 
-  const tagFor = () => {
-    const t = document.createElement('div');
+  /** the aircraft whose details are open (its tag stands out) */
+  let picked = -1;
+  const tagFor = (r: Real) => {
+    const t = document.createElement('button');
+    t.type = 'button';
     t.className = 'mp-tag real';
+    t.tabIndex = -1;
     t.hidden = true;
+    t.addEventListener('click', () => r.label && opts.onPick?.(r.id));
     opts.layer.append(t);
     return t;
   };
@@ -227,7 +235,7 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
     if (list.length) seenAny = true;
     const { added, removed } = applyList(known, list, age, now);
     for (const r of removed) r.tag?.remove();
-    for (const r of added) r.tag = tagFor();
+    for (const r of added) r.tag = tagFor(r);
   }
 
   function clear() {
@@ -274,14 +282,20 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
       m4.compose(pos, q, size.setScalar(scale));
       const mesh = meshes[r.kind];
       if (counts[r.kind] < cap) mesh.setMatrixAt(counts[r.kind]++, m4);
-      // the name tag: call sign (airline flights) or the kind, and the height
-      const a = d <= TAG_FULL ? 1 : Math.max(0, 1 - (d - TAG_FULL) / (TAG_GONE - TAG_FULL));
+      // the name tag: call sign of airline flights at every distance (tap: details), else the kind up close; the
+      // height while near
+      const a = r.label ? 1 : d <= TAG_FULL ? 1 : Math.max(0, 1 - (d - TAG_FULL) / (TAG_GONE - TAG_FULL));
       v.set(pos.x, pos.y + 6 * scale, pos.z).project(camera);
       const show = a > 0.05 && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
       if (tag.hidden === show) tag.hidden = !show;
       if (show) {
-        const text = `${r.label || kind.name} · ${int.format(Math.round(y / 50) * 50)} m`;
+        const name = r.label || kind.name;
+        const text = d <= TAG_GONE ? `${name} · ${int.format(Math.round(y / 50) * 50)} m` : name;
         if (tag.textContent !== text) tag.textContent = text;
+        const pick = !!r.label;
+        if (tag.classList.contains('pick') !== pick) tag.classList.toggle('pick', pick);
+        if (tag.classList.contains('on') !== (r.id === picked)) tag.classList.toggle('on', r.id === picked);
+        if (pick && tag.getAttribute('aria-label') !== `Flug ${r.label}: Einzelheiten`) tag.setAttribute('aria-label', `Flug ${r.label}: Einzelheiten`);
         tag.style.transform = `translate(${(((v.x + 1) / 2) * w).toFixed(1)}px, ${(((1 - v.y) / 2) * h).toFixed(1)}px) translate(-50%, -100%)`;
         tag.style.opacity = a.toFixed(2);
       }
@@ -299,6 +313,16 @@ export function createTrafficView(opts: { scene: Scene; layer: HTMLElement; cap?
     /** the drawn instances of one kind (checks) */
     meshes,
     count: () => known.size,
+    /** one aircraft now, for its details: where it is (x, y, z, heading), its last report, call sign and details */
+    get(id: number, now = performance.now()) {
+      const r = known.get(id);
+      if (!r || (now - r.base.t0) / 1000 > FLY_ON) return null;
+      return { label: r.label, info: r.info, kind: r.kind, at: shownAt(r, now), speed: r.base.speed, climb: r.base.climb };
+    },
+    /** marks the aircraft whose details are open (-1: none) */
+    pick(id: number) {
+      picked = id;
+    },
     state: () => state,
     seenAny: () => seenAny,
     /** where the aircraft are now (for checks in the browser console) */

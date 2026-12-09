@@ -788,3 +788,51 @@ describe('echter Flugverkehr: Zeichnen', async () => {
     expect(b.s).toBeLessThan(3);
   });
 });
+
+describe('echter Flugverkehr: Rufzeichen und Einzelheiten', async () => {
+  const { Scene, PerspectiveCamera } = await import('three');
+  const { createTrafficView } = await import('../src/flug/traffic');
+  const { unproject } = await import('../src/flug/geo');
+
+  it('Linienflüge tragen ihr Rufzeichen auch weit weg; ein Tipp darauf öffnet die Einzelheiten, andere Schilder nicht', () => {
+    const layer = document.createElement('div');
+    const picked: number[] = [];
+    const view = createTrafficView({ scene: new Scene(), layer, onPick: (id) => picked.push(id) });
+    const camera = new PerspectiveCamera(60, 0.5, 2, 30000);
+    camera.position.set(0, 200, 0);
+    camera.lookAt(0, 2000, -20000);
+    camera.updateMatrixWorld();
+    const far = unproject(0, -25_000);
+    const near = unproject(300, -2000);
+    const info = ['Eurowings', 'Airbus A320neo', ['Palma', 'PMI', 'Düsseldorf', 'DUS', 0.97]] as const;
+    view.set(
+      [
+        [1, far.lat, far.lon, 9000, 0, 200, 0, 0, 1, 'EWG9AB', info as never],
+        [2, near.lat, near.lon, 400, 0, 50, 0, 0, 0, '', null],
+      ],
+      0,
+      0,
+      1000,
+    );
+    view.update(camera, 400, 800, 1000);
+    const tags = [...layer.querySelectorAll<HTMLButtonElement>('.mp-tag.real')];
+    const airliner = tags.find((t) => t.textContent!.startsWith('EWG9AB'))!;
+    const small = tags.find((t) => t.textContent!.startsWith('Kleinflugzeug'))!;
+    // 25 km off: still named, without the height
+    expect(airliner.hidden).toBe(false);
+    expect(airliner.textContent).toBe('EWG9AB');
+    expect(airliner.classList.contains('pick')).toBe(true);
+    expect(small.textContent).toBe('Kleinflugzeug · 400 m');
+    expect(small.classList.contains('pick')).toBe(false);
+    airliner.click();
+    small.click();
+    expect(picked).toEqual([1]);
+    expect(view.get(1)).toMatchObject({ label: 'EWG9AB', info });
+    view.pick(1);
+    view.update(camera, 400, 800, 1100);
+    expect(airliner.classList.contains('on')).toBe(true);
+    // gone from the list: no details any more
+    view.set([], 0, 0, 2000);
+    expect(view.get(1)).toBeNull();
+  });
+});

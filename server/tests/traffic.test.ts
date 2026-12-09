@@ -9,7 +9,7 @@ describe('parseAdsb', () => {
   it('keeps what the pages need and nothing that identifies an aircraft', () => {
     const s = fresh();
     const [a] = parseAdsb({ ac: [ac({})] }, s.ids, () => s.n++);
-    const [id, lat, lon, alt, track, speed, climb, turn, kind, label] = a;
+    const [id, lat, lon, alt, track, speed, climb, turn, kind, label, info] = a;
     expect(id).toBe(1);
     expect(lat).toBeCloseTo(51.1, 5);
     expect(lon).toBeCloseTo(6.6, 5);
@@ -21,7 +21,9 @@ describe('parseAdsb', () => {
     expect(turn).toBe(0);
     expect(kind).toBe(1);
     expect(label).toBe('EWG9AB');
-    expect(JSON.stringify(a)).not.toMatch(/D-ABCD|A320|abc123/);
+    // an airline flight: its airline and type in words, no route without a route file
+    expect(info).toEqual(['Eurowings', 'Airbus A320', null]);
+    expect(JSON.stringify(a)).not.toMatch(/D-ABCD|abc123/);
   });
 
   it('leaves out aircraft on the ground, without position, with old positions and those that asked not to be shown', () => {
@@ -95,6 +97,7 @@ describe('createTraffic', () => {
     const calls: string[] = [];
     const got: { list: Aircraft[]; state: number }[] = [];
     const t = createTraffic({
+      routes: null,
       settings: { interval: 15_000, budget: 3, ...settings },
       fetch: (async (url: string) => {
         calls.push(url);
@@ -154,7 +157,7 @@ describe('createTraffic', () => {
     const ats: number[] = [];
     const first = Date.now() - 5000;
     let made = first;
-    const t = createTraffic({ settings: { budget: 100, interval: 15_000 }, fetch: (async () => answer({ now: made, ac: [ac({})] })) as typeof fetch, onList: (_l, at) => ats.push(at) });
+    const t = createTraffic({ routes: null, settings: { budget: 100, interval: 15_000 }, fetch: (async () => answer({ now: made, ac: [ac({})] })) as typeof fetch, onList: (_l, at) => ats.push(at) });
     t.want(true);
     await vi.advanceTimersByTimeAsync(1);
     expect(ats[0]).toBe(first);

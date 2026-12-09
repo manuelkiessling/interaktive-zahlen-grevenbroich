@@ -11,7 +11,7 @@ import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, 
 import { createInstallation } from './installation';
 import { createMultiplayer, type MpStatus, type Multiplayer } from './multiplayer';
 import { ALONE_ART, TOGETHER_ART } from './start-art';
-import { createTrafficView } from './traffic';
+import { createTrafficView, type TrafficView } from './traffic';
 import { ADJECTIVES, NOUNS, PLACES, composeName, inflect, randomChoice, type NameChoice } from '../../server/src/names.ts';
 import { SERVER_URL } from '../../server/src/protocol.ts';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
@@ -98,6 +98,96 @@ function onMpStatus(s: MpStatus) {
   // the source of the real flights, named as its licence asks, as long as they are shown
   $('adsb-credit').hidden = s.state === 'off' || s.real == null;
   for (const f of mpListeners) f(s);
+}
+
+// ------------------------------------------------------------------ a real flight up close
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag: string, attrs: Record<string, string | number>) => {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+  return e;
+};
+/** a small airliner seen from above, nose to the right (24 by 24) */
+const PLANE_TOP = 'M21.5 12c0-.8-.7-1.3-1.5-1.3h-5.2L10.2 3H8.3l2.3 7.7H6.1L4.4 8.2H3l.9 3.8-.9 3.8h1.4l1.7-2.5h4.5L8.3 21h1.9l4.6-7.7H20c.8 0 1.5-.5 1.5-1.3z';
+
+/**
+ * The card of an airline flight, opened by tapping its call sign in the sky: airline and type, the route as a line
+ * from start to destination with the aircraft on it, and height, speed and distance, kept up to date while open.
+ */
+function createFlightCard(traffic: TrafficView, own: () => [number, number, number]) {
+  const card = $('flight-card');
+  const body = $('flight-body');
+  let id = -1;
+  let timer = 0;
+  const figs = { alt: h('b', null), speed: h('b', null), dist: h('b', null), climb: h('span', null) };
+  const fig = (v: HTMLElement, label: string, extra?: HTMLElement) => h('div', { class: 'fl-fig' }, v, h('span', null, label, ...(extra ? [' ', extra] : [])));
+  let plane: SVGGElement | null = null;
+  let done: SVGLineElement | null = null;
+
+  function build() {
+    const d = traffic.get(id);
+    if (!d) return close();
+    const [airline, model, route] = d.info ?? ['', '', null];
+    const who = [airline, model].filter(Boolean).join(' · ') || 'Linienflug';
+    const kids: Node[] = [h('p', { class: 'fl-cs' }, d.label), h('p', { class: 'fl-who' }, who)];
+    plane = done = null;
+    if (route) {
+      const [from, fromCode, to, toCode, share] = route;
+      // the way as a line: done solid, still ahead dotted, the aircraft where it is
+      const x = 8 + share * 184;
+      const svg = svgEl('svg', { viewBox: '0 0 200 24', class: 'fl-line', 'aria-hidden': 'true' });
+      svg.append(svgEl('line', { x1: 8, y1: 12, x2: 192, y2: 12, class: 'ahead' }));
+      done = svgEl('line', { x1: 8, y1: 12, x2: x, y2: 12, class: 'done' }) as SVGLineElement;
+      svg.append(done, svgEl('circle', { cx: 8, cy: 12, r: 3.5, class: 'end' }), svgEl('circle', { cx: 192, cy: 12, r: 3.5, class: 'end' }));
+      plane = svgEl('g', { transform: `translate(${x - 11} 1) scale(0.92)` }) as SVGGElement;
+      plane.append(svgEl('path', { d: PLANE_TOP, class: 'plane' }));
+      svg.append(plane);
+      const end = (code: string, place: string, cls: string) => h('span', { class: `fl-end ${cls}` }, h('b', null, code), h('small', null, place));
+      kids.push(
+        h('div', { class: 'fl-route', role: 'img', 'aria-label': `Von ${from} nach ${to}, etwa ${Math.round(share * 100)} Prozent des Weges geflogen` }, end(fromCode, from, 'from'), svg, end(toCode, to, 'to')),
+      );
+    } else kids.push(h('p', { class: 'fl-none' }, 'Strecke unbekannt'));
+    kids.push(h('div', { class: 'fl-figs' }, fig(figs.alt, 'Höhe', figs.climb), fig(figs.speed, 'Tempo'), fig(figs.dist, 'von Ihnen')));
+    if (route) kids.push(h('p', { class: 'fl-note' }, 'Strecke laut Flugplandaten, kann abweichen.'));
+    body.replaceChildren(...kids);
+    tick();
+  }
+
+  function tick() {
+    const d = traffic.get(id);
+    if (!d) return close();
+    const [x, y, z] = d.at;
+    const [ox, oy, oz] = own();
+    const km = Math.hypot(x - ox, y - oy, z - oz) / 1000;
+    figs.alt.textContent = y < 50 ? 'unter 50 m' : `${int(Math.round(y / 50) * 50)} m`;
+    figs.climb.textContent = d.climb > 1 ? '↗ steigt' : d.climb < -1 ? '↘ sinkt' : '';
+    figs.speed.textContent = `${int(Math.round((d.speed * 3.6) / 10) * 10)} km/h`;
+    figs.dist.textContent = `${km < 10 ? km.toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : int(Math.round(km))} km`;
+  }
+
+  function open(next: number) {
+    const fresh = card.hidden || next !== id;
+    id = next;
+    traffic.pick(id);
+    card.hidden = false;
+    if (fresh) build();
+    clearInterval(timer);
+    // a new list (once a minute) may bring a route: built again now and then, the figures twice a second
+    let n = 0;
+    timer = window.setInterval(() => (++n % 20 === 0 ? build() : tick()), 500);
+  }
+
+  function close() {
+    clearInterval(timer);
+    id = -1;
+    traffic.pick(-1);
+    card.hidden = true;
+    body.replaceChildren();
+  }
+
+  card.querySelector('.close')!.addEventListener('click', close);
+  return { open, close, isOpen: () => !card.hidden };
 }
 
 /** the start screen: alone or together; for together the name from the lists (dice or choose) */
@@ -311,7 +401,7 @@ function buildHelp(webgl: boolean) {
     mpText.textContent =
       s.state === 'off'
         ? 'Sie fliegen gerade allein: Niemand sieht Ihr Flugzeug, und die Seite baut keine Verbindung dafür auf.'
-        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Dazu kommt der echte Flugverkehr im Umkreis von etwa 28 km: Linienflüge mit ihrem Rufzeichen, Kleinflugzeuge und Hubschrauber ohne Namen, jeweils mit der Höhe über dem Boden. Neue Positionen kommen etwa einmal pro Minute; dazwischen rechnet die Seite die Flüge weiter, deshalb weichen sie etwas von der Wirklichkeit ab.`;
+        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Dazu kommt der echte Flugverkehr im Umkreis von etwa 28 km: Linienflüge mit ihrem Rufzeichen, Kleinflugzeuge und Hubschrauber ohne Namen, jeweils mit der Höhe über dem Boden. Ein Tipp auf ein Rufzeichen zeigt Fluggesellschaft, Flugzeugtyp und, wenn bekannt, die Strecke. Neue Positionen kommen etwa einmal pro Minute; dazwischen rechnet die Seite die Flüge weiter, deshalb weichen sie etwas von der Wirklichkeit ab.`;
     mpBtn.textContent = s.state === 'off' ? 'Mit anderen fliegen …' : 'Gemeinsames Fliegen beenden';
   };
   mpListeners.push(mpRefresh);
@@ -367,7 +457,7 @@ function buildHelp(webgl: boolean) {
       h('p', null, 'Der Boden zeigt Luftbilder des Landes Nordrhein-Westfalen (Digitale Orthophotos). Solange sie laden oder wenn keine Verbindung besteht, zeigt er die Flächen aus OpenStreetMap in einfachen Farben.'),
       h('p', null, h('a', { href: OSM_SRC.url }, '© OpenStreetMap-Mitwirkende, Open Database License (ODbL)')),
       h('p', null, h('a', { href: LUFTBILD.license }, 'Luftbild: Geobasis NRW (DOP), Datenlizenz Deutschland – Zero – Version 2.0')),
-      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net. Nur wenn Sie mit anderen fliegen, tauscht sie außerdem Name und Flugdaten mit grevenbroich-flug.manuel.kiessling.net aus. Den echten Flugverkehr holt dieser Server bei adsb.lol, einer offenen Sammlung von ADS-B-Daten (Lizenz ODbL); Ihr Browser verbindet sich dafür nicht mit adsb.lol.'),
+      h('p', null, 'Die Seite setzt keine Cookies und speichert nichts. Beim Fliegen lädt sie nur die Luftbild-Kacheln nach, als Bilder von manuel.kiessling.net. Nur wenn Sie mit anderen fliegen, tauscht sie außerdem Name und Flugdaten mit grevenbroich-flug.manuel.kiessling.net aus. Den echten Flugverkehr holt dieser Server bei adsb.lol, einer offenen Sammlung von ADS-B-Daten (Lizenz ODbL); Die Strecken der Linienflüge schlägt er in den Flugplandaten von Virtual Radar Server nach, ebenfalls bei adsb.lol. Ihr Browser verbindet sich dafür nicht mit adsb.lol.'),
       !webgl && h('p', { class: 'draft' }, 'Dieser Browser kann die 3D-Ansicht nicht zeigen. Die Liste „Orte“ enthält alle Zahlen.'),
       h('p', null, h('a', { href: '../' }, 'Zur Startseite „Grevenbroich in Zahlen“')),
       h('p', null, h('a', { href: '../impressum/' }, 'Impressum und Datenschutz')),
@@ -472,7 +562,9 @@ async function start() {
   scene.add(inst.group);
   // the others in the sky, when chosen (the choice may come before the town is ready)
   // with them the real air traffic, which the server fetches for the pages flying together (traffic.ts)
-  const traffic = createTrafficView({ scene, layer });
+  const traffic = createTrafficView({ scene, layer, onPick: (id) => openFlight(id) });
+  const flightCard = createFlightCard(traffic, () => [flight.x, flight.y, flight.z]);
+  const openFlight = (id: number) => flightCard.open(id);
   const others = createMultiplayer({ scene, layer, url: MP_URL, onStatus: onMpStatus, reduced, traffic });
   mp = others;
   if (together) others.enable(together);
@@ -532,6 +624,7 @@ async function start() {
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select') && e.key !== 'Escape') return;
     const k = e.key.toLowerCase();
+    if (k === 'escape' && flightCard.isOpen()) return flightCard.close();
     if (k === 'escape') return cardOpen ? setCardOpen(false) : closePanels();
     if (k === 'i' && cardOpen) return setCardOpen(false);
     if (paused() && k !== 'l' && k !== 'h') return;
@@ -739,7 +832,7 @@ async function start() {
   }
   requestAnimationFrame(frame);
   // for the screenshot script and debugging
-  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats, traffic: traffic.where };
+  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats, traffic: traffic.where, trafficView: traffic };
 }
 
 start();

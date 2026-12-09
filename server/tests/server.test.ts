@@ -38,6 +38,14 @@ const until = async (f: () => boolean, ms = 2000) => {
 };
 const hello = (c: Client, n: unknown = [0, -1, 0]) => c.ws.send(JSON.stringify({ t: 'h', n }));
 const pose = [100, 190, -300, 0.5, 0, 0.1, 35];
+/** a route file of the standing data (vrs-standing-data.adsb.lol), cut down */
+const ROUTE = {
+  callsign: 'EWG1AB',
+  _airports: [
+    { name: 'Palma de Mallorca Airport', icao: 'LEPA', iata: 'PMI', location: 'Palma De Mallorca', lat: 39.5517, lon: 2.73881 },
+    { name: 'Düsseldorf International Airport', icao: 'EDDL', iata: 'DUS', location: 'Düsseldorf', lat: 51.2895, lon: 6.76678 },
+  ],
+};
 /** the position with the sender's clock, as the browser sends it */
 let clock = 1000;
 const move = () => JSON.stringify([...pose, (clock += 125)]);
@@ -187,7 +195,9 @@ describe('Mitfliegen-Server', () => {
 
   it('echter Flugverkehr: nur für Seiten, die ihn im Hallo wollen, und nur solange eine da ist', async () => {
     let asked = 0;
-    const fake = (async () => {
+    const fake = (async (url: string) => {
+      // the route of the flight (another host): one known route, Palma to Düsseldorf
+      if (url.includes('/routes/')) return new Response(JSON.stringify(ROUTE));
       asked++;
       return new Response(JSON.stringify({ ac: [{ hex: 'abc', lat: 51.1, lon: 6.6, alt_baro: 9000, gs: 200, track: 10, category: 'A3', flight: 'EWG1AB', r: 'D-AAAA' }] }));
     }) as typeof fetch;
@@ -202,7 +212,7 @@ describe('Mitfliegen-Server', () => {
     await until(() => c.got.some((m) => m.t === 'r'));
     const r = c.got.find((m) => m.t === 'r');
     expect(r.s).toBe(0);
-    expect(r.p).toEqual([[1, 51.1, 6.6, Math.round(9000 * 0.3048 - 55), expect.any(Number), expect.any(Number), 0, 0, 1, 'EWG1AB']]);
+    expect(r.p).toEqual([[1, 51.1, 6.6, Math.round(9000 * 0.3048 - 55), expect.any(Number), expect.any(Number), 0, 0, 1, 'EWG1AB', ['Eurowings', '', ['Palma', 'PMI', 'Düsseldorf', 'DUS', expect.any(Number)]]]]);
     expect(JSON.stringify(c.got)).not.toContain('D-AAAA');
     await wait(500);
     expect(plain.got.some((m) => m.t === 'r')).toBe(false);
