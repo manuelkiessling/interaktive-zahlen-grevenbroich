@@ -139,7 +139,7 @@ function buildStart() {
   const withOthers = card(
     TOGETHER_ART,
     'Mit anderen fliegen',
-    'Sie sehen, wer gerade auch über Grevenbroich fliegt, jeweils mit Namensschild, und die anderen sehen Sie. Ist wenig los, drehen ein paar Rundflüge der Seite mit.',
+    'Sie sehen, wer gerade auch über Grevenbroich fliegt, jeweils mit Namensschild, und die anderen sehen Sie.',
     { 'aria-expanded': 'false', 'aria-controls': 'start-together' },
   );
   const dice = h('button', { type: 'button', class: 'btn' }, 'Anderer Name') as HTMLButtonElement;

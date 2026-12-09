@@ -6,15 +6,19 @@ const BODY = '#f6f0e4';
 const OWN = '#e0644a';
 const DARK = '#3b4a52';
 
-/** a plane seen from behind, as in the flight: wing, tailplane, fin, fuselage, wheels */
+/** the plane of plane.ts seen from behind, in metres (y up): round fuselage, high wing with cream tips, struts,
+ *  wheels, the turning propeller as a faint disc, tailplane and fin in front. Wing and tail are drawn a little
+ *  thicker than in the model so that they still read at this size. */
 function plane(x: number, y: number, s: number, wing: string) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="-5" y1="8" x2="-6" y2="14" stroke="${DARK}" stroke-width="1.4"/><line x1="5" y1="8" x2="6" y2="14" stroke="${DARK}" stroke-width="1.4"/>
-    <circle cx="-6" cy="14.5" r="2.2" fill="${DARK}"/><circle cx="6" cy="14.5" r="2.2" fill="${DARK}"/>
-    <rect x="-13" y="-6" width="26" height="3" rx="1.5" fill="${wing}"/>
-    <rect x="-1.3" y="-15" width="2.6" height="11" rx="1.2" fill="${wing}"/>
-    <rect x="-32" y="-1.5" width="64" height="5" rx="2.5" fill="${wing}"/>
-    <ellipse cx="0" cy="2" rx="7" ry="8" fill="${BODY}" stroke="${DARK}" stroke-width="0.8"/>
+  return `<g transform="translate(${x} ${y}) scale(${5 * s})">
+    <circle r="1.6" fill="${DARK}" fill-opacity="0.13"/>
+    <path d="M-2.6 -0.94 L-0.75 0.6 M2.6 -0.94 L0.75 0.6" stroke="${DARK}" stroke-width="0.14"/>
+    <rect x="-1.03" y="0.8" width="0.26" height="0.7" rx="0.12" fill="${DARK}"/><rect x="0.77" y="0.8" width="0.26" height="0.7" rx="0.12" fill="${DARK}"/>
+    <circle r="1.05" fill="${BODY}" stroke="${DARK}" stroke-width="0.08"/>
+    <rect x="-6.35" y="-1.24" width="12.7" height="0.36" rx="0.1" fill="${wing}"/>
+    <rect x="-6.35" y="-1.24" width="0.5" height="0.36" fill="${BODY}"/><rect x="5.85" y="-1.24" width="0.5" height="0.36" fill="${BODY}"/>
+    <rect x="-2.1" y="-0.33" width="4.2" height="0.26" rx="0.08" fill="${wing}"/>
+    <rect x="-0.15" y="-1.9" width="0.3" height="1.75" rx="0.08" fill="${wing}"/>
   </g>`;
 }
 
@@ -38,12 +42,12 @@ function scene(inner: string) {
   </svg>`;
 }
 
-export const ALONE_ART = scene(plane(100, 48, 1.25, OWN));
+export const ALONE_ART = scene(plane(100, 46, 1.6, OWN));
 
 export const TOGETHER_ART = scene(
-  plane(46, 34, 0.55, PLAYER_COLORS[1]) +
-    tag(46, 19, PLAYER_COLORS[1], 42) +
-    plane(158, 28, 0.45, PLAYER_COLORS[2]) +
-    tag(158, 15, PLAYER_COLORS[2], 38) +
-    plane(100, 56, 1.05, OWN),
+  plane(44, 36, 0.7, PLAYER_COLORS[1]) +
+    tag(44, 19, PLAYER_COLORS[1], 42) +
+    plane(160, 30, 0.6, PLAYER_COLORS[2]) +
+    tag(160, 15, PLAYER_COLORS[2], 38) +
+    plane(100, 56, 1.3, OWN),
 );
