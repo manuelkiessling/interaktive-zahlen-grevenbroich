@@ -1,0 +1,66 @@
+# Ground textures for "Grevenbroich von oben": cuts map tiles from the official aerial photographs of NRW
+# (tools/flug/luftbild.py) and uploads them to the webspace, folder luftbild/ inside SFTP_FOLDER.
+# The tiles are too big for the repository; they are made here and go straight to the server.
+# Started by hand only (Actions → Luftbild-Kacheln → Run workflow).
+# Note for the site upload to the same folder later: it must leave luftbild/ alone (no mirror --delete over it).
+name: Luftbild-Kacheln
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_zoom:
+        description: Höchste Zoomstufe (17 ≈ 0,75 m pro Pixel, 18 ≈ 0,37 m, viermal so viele Kacheln)
+        default: '17'
+        type: choice
+        options: ['16', '17', '18']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: luftbild
+  cancel-in-progress: false
+
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TILES_URL: https://manuel.kiessling.net/grevenbroich-interaktiv/luftbild/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet pillow
+      - name: Cut tiles
+        run: python3 -I tools/flug/luftbild.py out/luftbild ${{ inputs.max_zoom }}
+      - name: Server settings
+        run: cp tools/flug/luftbild-server/.htaccess out/luftbild/.htaccess
+      - name: Size
+        run: du -sh out/luftbild && find out/luftbild -name '*.jpg' | wc -l
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_FOLDER: ${{ secrets.SFTP_FOLDER }}
+        run: |
+          # tiles first, tiles.json and .htaccess last: a client never reads a description of tiles that are not there
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:max-retries 5
+            open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"
+            mkdir -p -f \"$SFTP_FOLDER/luftbild\"
+            mirror --reverse --no-perms --parallel=8 --exclude-glob tiles.json --exclude-glob .htaccess out/luftbild \"$SFTP_FOLDER/luftbild\"
+            mirror --reverse --no-perms out/luftbild \"$SFTP_FOLDER/luftbild\"
+          "
+      - name: Check
+        run: |
+          curl -fsS "${TILES_URL}tiles.json" -o live.json && cmp live.json out/luftbild/tiles.json
+          t=$(cd out/luftbild && find . -name '*.jpg' | sed -n '500p' | sed 's|^\./||')
+          curl -fsSI "${TILES_URL}$t" -o h.txt
+          grep -i '^access-control-allow-origin: \*' h.txt
+          grep -i '^content-type: image/jpeg' h.txt
+          echo "Live: ${TILES_URL}tiles.json"

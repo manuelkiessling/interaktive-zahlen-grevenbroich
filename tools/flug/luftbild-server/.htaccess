@@ -1,0 +1,20 @@
+# Luftbild-Kacheln für "Grevenbroich von oben" (aus .github/workflows/luftbild.yml, nicht von Hand ändern).
+# Die Kacheln sind offene Daten (dl-de/zero-2-0) und dürfen von jeder Seite als Bild/WebGL-Textur geladen werden,
+# auch von der Vorschau auf GitHub Pages: dafür CORS und Cross-Origin-Resource-Policy "cross-origin".
+<IfModule mod_headers.c>
+  Header always set Access-Control-Allow-Origin "*"
+  Header always set Cross-Origin-Resource-Policy "cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always unset Set-Cookie
+  <FilesMatch "\.jpg$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType image/jpeg .jpg
+  AddType application/json .json
+</IfModule>
+Options -Indexes
