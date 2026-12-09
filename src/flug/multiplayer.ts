@@ -40,13 +40,20 @@ export const BACKOFF = [1, 2, 4, 8, 15, 30];
 export type MpState = 'off' | 'connecting' | 'on' | 'retry' | 'full';
 /** others: people flying along; bots: round flights of the server (they fly while few people do) */
 export type MpStatus = { state: MpState; name: string | null; others: number; bots: number };
+/** the wing span of the plane (m, plane.ts: 12 m wing, scaled 1.25) and the fewest pixels it may span on screen */
+export const SPAN = 15;
+export const MIN_PX = 16;
+
 /**
- * How much larger another plane is drawn at distance d (m), so that far off it is still a plane and not a dot: life
- * size up to 150 m, then with the square root of the distance, at most 4 times (from 2.4 km). On screen it
- * therefore still grows all the way as it comes closer, only less than in life (growing in step with the distance
- * kept it the same size on screen while everything around grew, and it seemed to shrink as it came closer).
+ * How much larger another plane is drawn at distance d (m): life size, until it would span fewer than MIN_PX
+ * pixels on a screen h pixels high (vertical field of view fov, degrees); from there it keeps that size on screen
+ * and does not shrink to a few pixels. At most 8 times (then far beyond the town).
  */
-export const drawScale = (d: number) => Math.min(4, Math.max(1, Math.sqrt(d / 150)));
+export function drawScale(d: number, h: number, fov: number) {
+  const focal = h / 2 / Math.tan(((fov / 2) * Math.PI) / 180);
+  const lifeSizeUpTo = (SPAN * focal) / MIN_PX;
+  return Math.min(8, Math.max(1, d / lifeSizeUpTo));
+}
 
 export type Sample = { t: number; pose: Pose };
 type Remote = { id: number; name: string; bot: boolean; color: Color; track: Track; tag: HTMLElement; seen: number };
@@ -368,6 +375,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
     latestAt = performance.now();
     const now = latestAt;
     const reduced = opts.reduced?.() ?? false;
+    const fov = (camera as Camera & { fov?: number }).fov ?? 60;
     let i = 0;
     for (const r of remotes.values()) {
       const p = now - r.seen < 3000 ? r.track.at(now) : null;
@@ -378,7 +386,7 @@ export function createMultiplayer(opts: { scene: Scene; layer: HTMLElement; url:
       pos.set(p[0], p[1], p[2]);
       q.setFromEuler(e.set(p[4], -p[3], -p[5], 'YXZ'));
       const d = camera.position.distanceTo(pos);
-      m4.compose(pos, q, size.setScalar(drawScale(d)));
+      m4.compose(pos, q, size.setScalar(drawScale(d, h, fov)));
       base.setMatrixAt(i, m4);
       accent.setMatrixAt(i, m4);
       // the propeller turns like the own one (not with reduced motion), each at its own angle

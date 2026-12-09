@@ -608,16 +608,17 @@ describe('flug: mit anderen fliegen (nur nach Wahl)', async () => {
     return { speeds, speed };
   }
 
-  it('ein anderes Flugzeug wird auf dem Bildschirm immer größer, je näher es kommt', () => {
-    // on screen: drawn size over distance; it must grow at every step closer, from 5 km to 10 m
-    let before = 0;
-    for (let d = 5000; d >= 10; d -= 10) {
-      const onScreen = drawScale(d) / d;
-      expect(onScreen).toBeGreaterThan(before);
-      before = onScreen;
+  it('andere Flugzeuge in echter Größe, nur ganz weit weg nicht kleiner als ein paar Pixel', async () => {
+    const { SPAN, MIN_PX } = await import('../src/flug/multiplayer');
+    for (const h of [640, 800, 1080]) {
+      const focal = h / 2 / Math.tan(Math.PI / 6);
+      const px = (d: number) => (SPAN * drawScale(d, h, 60) * focal) / d;
+      // life size as long as it spans at least MIN_PX (a few hundred metres), never smaller on screen until far beyond the town
+      const lifeSizeUpTo = (SPAN * focal) / MIN_PX;
+      expect(lifeSizeUpTo).toBeGreaterThan(450);
+      for (let d = 10; d < lifeSizeUpTo; d += 10) expect(drawScale(d, h, 60)).toBe(1);
+      for (let d = 10; d <= lifeSizeUpTo * 8; d += 10) expect(px(d)).toBeGreaterThanOrEqual(MIN_PX - 1e-9);
     }
-    expect(drawScale(50)).toBe(1);
-    expect(drawScale(1e5)).toBe(4);
   });
 
   it('die anderen fliegen gleichmäßig, auch bei schwankendem Netz (kein Ruckeln vor und zurück)', () => {
