@@ -15,7 +15,7 @@
  *   {"t":"s","n":3,"p":[[id,t,x,y,z,h,p,b,s],…]}             snapshot, 10 times a second, with the positions
  *                                                              that are new since the last one (t: sender's clock)
  *   {"t":"r","s":0,"a":800,"p":[[id,lat,lon,alt,track,speed,climb,turn,kind,"EWG9AB"],…]}
- *                                                              real air traffic (only with "r":1), every 15 s and
+ *                                                              real air traffic (only with "r":1), once a minute and
  *                                                              at the hello: a = age of the list (ms), s = state
  *                                                              of the source (traffic.ts)
  *   {"t":"full"}                                               no room (then the server closes)
@@ -45,7 +45,7 @@ export const LIMITS = {
  * Where a plane can be: the map of the flight with room to spare (the town reaches about −4 to 8 km east and
  * −6.5 to 7.5 km south of the town hall; the flight turns back 1.5 km beyond). Metres, x east, z south.
  */
-export const AREA = { minX: -12000, maxX: 16000, minZ: -14000, maxZ: 15000, minY: -10, maxY: 3200, maxSpeed: 250, maxAngle: 1.7 };
+export const AREA = { minX: -12000, maxX: 16000, minZ: -14000, maxZ: 15000, minY: -10, maxY: 2500, maxSpeed: 250, maxAngle: 1.7 };
 
 export type Pose = [x: number, y: number, z: number, heading: number, pitch: number, bank: number, speed: number];
 

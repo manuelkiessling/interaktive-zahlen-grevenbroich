@@ -3,7 +3,7 @@
  * positions (the data aircraft broadcast themselves, received by volunteers; database licence ODbL 1.0), for the
  * aircraft within 15 nautical miles of the town hall, and passes them on to those pages that asked for them in
  * their hello. One request serves everybody, and requests are only made while at least one such page is
- * connected: at most one every `interval`, and never more than `budget` in a day (adsb.lol allows 500 a day
+ * connected: at most one every `interval` (a minute), and never more than `budget` in a day (adsb.lol allows 500 a day
  * without a key, counted in a 24-hour window aligned to the Unix epoch). Nothing is stored or logged.
  *
  * What goes out is less than what comes in: no registration, no type, no transponder address (the aircraft get
@@ -15,14 +15,15 @@
 /** settings; key (x-api-key of adsb.lol) raises the daily limit, it comes from the environment */
 export const TRAFFIC = {
   url: 'https://api.adsb.lol/v2/point/51.0892/6.5899/15',
-  interval: 15_000,
+  /** once a minute: precise enough for a picture of the sky, and the daily limit lasts for hours of flying */
+  interval: 60_000,
   budget: 450,
   /** adsb.lol answers in 0.3 to 8 s, now and then more: up to just below the interval */
   timeout: 14_000,
   /** most aircraft passed on (the nearest) */
   max: 60,
-  /** a list older than this is dropped when no new one comes (ms) */
-  stale: 60_000,
+  /** a list older than this is dropped when no new one comes (ms; two missed requests) */
+  stale: 150_000,
   key: '' as string | undefined,
 };
 

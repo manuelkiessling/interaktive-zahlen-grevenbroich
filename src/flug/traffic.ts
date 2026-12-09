@@ -1,8 +1,8 @@
 /**
  * Real air traffic in the sky (prototype): the aircraft around Grevenbroich as the server passes them on from
- * adsb.lol (server/src/traffic.ts), only while flying together. A new list comes about every 15 seconds; in
+ * adsb.lol (server/src/traffic.ts), only while flying together. A new list comes about once a minute; in
  * between every aircraft flies on with its speed, climb and turn rate (on a circle while it turns), and when the
- * next list says something slightly different, the difference fades out over a second or two instead of jumping.
+ * next list says something different, the difference fades out over a few seconds instead of jumping.
  *
  * Three kinds, each one draw call: airliners, small aircraft (the toy plane in grey) and helicopters, life size up
  * close and never smaller than a few pixels far off. Airliners at cruising height are often 10 to 30 km away:
@@ -16,10 +16,10 @@ import { project } from './geo';
 import type { Aircraft, TrafficState } from '../../server/src/traffic.ts';
 
 /** time constant of a correction (ms), and the largest difference that still glides (m; beyond: a jump) */
-export const SETTLE_REAL = 1500;
-const GLIDE_MAX = 3000;
+export const SETTLE_REAL = 3000;
+const GLIDE_MAX = 6000;
 /** how long an aircraft flies on without news, and how long of that on its curve (s) */
-const FLY_ON = 60;
+const FLY_ON = 150;
 const TURN_ON = 30;
 /** the camera reaches 30 km: farther aircraft are drawn this far off, in their direction */
 const NEAR_FAR = 28000;

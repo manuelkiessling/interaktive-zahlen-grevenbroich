@@ -320,7 +320,7 @@ function buildHelp(webgl: boolean) {
     mpText.textContent =
       s.state === 'off'
         ? 'Sie fliegen gerade allein: Niemand sieht Ihr Flugzeug, und die Seite baut keine Verbindung dafür auf.'
-        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Solange weniger als drei Menschen mitfliegen, drehen außerdem fünf Rundflüge der Seite ihre Runden über der Stadt; sie fliegen von selbst und heißen zum Beispiel „Kapellener Rundflug“. Dazu kommt der echte Flugverkehr im Umkreis von etwa 28 km: Linienflüge mit ihrem Rufzeichen, Kleinflugzeuge und Hubschrauber ohne Namen, jeweils mit der Höhe über dem Boden. Die Positionen sind bis zu einigen Sekunden alt; dazwischen rechnet die Seite die Flüge weiter.`;
+        : `Sie fliegen mit anderen, als „${s.name}“. Die anderen Flugzeuge haben eigene Farben und ein Namensschild. Solange weniger als drei Menschen mitfliegen, drehen außerdem fünf Rundflüge der Seite ihre Runden über der Stadt; sie fliegen von selbst und heißen zum Beispiel „Kapellener Rundflug“. Dazu kommt der echte Flugverkehr im Umkreis von etwa 28 km: Linienflüge mit ihrem Rufzeichen, Kleinflugzeuge und Hubschrauber ohne Namen, jeweils mit der Höhe über dem Boden. Neue Positionen kommen etwa einmal pro Minute; dazwischen rechnet die Seite die Flüge weiter, deshalb weichen sie etwas von der Wirklichkeit ab.`;
     mpBtn.textContent = s.state === 'off' ? 'Mit anderen fliegen …' : 'Gemeinsames Fliegen beenden';
   };
   mpListeners.push(mpRefresh);

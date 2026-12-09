@@ -154,7 +154,7 @@ describe('createTraffic', () => {
     const ats: number[] = [];
     const first = Date.now() - 5000;
     let made = first;
-    const t = createTraffic({ settings: { budget: 100 }, fetch: (async () => answer({ now: made, ac: [ac({})] })) as typeof fetch, onList: (_l, at) => ats.push(at) });
+    const t = createTraffic({ settings: { budget: 100, interval: 15_000 }, fetch: (async () => answer({ now: made, ac: [ac({})] })) as typeof fetch, onList: (_l, at) => ats.push(at) });
     t.want(true);
     await vi.advanceTimersByTimeAsync(1);
     expect(ats[0]).toBe(first);

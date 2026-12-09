@@ -708,14 +708,14 @@ describe('echter Flugverkehr (traffic.ts)', async () => {
   const { drawScale } = await import('../src/flug/multiplayer');
   const base = { x: 0, y: 1000, z: 0, track: 0, speed: 100, climb: 5, turn: 0 };
 
-  it('fliegt geradeaus nach Kurs und Tempo weiter, steigt mit der Steigrate, höchstens eine Minute lang', () => {
+  it('fliegt geradeaus nach Kurs und Tempo weiter, steigt mit der Steigrate, höchstens zweieinhalb Minuten lang', () => {
     const [x, y, z] = predict(base, 10);
     expect(x).toBeCloseTo(0, 6);
     expect(z).toBeCloseTo(-1000, 6);
     expect(y).toBeCloseTo(1050, 6);
     expect(predict({ ...base, track: Math.PI / 2 }, 10)[0]).toBeCloseTo(1000, 6);
-    expect(predict(base, 600)[2]).toBeCloseTo(-6000, 6);
-    expect(predict({ ...base, climb: -50 }, 60)[1]).toBe(20);
+    expect(predict(base, 600)[2]).toBeCloseTo(-15000, 6);
+    expect(predict({ ...base, climb: -50 }, 150)[1]).toBe(20);
   });
 
   it('folgt in der Kurve dem Kreis: nach einer halben Runde gegenüber, im Abstand des Durchmessers', () => {
@@ -746,7 +746,7 @@ describe('echter Flugverkehr (traffic.ts)', async () => {
     const now = shownAt(r, 15_000);
     expect(Math.hypot(now[0] - before[0], now[2] - before[2])).toBeLessThan(0.5);
     // nach einigen Sekunden ist es auf der neuen Bahn
-    const later = shownAt(r, 15_000 + 8000);
+    const later = shownAt(r, 15_000 + 20_000);
     expect(later[0]).toBeCloseTo(300, -1);
     // wer nicht mehr in der Liste steht, verschwindet; neue kommen dazu
     const { added, removed } = applyList(known, [[2, lat, lon, 500, 0, 50, 0, 0, 0, '']], 0, 30_000);

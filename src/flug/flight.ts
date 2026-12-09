@@ -7,8 +7,8 @@
 export const SPEEDS = [35, 60, 100, 160]; // m/s
 export const START_ALT = 190;
 export const MIN_AGL = 45; // metres above ground or the highest structure nearby
-/** up to where approaches to Düsseldorf pass by (real air traffic, traffic.ts) */
-export const CEILING = 3000;
+/** high enough to meet approaches to Düsseldorf passing by (real air traffic, traffic.ts) */
+export const CEILING = 2000;
 export const MAX_BANK = 0.75; // rad
 export const MAX_PITCH = 0.38; // rad
 const TURN = 0.6; // rad/s at full bank
