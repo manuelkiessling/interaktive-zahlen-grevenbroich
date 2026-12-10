@@ -241,6 +241,20 @@ button {
   gap: 0.5rem;
   z-index: 20;
 }
+.land {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.land .pill[aria-pressed='true'] {
+  background: #e0644a;
+  color: #fff;
+}
+.land .pill[aria-pressed='true'] kbd {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.5);
+}
 .speed {
   display: flex;
   align-items: center;

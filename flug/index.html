@@ -57,6 +57,11 @@
 
       <div id="stick" class="stick" aria-hidden="true"><div id="knob" class="knob"></div></div>
       <div class="dock">
+        <div class="land" role="group" aria-label="Landen">
+          <button type="button" id="gear" class="pill" aria-pressed="false">Fahrwerk ausfahren <kbd>G</kbd></button>
+          <button type="button" id="get-out" class="pill" hidden>Aussteigen <kbd>F</kbd></button>
+          <button type="button" id="take-off" class="pill" hidden>Starten <kbd>T</kbd></button>
+        </div>
         <div class="speed" role="group" aria-label="Tempo">
           <button type="button" id="slower" aria-label="langsamer">−</button>
           <output id="speed-out" aria-live="off">220 km/h</output>

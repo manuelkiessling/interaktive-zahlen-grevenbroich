@@ -11,6 +11,8 @@ export function makePlane() {
   const glass = new MeshLambertMaterial({ color: '#8fc3de', flatShading: true });
 
   const plane = new Group();
+  /** shown only with the landing gear down */
+  const wheels: Mesh[] = [];
   // fuselage: a lathe along y, turned to lie along z
   const prof = [[0, -4.6], [0.55, -4.4], [0.95, -3.6], [1.05, -1.5], [0.95, 0.5], [0.6, 2.6], [0.28, 4.2], [0, 4.4]].map(([r, y]) => new Vector2(r, y));
   const fus = new Mesh(new LatheGeometry(prof, 10), body);
@@ -29,8 +31,12 @@ export function makePlane() {
     strut.rotation.z = -s * 0.876;
     const wheel = new Mesh(new CylinderGeometry(0.35, 0.35, 0.25, 8), dark);
     wheel.rotation.z = Math.PI / 2;
-    wheel.position.set(s * 0.9, -1.15, -1.6);
-    plane.add(tip, strut, wheel);
+    wheel.position.set(s * 0.9, -1.15, -0.5);
+    const leg = new Mesh(new BoxGeometry(0.1, 0.75, 0.1), dark);
+    leg.position.set(s * 0.8, -0.8, -0.5);
+    leg.rotation.z = s * 0.35;
+    wheels.push(wheel, leg);
+    plane.add(tip, strut, wheel, leg);
   }
   const canopy = new Mesh(new SphereGeometry(0.75, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), glass);
   canopy.scale.set(1, 0.7, 1.6);
@@ -54,5 +60,14 @@ export function makePlane() {
 
   // a bit larger than life, so it reads well against the town from the chase camera
   plane.scale.setScalar(1.25);
-  return { plane, prop };
+  // and the nose wheel (its bottom level with the main wheels: the plane stands straight)
+  const noseWheel = new Mesh(new CylinderGeometry(0.3, 0.3, 0.2, 8), dark);
+  noseWheel.rotation.z = Math.PI / 2;
+  noseWheel.position.set(0, -1.2, -3.3);
+  const noseLeg = new Mesh(new BoxGeometry(0.1, 0.5, 0.1), dark);
+  noseLeg.position.set(0, -0.9, -3.3);
+  wheels.push(noseWheel, noseLeg);
+  plane.add(noseWheel, noseLeg);
+  for (const w of wheels) w.visible = false;
+  return { plane, prop, wheels };
 }

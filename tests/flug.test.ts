@@ -7,7 +7,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { decodeCity, encodeCity, fromBase64, QUANTUM, S } from '../src/flug/city-format';
 import { inRingXZ, project, ringArea, simplify, simplifyRing, unproject, type XZ } from '../src/flug/geo';
 import { LANDMARKS, BIRTHS_RANGE, BIKE_YEARS, eur, EUR_SCALE, STADTTEIL_MARKS, STOLPERSTEINE, NO_PLACE, WARD_CLOSED } from '../src/flug/landmarks';
-import { CEILING, MIN_AGL, SPEEDS, jumpTo, newFlight, setGear, step } from '../src/flug/flight';
+import { CEILING, MIN_AGL, SPEEDS, jumpTo, newFlight, setGear, setWheels, startLanding, startTakeoff, step } from '../src/flug/flight';
+import { APPROACH, ON_GROUND, RUNWAYS, corridorFloor, designator, relative, runwayEnds, zoneAt } from '../src/flug/airfield';
+import { CELL, checkRunway, rasterize } from '../src/flug/airfield-check';
+import { WALK_SPEEDS, buildingTest, newWalker, stepOut, walkStep } from '../src/flug/walk';
 import city64 from '../src/flug/generated/city';
 import stats from '../src/flug/generated/city-stats.json';
 import places from '../src/flug/generated/places.json';
@@ -224,6 +227,125 @@ describe('flight model', () => {
     const ahead = { x: f.x + Math.sin(f.heading) * 750, z: f.z - Math.cos(f.heading) * 750 };
     expect(ahead.x).toBeCloseTo(1000, 6);
     expect(ahead.z).toBeCloseTo(1000, 6);
+  });
+});
+
+describe('landing strip, approach and walking about', () => {
+  const city = decodeCity(fromBase64(city64));
+  const bounds = { cx: 0, cz: 0, radius: 9000 };
+  const rw = RUNWAYS[0];
+  const reach = rw.length / 2 + APPROACH.length + 300;
+  const raster = rasterize(city, { x0: rw.x - reach, z0: rw.z - reach, x1: rw.x + reach, z1: rw.z + reach });
+  /** the highest obstacle in the city model at a point (the raster of airfield-check.ts) */
+  const top = (x: number, z: number) => {
+    const i = Math.floor((x - raster.x0) / CELL);
+    const j = Math.floor((z - raster.z0) / CELL);
+    return i < 0 || j < 0 || i >= raster.nx || j >= raster.nz ? NaN : raster.top[j * raster.nx + i];
+  };
+  /** the soft floor sees the highest structure around a point (like world.heightAt, but from the raster) */
+  const ground = (x: number, z: number) => {
+    let h = 0;
+    for (let dx = -100; dx <= 100; dx += 20) for (let dz = -100; dz <= 100; dz += 20) h = Math.max(h, top(x + dx, z + dz) || 0);
+    return h;
+  };
+
+  it('has a strip on open fields whose approaches at both ends are clear of everything in the city model', () => {
+    expect(RUNWAYS.length).toBeGreaterThan(0);
+    for (const r of RUNWAYS) expect(checkRunway(raster, r)).toEqual([]);
+    // and still clear a little to either side, so a small change of the model does not close it at once
+    for (const dz of [-30, 30]) expect(checkRunway(raster, { ...rw, z: rw.z + dz })).toEqual([]);
+    // the check does find obstacles: the same strip in the town centre is refused
+    expect(checkRunway(rasterize(city, { x0: -2500, z0: -2500, x1: 2500, z1: 2500 }), { ...rw, x: 0, z: 0 }).length).toBeGreaterThan(0);
+  });
+
+  it('lowers the floor only with the gear down and only inside the corridor', () => {
+    const [a] = runwayEnds(rw);
+    const at = (d: number, s = 0) => [a.x - a.dx * d - a.dz * -s, a.z - a.dz * d + a.dx * -s] as const;
+    expect(corridorFloor(RUNWAYS, rw.x, rw.z)).toBe(ON_GROUND);
+    expect(corridorFloor(RUNWAYS, ...at(1000))).toBeCloseTo(APPROACH.glide(1000) - APPROACH.below, 6);
+    expect(corridorFloor(RUNWAYS, ...at(1000, APPROACH.halfWidth(1000) + 5))).toBeNull();
+    expect(corridorFloor(RUNWAYS, ...at(APPROACH.length + 50))).toBeNull();
+    expect(zoneAt(RUNWAYS, rw.x, rw.z)?.kind).toBe('strip');
+    expect(designator(Math.PI / 2)).toBe('09');
+    expect(designator((3 * Math.PI) / 2)).toBe('27');
+
+    // gear up: pushing down over the strip keeps the plane at the usual height
+    const f = newFlight(...at(1200), a.heading);
+    f.y = 120;
+    for (let t = 0; t < 40 * 30; t++) step(f, { x: 0, y: -1 }, 1 / 30, ground, bounds);
+    expect(f.mode).toBe('air');
+    expect(f.y).toBeGreaterThan(MIN_AGL * 0.8);
+  });
+
+  it('flies the guided approach from all sides, touches down on the strip, stays clear of everything on the way, and stops', () => {
+    for (const [x, z, h] of [[-3000, 800, 0], [7000, -3500, 3], [2600, 3500, 0], [0, -6000, 1.5], [rw.x, rw.z, 1]] as const) {
+      const f = newFlight(x, z, h);
+      startLanding(f);
+      let t = 0;
+      for (; f.mode === 'air' && t < 300 * 30; t++) {
+        step(f, { x: 0, y: 0 }, 1 / 30, ground, bounds);
+        const below = top(f.x, f.z);
+        // never closer than 4 m to anything standing below (where the raster reaches)
+        if (!Number.isNaN(below) && below > 0) expect(f.y - below, `over an obstacle at ${f.x.toFixed(0)},${f.z.toFixed(0)}`).toBeGreaterThan(4);
+      }
+      expect(f.mode, `from ${x},${z}: ${f.x.toFixed(0)},${f.y.toFixed(0)},${f.z.toFixed(0)} ${f.assist} ${JSON.stringify(f.land?.joined)}`).toBe('ground');
+      expect(zoneAt(RUNWAYS, f.x, f.z)?.kind).toBe('strip');
+      for (let i = 0; i < 30 * 30; i++) step(f, { x: 0, y: 0 }, 1 / 30, ground, bounds);
+      expect(f.speed).toBe(0);
+      expect(f.y).toBe(ON_GROUND);
+      const zn = zoneAt(RUNWAYS, f.x, f.z)!;
+      expect(zn.kind).toBe('strip');
+      expect(Math.abs(zn.s)).toBeLessThan(rw.width / 2);
+    }
+  });
+
+  it('lands by hand through the corridor, and takes off again with the gear coming up', () => {
+    const [a] = runwayEnds(rw);
+    const f = newFlight(a.x - a.dx * 1500, a.z - a.dz * 1500, a.heading);
+    f.y = APPROACH.glide(1500);
+    setWheels(f, true);
+    expect(f.gear).toBe(0);
+    // the stick held a little forward: down the glide path
+    for (let t = 0; t < 120 * 30 && f.mode === 'air'; t++) {
+      const { d } = relative(a, f.x, f.z);
+      step(f, { x: 0, y: f.y > (d > 0 ? APPROACH.glide(d) : 0) ? -0.5 : 0 }, 1 / 30, ground, bounds);
+    }
+    expect(f.mode).toBe('ground');
+    for (let i = 0; i < 30 * 30; i++) step(f, { x: 0, y: 0 }, 1 / 30, ground, bounds);
+    startTakeoff(f);
+    expect(f.mode).toBe('takeoff');
+    for (let i = 0; i < 70 * 30; i++) {
+      step(f, { x: 0, y: 0 }, 1 / 30, ground, bounds);
+      const below = top(f.x, f.z);
+      if (f.mode === 'air' && !Number.isNaN(below) && below > 0) expect(f.y - below).toBeGreaterThan(4);
+    }
+    expect(f.mode).toBe('air');
+    expect(f.wheels).toBe(false);
+    expect(f.y).toBeGreaterThan(150);
+    // a jump to a place ends a landing
+    startLanding(f);
+    jumpTo(f, 0, 0);
+    expect([f.mode, f.wheels, f.assist, f.land]).toEqual(['air', false, null, null]);
+  });
+
+  it('walks about without walking through buildings, and steps out next to the plane', () => {
+    const blocked = buildingTest(city.buildings);
+    const b = city.buildings.find((x) => x.pts.length === 4 && x.height > 6)!;
+    const cx = b.pts.reduce((s, p) => s + p[0], 0) / 4;
+    const cz = b.pts.reduce((s, p) => s + p[1], 0) / 4;
+    expect(blocked(cx, cz)).toBe(true);
+    expect(blocked(rw.x, rw.z)).toBe(false);
+    // straight at the building from 40 m away: it stops at the wall
+    const w = newWalker(cx - 40, cz, Math.PI / 2);
+    w.pace = WALK_SPEEDS.length - 1;
+    for (let t = 0; t < 30 * 30; t++) walkStep(w, { x: 0, y: 1 }, 1 / 30, blocked, bounds);
+    expect(blocked(w.x, w.z)).toBe(false);
+    expect(w.x).toBeLessThan(cx);
+    const p = newFlight(rw.x, rw.z, Math.PI / 2);
+    const out = stepOut(p);
+    // heading east, the left side is north (−z)
+    expect(out.z).toBeLessThan(rw.z - 3);
+    expect(out.heading).toBe(p.heading);
   });
 });
 

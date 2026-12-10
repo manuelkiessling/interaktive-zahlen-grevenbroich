@@ -14,7 +14,10 @@ import { ALONE_ART, TOGETHER_ART } from './start-art';
 import { createTrafficView, type TrafficView } from './traffic';
 import { ADJECTIVES, NOUNS, PLACES, composeName, inflect, randomChoice, type NameChoice } from '../../server/src/names.ts';
 import { SERVER_URL } from '../../server/src/protocol.ts';
-import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, step, forward } from './flight';
+import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, setWheels, startLanding, startTakeoff, step, forward } from './flight';
+import { RUNWAYS, chooseEnd, zoneAt } from './airfield';
+import { createAirfields, makeFigure } from './airfield-view';
+import { WALK_SPEEDS, buildingTest, stepOut, walkStep, type Walker } from './walk';
 import { blockDoubleTapZoom, createControls } from './controls';
 import { makePlane } from './plane';
 import { createMarks, ICON } from './marks';
@@ -416,6 +419,12 @@ function buildHelp(webgl: boolean) {
       null,
       h('h2', { id: 'help-title', tabindex: '-1' }, 'So fliegen Sie'),
       h('p', null, 'Das Flugzeug fliegt von selbst geradeaus und kann nicht abstürzen. Über dem Boden und an hohen Gebäuden zieht es sanft hoch, am Kartenrand dreht es um.'),
+      h('h3', null, 'Landen und zu Fuß gehen'),
+      h(
+        'p',
+        null,
+        `Mit ausgefahrenem Fahrwerk zeigt der Kompass zur ${RUNWAYS[0]?.name ?? 'Landebahn'} auf den Feldern östlich der Innenstadt, und orangefarbene Rahmen markieren den Anflug. Nur durch diese Rahmen darf das Flugzeug tiefer als sonst, bis hinunter auf die Bahn; daneben zieht es wie gewohnt hoch. Ein Tipp auf den Kompass fliegt den Anflug von selbst. Nach der Landung können Sie aussteigen und herumlaufen, ein Knopf bringt Sie von überall zurück ins Flugzeug. Die Landebahn gibt es nur in diesem Modell.`,
+      ),
       ctl,
       h('h3', null, 'Am Handy'),
       h('p', null, 'Steuerknüppel unten links, wie im Flugzeug: zur Seite für Kurven, nach oben schieben senkt die Nase (das Flugzeug sinkt), nach unten ziehen hebt sie (es steigt). Unten rechts ändern Sie das Tempo.'),
@@ -428,7 +437,8 @@ function buildHelp(webgl: boolean) {
         h('li', null, 'Pfeil links und rechts oder A und D: Kurven'),
         h('li', null, 'Pfeil hoch oder W: Nase runter, das Flugzeug sinkt; Pfeil runter oder S: Nase hoch, es steigt (wie beim Steuerknüppel im Flugzeug)'),
         h('li', null, 'Plus und Minus (oder E und Q): schneller, langsamer'),
-        h('li', null, 'N: Kurs auf den nächsten Lichtstrahl (Steuern beendet den Kurs)'),
+        h('li', null, 'N: Kurs auf den nächsten Lichtstrahl (Steuern beendet den Kurs); mit ausgefahrenem Fahrwerk: Anflug auf die Landebahn'),
+        h('li', null, 'G: Fahrwerk aus- und einfahren; nach der Landung F: aussteigen und wieder einsteigen, T: starten'),
         h('li', null, 'I: Zahlen und Quellen zum Ort in der Karte unten links, L: Liste aller Orte, Esc: schließen'),
         h('li', null, 'Maus: mit gedrückter Taste auf der Karte ziehen, genauso belegt wie der Steuerknüppel (nach oben: Nase runter)'),
       ),
@@ -551,8 +561,14 @@ async function start() {
   const b = world.bounds;
   const bounds = { cx: (b.minX + b.maxX) / 2, cz: (b.minZ + b.maxZ) / 2, radius: Math.max(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + 1500 };
 
-  const { plane, prop } = makePlane();
+  const { plane, prop, wheels } = makePlane();
   scene.add(plane);
+  // the landing strip, the frames of its approach, and the figure for walking about after a landing
+  const airfields = createAirfields(scene, RUNWAYS);
+  const figure = makeFigure();
+  scene.add(figure);
+  const blocked = buildingTest(city.buildings);
+  let walker: Walker | null = null;
 
   const layer = $('signs');
   const marks = createMarks(LANDMARKS, scene, layer, (l) => selectPlace(l), reduced);
@@ -579,6 +595,7 @@ async function start() {
   controls = createControls($('stick'), $('knob'), canvas);
 
   flyTo = (l: Landmark) => {
+    leaveWalk();
     const f = l.focus;
     // in front of the middle, far enough off to have the whole width in view
     if (f) jumpTo(flight, f.x, f.z, viewDistance(f, 800, 1250), f.heading);
@@ -591,10 +608,73 @@ async function start() {
 
   // ---- HUD
   const speedOut = $('speed-out');
-  const showSpeed = () => (speedOut.textContent = `${int(Math.round((SPEEDS[flight.gear] * 3.6) / 10) * 10)} km/h`);
+  const kmh = (v: number) => `${int(Math.round((v * 3.6) / (v < 3 ? 1 : 10)) * (v < 3 ? 1 : 10))} km/h`;
+  // the chosen speed in the air, the real one on the ground, the pace on foot
+  const showSpeed = () => {
+    const t = walker ? `${['Gehen', 'Laufen', 'Rennen'][walker.pace]} · ${kmh(WALK_SPEEDS[walker.pace])}` : flight.mode === 'air' ? kmh(SPEEDS[flight.gear]) : flight.speed < 0.5 ? 'steht' : kmh(flight.speed);
+    if (speedOut.textContent !== t) speedOut.textContent = t;
+  };
   showSpeed();
-  $('slower').addEventListener('click', () => (setGear(flight, flight.gear - 1), showSpeed()));
-  $('faster').addEventListener('click', () => (setGear(flight, flight.gear + 1), showSpeed()));
+  const changeSpeed = (by: number) => {
+    if (walker) walker.pace = Math.max(0, Math.min(WALK_SPEEDS.length - 1, walker.pace + by));
+    else if (flight.mode === 'air') setGear(flight, flight.gear + by);
+    showSpeed();
+  };
+  $('slower').addEventListener('click', () => changeSpeed(-1));
+  $('faster').addEventListener('click', () => changeSpeed(1));
+
+  // ---- landing gear, getting out and back in, taking off
+  const gearBtn = $<HTMLButtonElement>('gear');
+  const outBtn = $<HTMLButtonElement>('get-out');
+  const offBtn = $<HTMLButtonElement>('take-off');
+  const toggleWheels = () => {
+    if (walker || flight.mode !== 'air') return;
+    setWheels(flight, !flight.wheels);
+    showSpeed();
+  };
+  const leaveWalk = () => {
+    if (!walker) return;
+    walker = null;
+    figure.visible = false;
+    camera.near = 2;
+    camera.updateProjectionMatrix();
+    snapCamera = true;
+    showSpeed();
+  };
+  const getOut = () => {
+    if (walker) return leaveWalk();
+    if (flight.mode !== 'ground' || flight.speed > 0.5) return;
+    walker = stepOut(flight);
+    figure.visible = true;
+    camera.near = 0.3;
+    camera.updateProjectionMatrix();
+    snapCamera = true;
+    if (cardOpen) setCardOpen(false);
+    showSpeed();
+  };
+  const takeOff = () => {
+    if (walker || flight.mode !== 'ground' || flight.speed > 0.5) return;
+    startTakeoff(flight);
+    showSpeed();
+  };
+  gearBtn.addEventListener('click', toggleWheels);
+  outBtn.addEventListener('click', getOut);
+  offBtn.addEventListener('click', takeOff);
+  let uiState = '';
+  /** which of the three buttons show, and what they say */
+  const landUi = () => {
+    const parked = flight.mode === 'ground' && flight.speed <= 0.5;
+    const st = walker ? 'walk' : parked ? 'parked' : flight.mode !== 'air' ? 'busy' : flight.wheels ? 'down' : 'up';
+    if (st === uiState) return;
+    uiState = st;
+    gearBtn.hidden = st !== 'up' && st !== 'down';
+    gearBtn.setAttribute('aria-pressed', String(st === 'down'));
+    gearBtn.firstChild!.textContent = st === 'down' ? 'Fahrwerk einfahren ' : 'Fahrwerk ausfahren ';
+    outBtn.hidden = st !== 'walk' && st !== 'parked';
+    outBtn.firstChild!.textContent = st === 'walk' ? 'Zurück ins Flugzeug ' : 'Aussteigen ';
+    offBtn.hidden = st !== 'parked';
+    document.body.classList.toggle('on-foot', st === 'walk');
+  };
 
   const compass = $('compass');
   const ctext = compass.querySelector('.ctext')!;
@@ -602,6 +682,11 @@ async function start() {
   let next: Landmark | null = null;
   let course: Landmark | null = null;
   const setCourse = () => {
+    if (walker) return;
+    if (flight.wheels && flight.mode === 'air') {
+      startLanding(flight);
+      return;
+    }
     if (!next) return;
     course = next;
     flight.target = { x: next.x, z: next.z };
@@ -632,8 +717,11 @@ async function start() {
     else if (k === 'h' || k === '?') openPanel(panels.help);
     else if (k === 'n') setCourse();
     else if (k === 'i' && (cardPlace ?? nearestAny)) showDetail((cardPlace ?? nearestAny)!);
-    else if (k === '+' || k === 'e' || k === '=') (setGear(flight, flight.gear + 1), showSpeed());
-    else if (k === '-' || k === 'q') (setGear(flight, flight.gear - 1), showSpeed());
+    else if (k === '+' || k === 'e' || k === '=') changeSpeed(1);
+    else if (k === '-' || k === 'q') changeSpeed(-1);
+    else if (k === 'g') toggleWheels();
+    else if (k === 'f') getOut();
+    else if (k === 't') takeOff();
   });
 
   // ---- loop
@@ -747,41 +835,71 @@ async function start() {
   function frame(now: number) {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (!paused()) step(flight, controls!.input(), dt, heightAt, bounds);
+    if (!paused()) {
+      if (walker) walkStep(walker, controls!.input(), dt, blocked, bounds);
+      else step(flight, controls!.input(), dt, heightAt, bounds);
+    }
+    if (flight.mode !== 'air') showSpeed();
+    landUi();
 
     plane.position.set(flight.x, flight.y, flight.z);
     plane.rotation.set(flight.pitch, -flight.heading, -flight.bank, 'YXZ');
-    if (!reduced() && !paused()) prop.rotation.z += dt * 40;
+    const gearOut = flight.wheels || flight.mode !== 'air';
+    if (wheels[0].visible !== gearOut) for (const m of wheels) m.visible = gearOut;
+    // the engine is off while the plane stands (and while its pilot walks about)
+    const engine = flight.mode !== 'ground' || flight.speed > 0.5;
+    if (!reduced() && !paused() && engine) prop.rotation.z += dt * 40;
     if (!reduced()) for (const r of world.rotors) r.rotation.z += dt * 0.9;
+    // the frames of the approach and the beam over the strip, while the gear is down in the air
+    if (flight.wheels && flight.mode === 'air') {
+      const zn = zoneAt(RUNWAYS, flight.x, flight.z);
+      airfields.show(flight.land?.end ?? (zn?.kind === 'approach' ? zn.end : chooseEnd(RUNWAYS, flight.x, flight.z, flight.heading)?.end ?? null), true);
+    } else airfields.show(null, false);
 
-    // chase camera, behind and a little above
-    const back = { x: -Math.sin(flight.heading), z: Math.cos(flight.heading) };
-    const dist = 38 * Math.min(1, 1.7 / camera.aspect);
-    const up = 11;
-    camPos.set(flight.x + back.x * dist, flight.y + up - flight.pitch * dist * 0.5, flight.z + back.z * dist);
+    /** who looks: the plane, or the figure on foot */
+    const me = walker ? { x: walker.x, y: 1.7, z: walker.z, heading: walker.heading } : flight;
     const k = snapCamera ? 1 : 1 - Math.exp(-dt * 4);
     snapCamera = false;
-    camera.position.lerp(camPos, k);
-    const fw = forward(flight);
-    // higher up the view tilts down and the haze recedes, so the town stays in sight
-    const above = Math.max(0, flight.y - START_ALT);
-    // (up to 600 m above the signs: higher up the view keeps that angle, so the own plane stays in the picture, and
-    // the haze stops receding, so it still hides the edge of the model)
-    look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + 2 - Math.min(above, 600) * 0.08, flight.z + fw.z * 60);
-    fog.far = Math.min(15000, 8500 + above * 8);
-    fog.near = Math.min(4500, 1600 + above * 2.5);
-    camera.lookAt(look);
-    if (!reduced()) camera.rotateZ(-flight.bank * 0.35);
+    if (walker) {
+      // on foot: behind the figure at head height, looking ahead
+      figure.position.set(walker.x, 0, walker.z);
+      figure.rotation.y = -walker.heading;
+      const bx = -Math.sin(walker.heading);
+      const bz = Math.cos(walker.heading);
+      camPos.set(walker.x + bx * 6, 2.7, walker.z + bz * 6);
+      camera.position.lerp(camPos, k);
+      look.set(walker.x - bx * 12, 1.6, walker.z - bz * 12);
+      fog.far = 8500;
+      fog.near = 1600;
+      camera.lookAt(look);
+    } else {
+      // chase camera, behind and a little above
+      const back = { x: -Math.sin(flight.heading), z: Math.cos(flight.heading) };
+      const dist = 38 * Math.min(1, 1.7 / camera.aspect);
+      const up = 11;
+      camPos.set(flight.x + back.x * dist, flight.y + up - flight.pitch * dist * 0.5, flight.z + back.z * dist);
+      camera.position.lerp(camPos, k);
+      const fw = forward(flight);
+      // higher up the view tilts down and the haze recedes, so the town stays in sight
+      const above = Math.max(0, flight.y - START_ALT);
+      // (up to 600 m above the signs: higher up the view keeps that angle, so the own plane stays in the picture, and
+      // the haze stops receding, so it still hides the edge of the model)
+      look.set(flight.x + fw.x * 60, flight.y + fw.y * 60 + 2 - Math.min(above, 600) * 0.08, flight.z + fw.z * 60);
+      fog.far = Math.min(15000, 8500 + above * 8);
+      fog.near = Math.min(4500, 1600 + above * 2.5);
+      camera.lookAt(look);
+      if (!reduced()) camera.rotateZ(-flight.bank * 0.35);
+    }
     sky.position.set(camera.position.x, 0, camera.position.z);
 
     // the docked card: the place of the course, else the nearest one ahead
     if (!cardOpen) {
-      const want = pickFocus(LANDMARKS, flight, cardPlace, flight.assist === 'course' ? course : null);
+      const want = pickFocus(LANDMARKS, me, cardPlace, !walker && flight.assist === 'course' ? course : null);
       if (want !== cardPlace) showCard(want);
     }
     inst.update(camera, w, hgt);
     others.update(camera, flight, w, hgt);
-    marks.update(camera, flight, cardPlace, dt, w, hgt, reserveTop, inst.covers);
+    marks.update(camera, me, cardPlace, dt, w, hgt, reserveTop, inst.covers);
 
     // compass: the nearest beam not right below
     let best: Landmark | null = null;
@@ -789,24 +907,47 @@ async function start() {
     nearestAny = null;
     let nd = Infinity;
     for (const l of LANDMARKS) {
-      const d = Math.hypot(l.x - flight.x, l.z - flight.z);
+      const d = Math.hypot(l.x - me.x, l.z - me.z);
       if (d < nd && (!l.quiet || d < 900)) (nd = d), (nearestAny = l);
       if (l.quiet) continue;
-      if (d > 500 && d < bd) (bd = d), (best = l);
+      if (d > (walker ? 30 : 500) && d < bd) (bd = d), (best = l);
     }
-    next = course && flight.assist === 'course' ? course : best;
-    if (next) {
-      const dn = Math.hypot(next.x - flight.x, next.z - flight.z);
-      const rel = angleDiff(flight.heading, headingTo(flight.x, flight.z, next.x, next.z));
+    next = !walker && course && flight.assist === 'course' ? course : best;
+    const rw = RUNWAYS[0];
+    const toStrip = !walker && flight.wheels && flight.mode === 'air' && rw;
+    let ct = '';
+    let label = '';
+    if (toStrip) {
+      // with the gear down: towards the strip (where the guided approach joins it, once it is under way)
+      const end = flight.land?.end;
+      const tx = end && !flight.land!.joined ? end.x - end.dx * 1700 : rw.x;
+      const tz = end && !flight.land!.joined ? end.z - end.dz * 1700 : rw.z;
+      const rel = angleDiff(flight.heading, headingTo(flight.x, flight.z, tx, tz));
+      arrow.style.transform = `rotate(${rel.toFixed(3)}rad)`;
+      arrow.style.color = '#e0644a';
+      const dn = km(Math.hypot(rw.x - flight.x, rw.z - flight.z));
+      ct = `${flight.assist === 'landing' ? 'Anflug auf ' : ''}${rw.name} · ${dn}`;
+      label = flight.assist === 'landing' ? `Anflug auf die ${rw.name}, ${dn}` : `Anflug auf die ${rw.name} starten, ${dn}`;
+    } else if (next) {
+      const dn = Math.hypot(next.x - me.x, next.z - me.z);
+      const rel = angleDiff(me.heading, headingTo(me.x, me.z, next.x, next.z));
       arrow.style.transform = `rotate(${rel.toFixed(3)}rad)`;
       arrow.style.color = CATEGORIES[next.category].color;
-      const t = `${flight.assist === 'course' ? 'Kurs auf ' : ''}${next.title} · ${km(dn)}`;
-      if (ctext.textContent !== t) ctext.textContent = t;
-      compass.setAttribute('aria-label', flight.assist === 'course' ? `Kurs gesetzt: ${next.title}, ${km(dn)}` : `Kurs setzen auf den nächsten Lichtstrahl: ${next.title}, ${km(dn)}`);
+      const set = !walker && flight.assist === 'course';
+      ct = `${set ? 'Kurs auf ' : ''}${next.title} · ${km(dn)}`;
+      label = walker ? `Nächster Lichtstrahl: ${next.title}, ${km(dn)}` : set ? `Kurs gesetzt: ${next.title}, ${km(dn)}` : `Kurs setzen auf den nächsten Lichtstrahl: ${next.title}, ${km(dn)}`;
     }
-    if (flight.assist === 'edge') say('Kartenrand: Das Flugzeug dreht um.');
+    if (ct && ctext.textContent !== ct) ctext.textContent = ct;
+    if (label && compass.getAttribute('aria-label') !== label) compass.setAttribute('aria-label', label);
+    const zn = flight.wheels && flight.mode === 'air' ? zoneAt(RUNWAYS, flight.x, flight.z) : null;
+    if (paused()) say('Pause');
+    else if (walker) say('Zu Fuß unterwegs. „Zurück ins Flugzeug“ bringt Sie von überall zur Landebahn.');
+    else if (flight.mode === 'takeoff') say('Start …');
+    else if (flight.mode === 'ground') say(flight.speed > 0.5 ? 'Gelandet. Das Flugzeug rollt aus.' : 'Gelandet. Sie können aussteigen oder wieder starten.');
+    else if (flight.assist === 'edge') say('Kartenrand: Das Flugzeug dreht um.');
+    else if (flight.assist === 'landing') say('Anflug: Das Flugzeug fliegt durch die Rahmen zur Bahn. Steuern übernimmt.');
+    else if (flight.wheels) say(zn ? 'Im Anflug: durch die Rahmen hinunter bis auf die Bahn.' : 'Fahrwerk draußen. Tiefer geht es nur durch die Rahmen vor der Landebahn; Tipp auf den Kompass fliegt hin.');
     else if (flight.assist === 'course') say('Kurs gesetzt. Steuern beendet ihn.');
-    else if (paused()) say('Pause');
     else say('');
 
     photo.update(camera, hgt, dt, reduced());
@@ -832,7 +973,7 @@ async function start() {
   }
   requestAnimationFrame(frame);
   // for the screenshot script and debugging
-  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats, traffic: traffic.where, trafficView: traffic };
+  (window as unknown as { __flug: unknown }).__flug = { flight, world: world.counts, plane, camera, flyTo: (id: string) => flyTo(LANDMARKS.find((l) => l.id === id)!), photo: photo.stats, traffic: traffic.where, trafficView: traffic, walker: () => walker, getOut, takeOff, toggleWheels, land: () => startLanding(flight) };
 }
 
 start();
