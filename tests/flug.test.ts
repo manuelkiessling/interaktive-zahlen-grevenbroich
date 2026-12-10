@@ -10,7 +10,7 @@ import { LANDMARKS, BIRTHS_RANGE, BIKE_YEARS, eur, EUR_SCALE, STADTTEIL_MARKS, S
 import { CEILING, MIN_AGL, SPEEDS, jumpTo, newFlight, setGear, setWheels, startLanding, startTakeoff, step } from '../src/flug/flight';
 import { APPROACH, ON_GROUND, RUNWAYS, corridorFloor, designator, relative, runwayEnds, zoneAt } from '../src/flug/airfield';
 import { CELL, checkRunway, rasterize } from '../src/flug/airfield-check';
-import { WALK_SPEEDS, buildingTest, newWalker, stepOut, walkStep } from '../src/flug/walk';
+import { WALK_SPEEDS, buildingTest, jumpTo as jumpWalker, newWalker, stepOut, walkStep } from '../src/flug/walk';
 import city64 from '../src/flug/generated/city';
 import stats from '../src/flug/generated/city-stats.json';
 import places from '../src/flug/generated/places.json';
@@ -338,9 +338,17 @@ describe('landing strip, approach and walking about', () => {
     // straight at the building from 40 m away: it stops at the wall
     const w = newWalker(cx - 40, cz, Math.PI / 2);
     w.pace = WALK_SPEEDS.length - 1;
-    for (let t = 0; t < 30 * 30; t++) walkStep(w, { x: 0, y: 1 }, 1 / 30, blocked, bounds);
+    // stick pushed up: forward
+    for (let t = 0; t < 30 * 30; t++) walkStep(w, { x: 0, y: -1 }, 1 / 30, blocked, bounds);
     expect(blocked(w.x, w.z)).toBe(false);
     expect(w.x).toBeLessThan(cx);
+    expect(w.x).toBeGreaterThan(cx - 40);
+    // a jump into the building lands next to it, facing the way
+    const j = newWalker(cx - 200, cz, 0);
+    expect(jumpWalker(j, cx, cz, blocked)).toBe(true);
+    expect(blocked(j.x, j.z)).toBe(false);
+    expect(Math.hypot(j.x - cx, j.z - cz)).toBeLessThan(62);
+    expect(j.heading).toBeGreaterThan(0.5);
     const p = newFlight(rw.x, rw.z, Math.PI / 2);
     const out = stepOut(p);
     // heading east, the left side is north (−z)

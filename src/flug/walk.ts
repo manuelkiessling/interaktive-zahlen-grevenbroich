@@ -1,6 +1,7 @@
 /**
  * On foot after a landing: the stick (or the arrow keys) turns the figure and moves it forward or back, at a walk, a
- * run or a sprint. It does not walk through buildings: it slides along their walls. Pure logic, no three.js.
+ * run or a sprint; pushed up (arrow up) is forward. It does not walk through buildings: it slides along their walls.
+ * For longer ways it jumps to a spot on the ground (jumpTo). Pure logic, no three.js.
  */
 import type { XZ } from './geo';
 import type { Input } from './flight';
@@ -15,16 +16,17 @@ export type Walker = { x: number; z: number; heading: number; pace: number };
 
 export const newWalker = (x: number, z: number, heading: number): Walker => ({ x, z, heading, pace: 0 });
 
-/** next to the plane, on the left by the door, looking the way the plane looks */
+/** on the left of the plane, clear of the wing tip (so the camera behind the figure is not in the wing), looking
+ *  the way the plane looks */
 export function stepOut(plane: { x: number; z: number; heading: number }): Walker {
-  return newWalker(plane.x - Math.cos(plane.heading) * 4.5, plane.z - Math.sin(plane.heading) * 4.5, plane.heading);
+  return newWalker(plane.x - Math.cos(plane.heading) * 10, plane.z - Math.sin(plane.heading) * 10, plane.heading);
 }
 
 export function walkStep(w: Walker, input: Input, dt: number, blocked: (x: number, z: number) => boolean, bounds: { cx: number; cz: number; radius: number }) {
   dt = Math.min(dt, 0.1);
   w.heading = (w.heading + input.x * TURN * dt + Math.PI * 2) % (Math.PI * 2);
-  // backwards at half the pace
-  const v = (input.y < 0 ? input.y * 0.5 : input.y) * WALK_SPEEDS[w.pace];
+  // the stick pushed up (input.y < 0, nose down in the air) walks forward; backwards at half the pace
+  const v = (input.y < 0 ? -input.y : -input.y * 0.5) * WALK_SPEEDS[w.pace];
   const dx = Math.sin(w.heading) * v * dt;
   const dz = -Math.cos(w.heading) * v * dt;
   const free = (x: number, z: number) => !blocked(x, z) && Math.hypot(x - bounds.cx, z - bounds.cz) <= bounds.radius;
@@ -32,6 +34,21 @@ export function walkStep(w: Walker, input: Input, dt: number, blocked: (x: numbe
   if (free(w.x + dx, w.z + dz)) (w.x += dx), (w.z += dz);
   else if (free(w.x + dx, w.z)) w.x += dx;
   else if (free(w.x, w.z + dz)) w.z += dz;
+}
+
+/** to a spot on the ground, facing the way from where the figure was; next to a building when the spot is inside one */
+export function jumpTo(w: Walker, x: number, z: number, blocked: (x: number, z: number) => boolean) {
+  let spot: [number, number] | null = blocked(x, z) ? null : [x, z];
+  for (let r = 2; !spot && r <= 60; r += 2)
+    for (let a = 0; a < 16 && !spot; a++) {
+      const px = x + Math.cos((a / 16) * Math.PI * 2) * r;
+      const pz = z + Math.sin((a / 16) * Math.PI * 2) * r;
+      if (!blocked(px, pz)) spot = [px, pz];
+    }
+  if (!spot) return false;
+  if (Math.hypot(spot[0] - w.x, spot[1] - w.z) > 1) w.heading = (Math.atan2(spot[0] - w.x, -(spot[1] - w.z)) + Math.PI * 2) % (Math.PI * 2);
+  [w.x, w.z] = spot;
+  return true;
 }
 
 /** a quick test whether a point is inside (or within PAD of) a building: the buildings sorted into 50 m cells */

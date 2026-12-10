@@ -162,13 +162,19 @@ button {
   top: calc(env(safe-area-inset-top) + 3.7rem);
   left: 50%;
   transform: translateX(-50%);
+  /* as wide as the text, up to nearly the whole screen; longer texts wrap in a rounded box */
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 2rem));
+  box-sizing: border-box;
   margin: 0;
   z-index: 20;
   font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: center;
   color: var(--ink);
   background: var(--glass);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
+  border-radius: 0.9rem;
+  padding: 0.25rem 0.75rem;
   pointer-events: none;
 }
 .hint:empty {

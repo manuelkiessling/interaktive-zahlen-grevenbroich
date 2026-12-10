@@ -6,7 +6,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './flug.css';
-import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { Color, DirectionalLight, Fog, HemisphereLight, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer } from 'three';
 import { CATEGORIES, LANDMARKS, DRAFT_NOTE, OSM_SRC, INSTALLATION, OVERVIEW_AT, START, type Category, type Landmark } from './landmarks';
 import { createInstallation } from './installation';
 import { createMultiplayer, type MpStatus, type Multiplayer } from './multiplayer';
@@ -17,7 +17,7 @@ import { SERVER_URL } from '../../server/src/protocol.ts';
 import { SPEEDS, START_ALT, angleDiff, headingTo, jumpTo, newFlight, setGear, setWheels, startLanding, startTakeoff, step, forward } from './flight';
 import { RUNWAYS, chooseEnd, zoneAt } from './airfield';
 import { createAirfields, makeFigure } from './airfield-view';
-import { WALK_SPEEDS, buildingTest, stepOut, walkStep, type Walker } from './walk';
+import { WALK_SPEEDS, buildingTest, jumpTo as jumpWalker, stepOut, walkStep, type Walker } from './walk';
 import { blockDoubleTapZoom, createControls } from './controls';
 import { makePlane } from './plane';
 import { createMarks, ICON } from './marks';
@@ -627,9 +627,12 @@ async function start() {
   const gearBtn = $<HTMLButtonElement>('gear');
   const outBtn = $<HTMLButtonElement>('get-out');
   const offBtn = $<HTMLButtonElement>('take-off');
+  // gear down starts the guided approach at once: the plane turns towards the strip, so it is clear what comes next
+  // (steering takes over, the gear stays down)
   const toggleWheels = () => {
     if (walker || flight.mode !== 'air') return;
-    setWheels(flight, !flight.wheels);
+    if (flight.wheels) setWheels(flight, false);
+    else startLanding(flight);
     showSpeed();
   };
   const leaveWalk = () => {
@@ -658,6 +661,28 @@ async function start() {
     showSpeed();
   };
   gearBtn.addEventListener('click', toggleWheels);
+  // on foot: a tap (or click) on the ground jumps there
+  const ray = new Raycaster();
+  const ndc = new Vector2();
+  let down: { x: number; y: number; t: number } | null = null;
+  canvas.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY, t: performance.now() }));
+  canvas.addEventListener('pointerup', (e) => {
+    const d = down;
+    down = null;
+    if (!walker || !d || paused() || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.t > 600) return;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const { origin, direction } = ray.ray;
+    if (direction.y > -0.002) return;
+    const t = -origin.y / direction.y;
+    let x = origin.x + direction.x * t;
+    let z = origin.z + direction.z * t;
+    // far off near the horizon: at most 3 km at once
+    const far = Math.hypot(x - walker.x, z - walker.z);
+    if (far > 3000) (x = walker.x + ((x - walker.x) * 3000) / far), (z = walker.z + ((z - walker.z) * 3000) / far);
+    if (jumpWalker(walker, x, z, blocked)) snapCamera = true;
+  });
   outBtn.addEventListener('click', getOut);
   offBtn.addEventListener('click', takeOff);
   let uiState = '';
@@ -866,9 +891,9 @@ async function start() {
       figure.rotation.y = -walker.heading;
       const bx = -Math.sin(walker.heading);
       const bz = Math.cos(walker.heading);
-      camPos.set(walker.x + bx * 6, 2.7, walker.z + bz * 6);
+      camPos.set(walker.x + bx * 7, 4, walker.z + bz * 7);
       camera.position.lerp(camPos, k);
-      look.set(walker.x - bx * 12, 1.6, walker.z - bz * 12);
+      look.set(walker.x - bx * 14, 0.8, walker.z - bz * 14);
       fog.far = 8500;
       fog.near = 1600;
       camera.lookAt(look);
@@ -941,12 +966,12 @@ async function start() {
     if (label && compass.getAttribute('aria-label') !== label) compass.setAttribute('aria-label', label);
     const zn = flight.wheels && flight.mode === 'air' ? zoneAt(RUNWAYS, flight.x, flight.z) : null;
     if (paused()) say('Pause');
-    else if (walker) say('Zu Fuß unterwegs. „Zurück ins Flugzeug“ bringt Sie von überall zur Landebahn.');
+    else if (walker) say('Zu Fuß: Ein Tipp auf den Boden springt dorthin.');
     else if (flight.mode === 'takeoff') say('Start …');
     else if (flight.mode === 'ground') say(flight.speed > 0.5 ? 'Gelandet. Das Flugzeug rollt aus.' : 'Gelandet. Sie können aussteigen oder wieder starten.');
     else if (flight.assist === 'edge') say('Kartenrand: Das Flugzeug dreht um.');
-    else if (flight.assist === 'landing') say('Anflug: Das Flugzeug fliegt durch die Rahmen zur Bahn. Steuern übernimmt.');
-    else if (flight.wheels) say(zn ? 'Im Anflug: durch die Rahmen hinunter bis auf die Bahn.' : 'Fahrwerk draußen. Tiefer geht es nur durch die Rahmen vor der Landebahn; Tipp auf den Kompass fliegt hin.');
+    else if (flight.assist === 'landing') say(flight.land?.joined ? 'Anflug: durch die Rahmen bis auf die Bahn. Steuern übernimmt.' : 'Das Flugzeug fliegt zur Landebahn. Steuern übernimmt.');
+    else if (flight.wheels) say(zn ? 'Durch die Rahmen bis auf die Bahn.' : 'Tiefer geht es nur durch die Rahmen. Kompass antippen: Anflug.');
     else if (flight.assist === 'course') say('Kurs gesetzt. Steuern beendet ihn.');
     else say('');
 
